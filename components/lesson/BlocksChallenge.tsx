@@ -63,8 +63,8 @@ function SortableBlockRow({
       style={style}
       data-testid={`block-item-${id}`}
       className={cn(
-        'flex items-center justify-between gap-2 rounded-[var(--radius-button)] border-2 border-border bg-background px-3 py-2.5 shadow-xs',
-        isDragging && 'z-20 border-primary bg-primary-soft shadow-md',
+        'border-border bg-background flex items-center justify-between gap-2 rounded-[var(--radius-button)] border-2 px-3 py-2.5 shadow-xs',
+        isDragging && 'border-primary bg-primary-soft z-20 shadow-md',
       )}
     >
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
@@ -73,7 +73,7 @@ function SortableBlockRow({
           {...attributes}
           {...listeners}
           aria-label={t('dragHandle', { code })}
-          className="inline-flex min-h-[44px] min-w-[44px] cursor-grab items-center justify-center rounded-[10px] text-muted-foreground hover:bg-surface-muted hover:text-foreground active:cursor-grabbing"
+          className="text-muted-foreground hover:bg-surface-muted hover:text-foreground inline-flex min-h-[44px] min-w-[44px] cursor-grab items-center justify-center rounded-[10px] active:cursor-grabbing"
         >
           <GripVertical className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -82,7 +82,7 @@ function SortableBlockRow({
           <code className="block truncate rounded bg-[#1E1B2E] px-2.5 py-1 font-mono text-sm font-semibold text-[#7DF0D4]">
             {code}
           </code>
-          {label && <span className="mt-1 block text-xs text-muted-foreground">{label}</span>}
+          {label && <span className="text-muted-foreground mt-1 block text-xs">{label}</span>}
         </div>
       </div>
 
@@ -93,7 +93,7 @@ function SortableBlockRow({
           onClick={onMoveUp}
           disabled={index === 0}
           aria-label={t('moveUp', { code })}
-          className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[10px] border border-border bg-surface text-foreground transition-colors hover:bg-primary-soft hover:text-primary-ink disabled:cursor-not-allowed disabled:opacity-35"
+          className="border-border bg-surface text-foreground hover:bg-primary-soft hover:text-primary-ink inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[10px] border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
         >
           <ArrowUp className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -102,7 +102,7 @@ function SortableBlockRow({
           onClick={onMoveDown}
           disabled={index === total - 1}
           aria-label={t('moveDown', { code })}
-          className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[10px] border border-border bg-surface text-foreground transition-colors hover:bg-primary-soft hover:text-primary-ink disabled:cursor-not-allowed disabled:opacity-35"
+          className="border-border bg-surface text-foreground hover:bg-primary-soft hover:text-primary-ink inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[10px] border transition-colors disabled:cursor-not-allowed disabled:opacity-35"
         >
           <ArrowDown className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -138,8 +138,8 @@ export function BlocksChallenge({ lesson, order, onOrderChange }: BlocksChalleng
   };
 
   return (
-    <div className="space-y-4 rounded-[var(--radius-card)] border-2 border-border bg-surface p-5 shadow-sm">
-      <p className="text-sm font-semibold text-muted-foreground">{t('instruction')}</p>
+    <div className="border-border bg-surface space-y-4 rounded-[var(--radius-card)] border-2 p-5 shadow-sm">
+      <p className="text-muted-foreground text-sm font-semibold">{t('instruction')}</p>
 
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext items={order} strategy={verticalListSortingStrategy}>

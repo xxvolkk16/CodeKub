@@ -18,16 +18,16 @@ export function PageInspectorWidget({ data }: PageInspectorWidgetProps) {
   return (
     <section
       aria-label={t('inspectorTitle')}
-      className="space-y-3 rounded-[var(--radius-card)] border-2 border-primary/30 bg-primary-soft/50 p-4"
+      className="border-primary/30 bg-primary-soft/50 space-y-3 rounded-[var(--radius-card)] border-2 p-4"
     >
-      <div className="flex items-center gap-2 text-sm font-bold text-primary-ink">
+      <div className="text-primary-ink flex items-center gap-2 text-sm font-bold">
         <Eye className="h-4 w-4" aria-hidden="true" />
         <span>{t('inspectorTitle')}</span>
       </div>
-      <p className="text-xs text-muted-foreground">{t('inspectorHint')}</p>
+      <p className="text-muted-foreground text-xs">{t('inspectorHint')}</p>
 
-      <div className="rounded-[12px] border border-border bg-surface p-3 shadow-xs">
-        <p className="mb-2 text-xs font-semibold text-muted-foreground">{data.pageTitle}</p>
+      <div className="border-border bg-surface rounded-[12px] border p-3 shadow-xs">
+        <p className="text-muted-foreground mb-2 text-xs font-semibold">{data.pageTitle}</p>
         <div className="space-y-2">
           {data.elements.map((el) => {
             const isActive = el.id === selected?.id;
@@ -49,13 +49,13 @@ export function PageInspectorWidget({ data }: PageInspectorWidgetProps) {
                     el.tag === 'h1'
                       ? 'text-lg font-bold'
                       : el.tag === 'button'
-                        ? 'rounded-[8px] bg-primary px-3 py-1 text-sm font-semibold text-white'
+                        ? 'bg-primary rounded-[8px] px-3 py-1 text-sm font-semibold text-white'
                         : 'text-sm',
                   )}
                 >
                   {el.previewText}
                 </span>
-                <span className="rounded bg-surface px-2 py-0.5 font-mono text-xs font-semibold text-primary-ink">
+                <span className="bg-surface text-primary-ink rounded px-2 py-0.5 font-mono text-xs font-semibold">
                   &lt;{el.tag}&gt;
                 </span>
               </button>

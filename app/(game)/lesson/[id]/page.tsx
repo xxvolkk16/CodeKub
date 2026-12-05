@@ -33,8 +33,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
       <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center px-4 py-12">
         <Card className="p-2">
           <CardHeader>
-            <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
-            <p className="mt-2 text-base text-muted-foreground">{t('description')}</p>
+            <h1 className="text-foreground text-2xl font-bold">{t('title')}</h1>
+            <p className="text-muted-foreground mt-2 text-base">{t('description')}</p>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-3">
             <Link

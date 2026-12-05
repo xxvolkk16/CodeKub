@@ -3,9 +3,7 @@ import { lessonsCollectionSchema, type Lesson } from './schema';
 
 const validatedLessons: Lesson[] = lessonsCollectionSchema.parse(rawLessons);
 
-const lessonsById = new Map<string, Lesson>(
-  validatedLessons.map((lesson) => [lesson.id, lesson]),
-);
+const lessonsById = new Map<string, Lesson>(validatedLessons.map((lesson) => [lesson.id, lesson]));
 
 export function getAllLessons(): Lesson[] {
   return validatedLessons;

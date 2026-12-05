@@ -186,19 +186,19 @@ export function PreviewPane({
   }, []);
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border-2 border-border bg-surface shadow-sm">
-      <div className="flex items-center justify-between gap-2 border-b border-border bg-surface-muted px-4 py-2.5">
-        <div className="flex items-center gap-2 text-sm font-bold text-foreground">
-          <Eye className="h-4 w-4 text-success-ink" aria-hidden="true" />
+    <div className="border-border bg-surface flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border-2 shadow-sm">
+      <div className="border-border bg-surface-muted flex items-center justify-between gap-2 border-b px-4 py-2.5">
+        <div className="text-foreground flex items-center gap-2 text-sm font-bold">
+          <Eye className="text-success-ink h-4 w-4" aria-hidden="true" />
           <span>{t('title')}</span>
         </div>
         {isRunning ? (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+          <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
             <RefreshCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             <span>{t('updating')}</span>
           </span>
         ) : (
-          <span className="text-xs font-medium text-muted-foreground">{t('liveBadge')}</span>
+          <span className="text-muted-foreground text-xs font-medium">{t('liveBadge')}</span>
         )}
       </div>
 

@@ -19,7 +19,7 @@ export type RuntimeType = (typeof RUNTIMES)[number];
 export type WidgetType = (typeof WIDGET_TYPES)[number];
 
 export const solutionExplanationItemSchema = z.object({
-  line: z.number().int().positive(),
+  line: z.number().int().positive().optional(),
   text: z.string().min(1),
 });
 

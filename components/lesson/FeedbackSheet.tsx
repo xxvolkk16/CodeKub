@@ -55,9 +55,9 @@ export function FeedbackSheet({
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
               {isPassed ? (
-                <CheckCircle2 className="h-6 w-6 shrink-0 text-success-ink" aria-hidden="true" />
+                <CheckCircle2 className="text-success-ink h-6 w-6 shrink-0" aria-hidden="true" />
               ) : (
-                <AlertCircle className="h-6 w-6 shrink-0 text-warning-ink" aria-hidden="true" />
+                <AlertCircle className="text-warning-ink h-6 w-6 shrink-0" aria-hidden="true" />
               )}
               <h2 className="text-lg font-bold">
                 {isPassed ? t('passTitle') : translatedError?.title || t('retryTitle')}
@@ -75,7 +75,7 @@ export function FeedbackSheet({
           </div>
 
           {isPassed ? (
-            <div className="space-y-1.5 text-sm leading-relaxed text-foreground">
+            <div className="text-foreground space-y-1.5 text-sm leading-relaxed">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="success">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -88,16 +88,16 @@ export function FeedbackSheet({
                 </Badge>
               </div>
               <p>
-                <strong className="font-bold text-success-ink">{t('recapLabel')}: </strong>
+                <strong className="text-success-ink font-bold">{t('recapLabel')}: </strong>
                 {lesson.recap}
               </p>
               <p className="text-muted-foreground">
-                <strong className="font-semibold text-foreground">{t('realWorldLabel')} </strong>
+                <strong className="text-foreground font-semibold">{t('realWorldLabel')} </strong>
                 {lesson.realWorld}
               </p>
             </div>
           ) : (
-            <div className="space-y-2 text-sm leading-relaxed text-foreground">
+            <div className="text-foreground space-y-2 text-sm leading-relaxed">
               <p className="font-medium">
                 {translatedError
                   ? translatedError.message
@@ -106,8 +106,8 @@ export function FeedbackSheet({
               {translatedError && (
                 <>
                   <p className="text-muted-foreground">{translatedError.suggestion}</p>
-                  <details className="rounded-[10px] border border-warning bg-surface/80 px-3 py-2 text-xs text-muted-foreground">
-                    <summary className="min-h-[32px] cursor-pointer font-semibold text-foreground">
+                  <details className="border-warning bg-surface/80 text-muted-foreground rounded-[10px] border px-3 py-2 text-xs">
+                    <summary className="text-foreground min-h-[32px] cursor-pointer font-semibold">
                       {t('technicalDetails')}
                     </summary>
                     <code className="mt-1.5 block font-mono break-all">
@@ -125,7 +125,10 @@ export function FeedbackSheet({
             nextLesson ? (
               <Link
                 href={`/lesson/${nextLesson.id}`}
-                className={cn(buttonVariants({ variant: 'game3d', size: 'lg' }), 'w-full sm:w-auto')}
+                className={cn(
+                  buttonVariants({ variant: 'game3d', size: 'lg' }),
+                  'w-full sm:w-auto',
+                )}
               >
                 <span>{t('nextLesson')}</span>
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -133,7 +136,10 @@ export function FeedbackSheet({
             ) : (
               <Link
                 href="/"
-                className={cn(buttonVariants({ variant: 'game3d', size: 'lg' }), 'w-full sm:w-auto')}
+                className={cn(
+                  buttonVariants({ variant: 'game3d', size: 'lg' }),
+                  'w-full sm:w-auto',
+                )}
               >
                 <span>{t('backToHome')}</span>
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -142,7 +148,7 @@ export function FeedbackSheet({
           ) : (
             <>
               <Button variant="secondary" size="default" onClick={onRequestHint}>
-                <Lightbulb className="h-4 w-4 text-warning-ink" aria-hidden="true" />
+                <Lightbulb className="text-warning-ink h-4 w-4" aria-hidden="true" />
                 <span>{t('askHint')}</span>
               </Button>
               <Button variant="ghost" size="icon" onClick={onDismiss} aria-label={t('close')}>

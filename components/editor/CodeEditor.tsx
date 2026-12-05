@@ -38,7 +38,7 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(function
   const fontSize = FONT_SIZES[fontIndex] ?? 16;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-[var(--radius-card)] border-2 border-border bg-[#1E1B2E] shadow-sm">
+    <div className="border-border flex flex-col overflow-hidden rounded-[var(--radius-card)] border-2 bg-[#1E1B2E] shadow-sm">
       <div className="flex items-center justify-between gap-2 border-b border-[#352F52] bg-[#171426] px-3 py-2">
         <div className="flex items-center gap-2 text-sm font-semibold text-[#FFF9F0]">
           <Code2 className="h-4 w-4 text-[#7DF0D4]" aria-hidden="true" />

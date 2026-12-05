@@ -17,8 +17,8 @@ export function QuizChallenge({ lesson, selectedOptionId, onSelect }: QuizChalle
   if (!quiz) return null;
 
   return (
-    <div className="space-y-4 rounded-[var(--radius-card)] border-2 border-border bg-surface p-5 shadow-sm">
-      <h2 className="text-lg leading-snug font-bold text-foreground">{quiz.question}</h2>
+    <div className="border-border bg-surface space-y-4 rounded-[var(--radius-card)] border-2 p-5 shadow-sm">
+      <h2 className="text-foreground text-lg leading-snug font-bold">{quiz.question}</h2>
 
       <div role="radiogroup" aria-label={t('optionsLabel')} className="space-y-3">
         {quiz.options.map((option) => {
@@ -38,9 +38,9 @@ export function QuizChallenge({ lesson, selectedOptionId, onSelect }: QuizChalle
               )}
             >
               {isSelected ? (
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-primary-ink" aria-hidden="true" />
+                <CheckCircle2 className="text-primary-ink h-5 w-5 shrink-0" aria-hidden="true" />
               ) : (
-                <Circle className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <Circle className="text-muted-foreground h-5 w-5 shrink-0" aria-hidden="true" />
               )}
               <span>{option.label}</span>
             </button>

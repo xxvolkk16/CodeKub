@@ -51,7 +51,9 @@ export function extractSourceFiles(files: Record<string, string>): HarnessSource
 export function isSandboxMessage(data: unknown): data is SandboxMessagePayload {
   if (!data || typeof data !== 'object') return false;
   const record = data as Record<string, unknown>;
-  return record.__cq === true && typeof record.runId === 'string' && typeof record.type === 'string';
+  return (
+    record.__cq === true && typeof record.runId === 'string' && typeof record.type === 'string'
+  );
 }
 
 export function buildSandboxSrcdoc(

@@ -17,7 +17,7 @@ export function PredictChallenge({ lesson, selectedOptionId, onSelect }: Predict
   if (!predict) return null;
 
   return (
-    <div className="space-y-4 rounded-[var(--radius-card)] border-2 border-border bg-surface p-5 shadow-sm">
+    <div className="border-border bg-surface space-y-4 rounded-[var(--radius-card)] border-2 p-5 shadow-sm">
       <div className="overflow-hidden rounded-[12px] border border-[#352F52] bg-[#1E1B2E] text-[#FFF9F0]">
         <div className="flex items-center gap-2 border-b border-[#352F52] bg-[#171426] px-4 py-2 text-xs font-semibold text-[#C8C2DE]">
           <Code2 className="h-4 w-4 text-[#7DF0D4]" aria-hidden="true" />
@@ -28,7 +28,7 @@ export function PredictChallenge({ lesson, selectedOptionId, onSelect }: Predict
         </pre>
       </div>
 
-      <h2 className="text-lg leading-snug font-bold text-foreground">{predict.question}</h2>
+      <h2 className="text-foreground text-lg leading-snug font-bold">{predict.question}</h2>
 
       <div role="radiogroup" aria-label={t('optionsLabel')} className="space-y-3">
         {predict.options.map((option) => {
@@ -48,9 +48,9 @@ export function PredictChallenge({ lesson, selectedOptionId, onSelect }: Predict
               )}
             >
               {isSelected ? (
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-primary-ink" aria-hidden="true" />
+                <CheckCircle2 className="text-primary-ink h-5 w-5 shrink-0" aria-hidden="true" />
               ) : (
-                <Circle className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <Circle className="text-muted-foreground h-5 w-5 shrink-0" aria-hidden="true" />
               )}
               <span>{option.label}</span>
             </button>

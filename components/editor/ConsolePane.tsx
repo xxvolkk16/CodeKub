@@ -17,7 +17,7 @@ export function ConsolePane({ entries, visible }: ConsolePaneProps) {
   return (
     <section
       aria-label={t('title')}
-      className="overflow-hidden rounded-[var(--radius-card)] border-2 border-border bg-[#1E1B2E] text-[#FFF9F0]"
+      className="border-border overflow-hidden rounded-[var(--radius-card)] border-2 bg-[#1E1B2E] text-[#FFF9F0]"
     >
       <div className="flex items-center gap-2 border-b border-[#352F52] bg-[#171426] px-4 py-2 text-xs font-semibold text-[#C8C2DE]">
         <Terminal className="h-4 w-4 text-[#7DF0D4]" aria-hidden="true" />

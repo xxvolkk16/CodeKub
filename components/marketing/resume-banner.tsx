@@ -19,13 +19,13 @@ export function ResumeBanner() {
   if (!lastLesson) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-[var(--radius-card)] border-2 border-success/40 bg-success-soft px-4 py-3">
-      <span className="text-sm font-bold text-success-ink">{t('label')}</span>
+    <div className="border-success/40 bg-success-soft flex flex-wrap items-center gap-3 rounded-[var(--radius-card)] border-2 px-4 py-3">
+      <span className="text-success-ink text-sm font-bold">{t('label')}</span>
       <Link
         href={`/lesson/${lastLesson.lessonId}`}
         className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
       >
-        <Play className="h-4 w-4 text-primary-ink" aria-hidden="true" />
+        <Play className="text-primary-ink h-4 w-4" aria-hidden="true" />
         <span>{t('button', { title: lastLesson.title })}</span>
       </Link>
     </div>

@@ -19,15 +19,15 @@ export function FillChallenge({ lesson, answers, onAnswerChange }: FillChallenge
   const lines = fill.template.split('\n');
 
   return (
-    <div className="space-y-4 rounded-[var(--radius-card)] border-2 border-border bg-surface p-5 shadow-sm">
-      <p className="text-sm font-semibold text-muted-foreground">{t('instruction')}</p>
+    <div className="border-border bg-surface space-y-4 rounded-[var(--radius-card)] border-2 p-5 shadow-sm">
+      <p className="text-muted-foreground text-sm font-semibold">{t('instruction')}</p>
 
       <div className="space-y-3 overflow-x-auto rounded-[12px] bg-[#1E1B2E] p-4 font-mono text-base leading-relaxed text-[#FFF9F0]">
         {lines.map((line, lineIdx) => {
           const parts = line.split(/(\{\{[^}]+\}\})/g);
           return (
             <div key={lineIdx} className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-2 w-5 select-none text-right text-xs text-[#9D96B8]">
+              <span className="mr-2 w-5 text-right text-xs text-[#9D96B8] select-none">
                 {lineIdx + 1}
               </span>
               {parts.map((part, partIdx) => {
