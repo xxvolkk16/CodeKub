@@ -481,7 +481,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       {/* D-09 Lesson Top Bar: Back pill + centered green progress bar + 3 floating stat pills */}
       <GameTopBar
         variant="lesson"
-        backHref={onboardingCompleted ? '/map' : '/'}
+        backHref="/map"
         backLabel={tHeader('exitLabel')}
         lessonProgressPercent={progressPercent}
         lessonProgressLabel={tHeader('worldLesson', { world: lesson.world, order: lesson.order })}

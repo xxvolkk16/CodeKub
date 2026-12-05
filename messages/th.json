@@ -113,7 +113,7 @@
   },
   "lesson": {
     "header": {
-      "exitLabel": "ออกจากด่านกลับหน้าแรก",
+      "exitLabel": "ออกจากด่านกลับหน้าแผนที่",
       "worldLesson": "โลก {world} • ด่าน {world}.{order}",
       "streakLabel": "สตรีค {count} วัน",
       "coinsLabel": "เหรียญ {count} เหรียญ",
