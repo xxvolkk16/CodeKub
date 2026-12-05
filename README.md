@@ -19,7 +19,9 @@
 | **Phase&nbsp;6** | Polish&nbsp;&amp;&nbsp;Launch | ⏳&nbsp;Planned | ขัดเกลา UX/Onboarding, เสียงและอนิเมชัน, Accessibility ครบระบบ, Analytics (PostHog), Error Tracking (Sentry), SEO/OG Card, PDPA และทดสอบ Beta                                                                                                                                  |
 | **Phase&nbsp;7** | Post&#8209;MVP                | ⏳&nbsp;Later   | เนื้อหาเพิ่มเติม (โลก 4 React, โลก 7 Auth & Security, โลก 8 Deploy ผลงานจริง), AI Mentor, ระบบ League และโหมดห้องเรียน (Classroom)                                                                                                                                                 |
 
-## ภาพตัวอย่างเมื่อระบบพัฒนาครบ 100% (Vision Mockups)
+## ภาพตัวอย่างเมื่อระบบพัฒนาครบ 100% (Design Reference / Vision Mockups)
+
+> ภาพด้านล่างเป็น **Design Reference (Concept Mockup)** เป้าหมายเมื่อพัฒนาครบทุก Phase 0–7 (ปัจจุบันพัฒนาเสร็จถึง Phase 2 และกำลังพัฒนาต่อตามแผนด้านบน)
 
 |                        แผนที่ผจญภัยครบ 8 โลก (World 0–8)                         |                           หน้าด่าน Frontend & Boss Battle                            |
 | :---------------------------------------------------------------------------: | :--------------------------------------------------------------------------------: |

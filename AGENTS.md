@@ -35,6 +35,7 @@
 - **D-06 (Hint ระดับ 3 ของด่านที่ไม่ใช่โค้ด):** ด่าน `quiz / predict / blocks / fill` ระดับ 3 แสดงคำตอบที่ถูกต้อง (ไฮไลต์ตัวเลือก / ลำดับ / คำในช่อง) + `solutionExplanation` (ไม่ใช้ diff; `line` เป็นฟิลด์ไม่บังคับ)
 - **D-07 (Content Validator):** รัน tests ของด่านใน **Chromium จริงผ่าน Playwright** (ใช้ `iframeRunner` + `harness` ตัวเดียวกับของจริง) ไม่ใช้ jsdom
 - **D-08 (กฎภาษาในเนื้อหา):** ห้ามมีคำว่า "ผิด" (รวมคำประสมเช่น "ผิดปกติ", "ผิดพลาด") ในข้อความที่ผู้เรียนเห็น → **error**; ประโยคยาวเกิน 25 คำ (นับด้วย `Intl.Segmenter`) → **warning** ก่อน แล้วเปลี่ยนเป็น error ใน Phase 4
+- **D-09 (UI Design Reference):** ยึดภาพชุด `docs/mockups/` (`01`–`04`) เป็น **Design Reference หลักของทุกหน้าจอ** (พื้นหลัง `#FFF9F0`, การ์ดขาวโค้ง `16px`, ปุ่ม 3D `#6C5CE7`, Code Editor ธีมเข้ม `#1E1B2E` คู่ Preview กรอบเบราว์เซอร์, มาสคอตหุ่นยนต์พิกเซลสีม่วง "น้องบิต", แผนที่เส้นทางผจญภัย + แถบข้าง Badges/League, แถบ Boss HP + Checklist ด้านบน, แผนภาพ Request Journey 4 ขั้นใน Phase 5 และหน้า Portfolio ร้านค้า `LIVE ONLINE` ใน Phase 7)
 
 ---
 
@@ -126,14 +127,15 @@
    - ผ่าน: พื้นเขียว (`#00B894`)
    - ไม่ผ่าน: พื้นเหลืองอ่อน (`#FDCB6E` tone) — **ไม่ใช้สีแดงดุ** ในข้อความตอบไม่ผ่าน
 
-### Design Tokens (`docs/05-UX-UI.md` — Tailwind CSS v4 `@theme`)
+### Design Tokens & Visual Reference (`docs/05-UX-UI.md`, `docs/mockups/` — D-09)
 - **Primary:** `#6C5CE7` (ม่วงผจญภัย)
 - **Success:** `#00B894`
 - **Warning / Hint:** `#FDCB6E`
 - **Error (ใช้น้อยมาก):** `#E17055`
-- **Background:** Light `#FFF9F0` (ครีมอบอุ่น) / Dark `#1E1B2E`
+- **Background:** Light `#FFF9F0` (ครีมอบอุ่น) / Editor & Dark Surface `#1E1B2E`
 - **Typography:** UI ใช้ `Noto Sans Thai` (หรือ `IBM Plex Sans Thai`), โค้ดใช้ `JetBrains Mono`; Base font `16–18px`, `line-height: 1.6`
 - **Shape & Feel:** Radius `16px` (การ์ด), `12px` (ปุ่ม); ปุ่มหลักมีเงา 3D กดแล้วยุบสไตล์เกม; Motion `150–300ms` แบบ spring
+- **Visual Reference (`docs/mockups/`):** ก่อนออกแบบหรือปรับปรุง UI ของแต่ละหน้า ให้ดูภาพอ้างอิงที่ตรงกันเสมอ — World Map (`01`), Lesson & Boss Player (`02`), Backend/SQL Lab (`03`), Portfolio & Live Shop (`04`)
 
 ### Accessibility & Inclusivity (WCAG 2.2 AA — D-05)
 - Contrast ≥ 4.5:1 และไม่สื่อความหมายด้วยสีอย่างเดียว (ต้องมีไอคอน/ข้อความร่วมด้วยเสมอ)
