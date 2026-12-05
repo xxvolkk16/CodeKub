@@ -14,6 +14,7 @@ const eslintConfig = [
   {
     ignores: [
       '.next/**',
+      '.pnpm-store/**',
       'node_modules/**',
       'out/**',
       'coverage/**',

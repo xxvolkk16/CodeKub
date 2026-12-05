@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+.pnpm-store/
 .pnp
 .pnp.*
 .yarn/*
@@ -18,8 +19,8 @@ test-results/
 build/
 
 # Environment files
-.env
-.env*.local
+.env*
+!.env.example
 
 # Debug & Logs
 npm-debug.log*
