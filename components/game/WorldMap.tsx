@@ -314,7 +314,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
                           {idx < worldLessons.length - 1 && (
                             <div
                               aria-hidden="true"
-                              className="bg-border absolute top-14 -bottom-4 left-10 w-1 -translate-x-1/2"
+                              className="bg-border pointer-events-none absolute top-full left-[44px] z-0 h-4 w-1 -translate-x-1/2"
                             />
                           )}
 
@@ -322,7 +322,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
                             <div
                               aria-disabled="true"
                               data-testid={`map-node-${lesson.id}`}
-                              className="border-border bg-surface-muted/50 flex min-h-[76px] items-center rounded-[var(--radius-card)] border-2 border-dashed p-3.5"
+                              className="border-border bg-surface-muted/50 relative z-10 flex min-h-[76px] items-center rounded-[var(--radius-card)] border-2 border-dashed p-3.5"
                             >
                               {nodeContent}
                             </div>
@@ -331,7 +331,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
                               href={`/lesson/${lesson.id}`}
                               data-testid={`map-node-${lesson.id}`}
                               className={cn(
-                                'flex min-h-[76px] items-center rounded-[var(--radius-card)] border-2 p-3.5 transition-colors',
+                                'relative z-10 flex min-h-[76px] items-center rounded-[var(--radius-card)] border-2 p-3.5 transition-colors',
                                 isCurrent
                                   ? 'border-primary bg-primary-soft/50 hover:bg-primary-soft'
                                   : 'border-border bg-background hover:border-primary/40 hover:bg-surface-muted/50',
