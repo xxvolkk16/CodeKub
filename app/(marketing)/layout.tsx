@@ -20,7 +20,7 @@ export default async function MarketingLayout({ children }: { children: ReactNod
         {tA11y('skipToContent')}
       </a>
 
-      <header className="border-border bg-background/95 sticky top-0 z-40 border-b backdrop-blur">
+      <header className="border-border bg-surface/95 sticky top-0 z-40 border-b backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link
             href="/"
