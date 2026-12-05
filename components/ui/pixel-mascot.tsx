@@ -364,7 +364,7 @@ export function PixelPineTree({
 }
 
 /**
- * Stepped pixel-art pastel mountain range matching docs/mockups/01-world-map-complete.jpg.
+ * Soft 3-peak pastel mountain silhouette matching docs/mockups/01-world-map-complete.jpg exactly.
  */
 export function PixelMountainRange({
   className,
@@ -374,43 +374,46 @@ export function PixelMountainRange({
   className?: string;
   tone?: 'peach' | 'lavender';
 } & React.SVGProps<SVGSVGElement>) {
-  const base = tone === 'peach' ? '#F0D4BA' : '#E2D6EE';
-  const shadow = tone === 'peach' ? '#E4C0A0' : '#D0BFE4';
-  const cap = tone === 'peach' ? '#FFF6EC' : '#F6F1FC';
-  const ridge = tone === 'peach' ? '#F6E2CE' : '#EDE4F7';
+  if (tone === 'lavender') {
+    return (
+      <svg
+        {...rest}
+        viewBox="0 0 140 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className={cn('h-10 w-28 shrink-0', className)}
+      >
+        <path d="M6 48 L42 14 L78 48 Z" fill="#E3D9EE" />
+        <path d="M42 14 L56 48 L78 48 Z" fill="#D5C7E6" />
+        <path d="M58 48 L98 8 L136 48 Z" fill="#DFD4EC" />
+        <path d="M98 8 L114 48 L136 48 Z" fill="#CFC0E3" />
+        <path d="M98 8 L90 16 L106 16 Z" fill="#F7F3FC" />
+      </svg>
+    );
+  }
 
   return (
     <svg
       {...rest}
-      viewBox="0 0 128 56"
+      viewBox="0 0 160 54"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      shapeRendering="crispEdges"
-      className={cn('h-14 w-32 shrink-0', className)}
+      className={cn('h-11 w-32 shrink-0', className)}
     >
-      {/* Back secondary peak (right) */}
-      <rect x="64" y="48" width="60" height="8" fill={shadow} />
-      <rect x="70" y="40" width="48" height="8" fill={shadow} />
-      <rect x="78" y="32" width="32" height="8" fill={base} />
-      <rect x="84" y="24" width="20" height="8" fill={base} />
-      <rect x="90" y="18" width="8" height="6" fill={cap} />
-
-      {/* Main foreground peak (left-center) */}
-      <rect x="4" y="48" width="88" height="8" fill={base} />
-      <rect x="12" y="40" width="72" height="8" fill={base} />
-      <rect x="20" y="32" width="56" height="8" fill={base} />
-      <rect x="28" y="24" width="40" height="8" fill={base} />
-      <rect x="34" y="16" width="28" height="8" fill={ridge} />
-      <rect x="40" y="10" width="16" height="6" fill={cap} />
-      <rect x="44" y="6" width="8" height="4" fill={cap} />
-
-      {/* Pixel shadow facet on right slope of main peak */}
-      <rect x="52" y="16" width="10" height="8" fill={shadow} />
-      <rect x="56" y="24" width="12" height="8" fill={shadow} />
-      <rect x="60" y="32" width="16" height="8" fill={shadow} />
-      <rect x="64" y="40" width="20" height="8" fill={shadow} />
-      <rect x="68" y="48" width="24" height="8" fill={shadow} />
+      {/* Back lavender peak */}
+      <path d="M48 54 L86 14 L124 54 Z" fill="#E2D7EC" />
+      {/* Warm sand right hill */}
+      <path d="M84 54 L122 20 L158 54 Z" fill="#F4DFC4" />
+      {/* Foreground warm peach main peak */}
+      <path d="M4 54 L52 6 L102 54 Z" fill="#F2CFBA" />
+      <path d="M52 6 L68 54 L102 54 Z" fill="#E9C0A8" />
+      {/* Subtle sunlit snow cap */}
+      <path d="M52 6 L42 16 L62 16 Z" fill="#FFF7EE" />
+      {/* Tiny pixel sparkle dots */}
+      <rect x="34" y="34" width="3" height="3" fill="#FFF7EE" />
+      <rect x="64" y="28" width="3" height="3" fill="#F7E4D4" />
     </svg>
   );
 }
