@@ -8,8 +8,6 @@ import {
   CheckCircle2,
   Circle,
   Clock,
-  Coins,
-  Flame,
   RotateCcw,
   Save,
   Sparkles,
@@ -19,6 +17,12 @@ import {
 import { useTranslations } from 'next-intl';
 import { ConsolePane } from '@/components/editor/ConsolePane';
 import { PreviewPane } from '@/components/editor/PreviewPane';
+import { BadgeToast } from '@/components/game/BadgeToast';
+import { BossBattleHeader } from '@/components/game/BossBattleHeader';
+import { GameTopBar } from '@/components/game/GameTopBar';
+import { OnboardingModal } from '@/components/game/OnboardingModal';
+import { RewardModal } from '@/components/game/RewardModal';
+import { StrugglePrompt } from '@/components/game/StrugglePrompt';
 import { BlocksChallenge } from '@/components/lesson/BlocksChallenge';
 import { BugHuntChallenge } from '@/components/lesson/BugHuntChallenge';
 import { CodeChallenge } from '@/components/lesson/CodeChallenge';
@@ -37,6 +41,7 @@ import {
   translateError,
   type TranslatedError,
 } from '@/lib/errors/translate';
+import { playGameSound } from '@/lib/game/sound';
 import {
   AUTOSAVE_DEBOUNCE_MS,
   clearLessonDraft,
@@ -45,6 +50,7 @@ import {
   saveLessonDraft,
 } from '@/lib/lesson/autosave';
 import type { RuntimeConsoleEntry, RuntimeErrorInfo } from '@/lib/runtime/iframeRunner';
+import { useGameStore, type CompleteLessonOutcome } from '@/lib/store/gameStore';
 import {
   evaluateBlocksOrder,
   evaluateFillAnswers,
@@ -63,8 +69,8 @@ export interface LessonPlayerProps {
 
 type MobileTab = 'mission' | 'code' | 'preview';
 
-const INITIAL_MOCK_COINS = 100;
-const INITIAL_MOCK_STREAK = 1;
+const STRUGGLE_IDLE_MS = 90_000;
+const STRUGGLE_FAIL_THRESHOLD = 3;
 
 function getDefaultFiles(lesson: Lesson): Record<string, string> {
   if (lesson.starterCode) {
@@ -85,6 +91,13 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const tMission = useTranslations('lesson.mission');
   const tActions = useTranslations('lesson.actions');
 
+  const coins = useGameStore((s) => s.coins);
+  const soundEnabled = useGameStore((s) => s.soundEnabled);
+  const onboardingCompleted = useGameStore((s) => s.profile.onboardingCompleted);
+  const recordAttempt = useGameStore((s) => s.recordAttempt);
+  const spendCoins = useGameStore((s) => s.spendCoins);
+  const completeLesson = useGameStore((s) => s.completeLesson);
+
   const hasPreview =
     lesson.type === 'code' ||
     lesson.type === 'bughunt' ||
@@ -99,12 +112,19 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     getPrimaryFileKey(getDefaultFiles(lesson)),
   );
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
-  const [blocksOrder, setBlocksOrder] = useState<string[]>(() => lesson.blocks?.initialOrder ?? []);
+  const [blocksOrder, setBlocksOrder] = useState<string[]>(
+    () => lesson.blocks?.initialOrder ?? [],
+  );
   const [fillAnswers, setFillAnswers] = useState<Record<string, string>>({});
 
   const [mobileTab, setMobileTab] = useState<MobileTab>(isCodeType ? 'code' : 'mission');
-  const [coins, setCoins] = useState<number>(INITIAL_MOCK_COINS);
   const [hintLevel, setHintLevel] = useState<0 | 1 | 2 | 3>(0);
+
+  const [attemptsInSession, setAttemptsInSession] = useState<number>(0);
+  const [consecutiveFails, setConsecutiveFails] = useState<number>(0);
+  const [struggleOpen, setStruggleOpen] = useState<boolean>(false);
+  const [struggleDismissed, setStruggleDismissed] = useState<boolean>(false);
+  const [lastInteractionAt, setLastInteractionAt] = useState<number>(() => Date.now());
 
   const [testRunNonce, setTestRunNonce] = useState<number>(0);
   const [isChecking, setIsChecking] = useState<boolean>(false);
@@ -114,6 +134,10 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const [translatedError, setTranslatedError] = useState<TranslatedError | null>(null);
   const [consoleEntries, setConsoleEntries] = useState<RuntimeConsoleEntry[]>([]);
   const [savedIndicator, setSavedIndicator] = useState<boolean>(false);
+
+  const [completionOutcome, setCompletionOutcome] = useState<CompleteLessonOutcome | null>(null);
+  const [rewardOpen, setRewardOpen] = useState<boolean>(false);
+  const [onboardingOpen, setOnboardingOpen] = useState<boolean>(false);
 
   const hydratedRef = useRef<boolean>(false);
   const hintSectionRef = useRef<HTMLDivElement | null>(null);
@@ -140,12 +164,20 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     );
     setFillAnswers(draft?.fillAnswers ?? {});
     setHintLevel(0);
+    setAttemptsInSession(0);
+    setConsecutiveFails(0);
+    setStruggleOpen(false);
+    setStruggleDismissed(false);
+    setLastInteractionAt(Date.now());
     setFeedbackStatus('idle');
     setTestResults([]);
     setTranslatedError(null);
     setRetryMessage(undefined);
     setConsoleEntries([]);
     setSavedIndicator(false);
+    setCompletionOutcome(null);
+    setRewardOpen(false);
+    setOnboardingOpen(false);
 
     saveLastVisitedLesson(lesson.id, lesson.title);
     hydratedRef.current = true;
@@ -166,6 +198,18 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
 
     return () => clearTimeout(timer);
   }, [lesson.id, files, selectedOptionId, blocksOrder, fillAnswers]);
+
+  // Struggle detection idle timer (FX-19): softly nudge after 90s of inactivity
+  useEffect(() => {
+    if (struggleDismissed || feedbackStatus === 'passed' || rewardOpen || onboardingOpen) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setStruggleOpen(true);
+    }, STRUGGLE_IDLE_MS);
+
+    return () => clearTimeout(timer);
+  }, [lastInteractionAt, struggleDismissed, feedbackStatus, rewardOpen, onboardingOpen]);
 
   const previewFiles = useMemo<Record<string, string>>(() => {
     if (lesson.type === 'blocks') {
@@ -205,17 +249,55 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     try {
       return tNpcs(
         lesson.story.npc as
-          'captain_net' | 'auntie_kanom' | 'designer_mew' | 'engineer_job' | 'nong_bit',
+          | 'captain_net'
+          | 'auntie_kanom'
+          | 'designer_mew'
+          | 'engineer_job'
+          | 'nong_bit',
       );
     } catch {
       return tNpcs('nong_bit');
     }
   })();
 
+  const finalizeLessonPass = useCallback(
+    (nextAttempts: number, passedFiles?: Record<string, string>) => {
+      const outcome = completeLesson({
+        lesson,
+        allLessons,
+        attempts: nextAttempts,
+        hintsUsed: hintLevel,
+        codeFiles: passedFiles,
+      });
+      setCompletionOutcome(outcome);
+      setConsecutiveFails(0);
+      setStruggleOpen(false);
+      playGameSound(lesson.type === 'boss' ? 'bossDefeat' : 'pass', soundEnabled);
+      setFeedbackStatus('passed');
+    },
+    [completeLesson, lesson, allLessons, hintLevel, soundEnabled],
+  );
+
+  const registerFailure = useCallback(
+    (passedPartialBoss: boolean) => {
+      playGameSound(passedPartialBoss ? 'bossHit' : 'retry', soundEnabled);
+      setConsecutiveFails((prev) => {
+        const next = prev + 1;
+        if (next >= STRUGGLE_FAIL_THRESHOLD && !struggleDismissed) {
+          setStruggleOpen(true);
+        }
+        return next;
+      });
+      setFeedbackStatus('retry');
+    },
+    [soundEnabled, struggleDismissed],
+  );
+
   const handleCodeChange = useCallback((filename: string, nextValue: string) => {
     setFiles((prev) => ({ ...prev, [filename]: nextValue }));
     setSavedIndicator(false);
     setTranslatedError(null);
+    setLastInteractionAt(Date.now());
   }, []);
 
   const handleConsoleClear = useCallback(() => {
@@ -240,11 +322,10 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       if (allPassed) {
         setTranslatedError(null);
         setRetryMessage(undefined);
-        setFeedbackStatus('passed');
+        finalizeLessonPass(Math.max(1, attemptsInSession), files);
         return;
       }
 
-      // Check for common HTML / CSS syntax mistakes to provide line-level Thai guidance
       const htmlIssue = inspectHtmlIssues(files['index.html'] ?? '');
       const cssIssue = inspectCssIssues(files['style.css'] ?? '');
       if (htmlIssue) {
@@ -255,14 +336,20 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
 
       const firstFailed = results.find((r) => !r.passed);
       setRetryMessage(firstFailed?.failMessage);
-      setFeedbackStatus('retry');
+      const passedPartialBoss = lesson.type === 'boss' && results.some((r) => r.passed);
+      registerFailure(passedPartialBoss);
     },
-    [files],
+    [files, finalizeLessonPass, attemptsInSession, lesson.type, registerFailure],
   );
 
   const handleCheckAnswer = () => {
     setTranslatedError(null);
     setRetryMessage(undefined);
+    setLastInteractionAt(Date.now());
+
+    const nextAttempts = attemptsInSession + 1;
+    setAttemptsInSession(nextAttempts);
+    recordAttempt(lesson.id);
 
     if (isCodeType) {
       setIsChecking(true);
@@ -274,7 +361,11 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       const evaluated = evaluateQuizAnswer(lesson, selectedOptionId);
       setTestResults(evaluated.results);
       setRetryMessage(evaluated.feedback);
-      setFeedbackStatus(evaluated.passed ? 'passed' : 'retry');
+      if (evaluated.passed) {
+        finalizeLessonPass(nextAttempts);
+      } else {
+        registerFailure(false);
+      }
       return;
     }
 
@@ -282,7 +373,11 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       const evaluated = evaluateBlocksOrder(lesson, blocksOrder);
       setTestResults(evaluated.results);
       setRetryMessage(evaluated.feedback);
-      setFeedbackStatus(evaluated.passed ? 'passed' : 'retry');
+      if (evaluated.passed) {
+        finalizeLessonPass(nextAttempts);
+      } else {
+        registerFailure(false);
+      }
       return;
     }
 
@@ -290,7 +385,11 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       const evaluated = evaluateFillAnswers(lesson, fillAnswers);
       setTestResults(evaluated.results);
       setRetryMessage(evaluated.feedback);
-      setFeedbackStatus(evaluated.passed ? 'passed' : 'retry');
+      if (evaluated.passed) {
+        finalizeLessonPass(nextAttempts);
+      } else {
+        registerFailure(false);
+      }
     }
   };
 
@@ -307,12 +406,14 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setTranslatedError(null);
     setRetryMessage(undefined);
     setSavedIndicator(false);
+    setLastInteractionAt(Date.now());
   };
 
   const handleUnlockHint = (level: 1 | 2 | 3, cost: number) => {
-    if (coins < cost) return;
-    setCoins((prev) => prev - cost);
+    if (!spendCoins(cost)) return;
     setHintLevel(level);
+    setStruggleOpen(false);
+    setLastInteractionAt(Date.now());
   };
 
   const handleApplySolution = () => {
@@ -321,10 +422,12 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setTranslatedError(null);
     setFeedbackStatus('idle');
     setMobileTab('code');
+    setLastInteractionAt(Date.now());
   };
 
-  const handleRequestHintFromFeedback = () => {
+  const handleRequestHintFromPrompt = () => {
     setFeedbackStatus('idle');
+    setStruggleOpen(false);
     setMobileTab('mission');
     if (hintLevel === 0) {
       setHintLevel(1);
@@ -332,25 +435,32 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     hintSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
+  const handleOpenReward = () => {
+    setFeedbackStatus('idle');
+    setRewardOpen(true);
+  };
+
   const showConsole = lesson.runtime === 'js' || consoleEntries.length > 0;
   const highlightedLine = translatedError?.line ?? null;
+  const passedTestsCount = testResults.filter((r) => r.passed).length;
+  const needsOnboardingAfterReward = lesson.id === 'w0-l1' && !onboardingCompleted;
 
   return (
-    <div className="bg-background flex min-h-screen flex-col">
-      {/* Top Bar */}
-      <header className="border-border bg-surface/95 sticky top-0 z-40 border-b backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+    <div className="flex min-h-screen flex-col bg-background">
+      {/* Unified Top Bar with real XP, Level, Streak, Coins & Sound */}
+      <GameTopBar
+        leftSlot={
           <div className="flex items-center gap-3">
             <Link
-              href="/"
+              href={onboardingCompleted ? '/map' : '/'}
               aria-label={tHeader('exitLabel')}
-              className="border-border bg-background text-foreground hover:bg-surface-muted inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border transition-colors"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-border bg-background text-foreground transition-colors hover:bg-surface-muted"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </Link>
 
             <div className="hidden flex-col sm:flex">
-              <span className="text-primary-ink text-xs font-bold">
+              <span className="text-xs font-bold text-primary-ink">
                 {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
               </span>
               <div
@@ -359,18 +469,18 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                 aria-valuenow={progressPercent}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                className="bg-surface-muted mt-1 h-2.5 w-36 overflow-hidden rounded-full md:w-48"
+                className="mt-1 h-2.5 w-32 overflow-hidden rounded-full bg-surface-muted lg:w-40"
               >
                 <div
-                  className="bg-success h-full rounded-full transition-all duration-300"
+                  className="h-full rounded-full bg-success transition-all duration-300"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
             </div>
           </div>
-
-          {/* Sample lesson switcher (Phase 1 quick navigation across all 6 challenge types) */}
-          <div className="flex items-center gap-2">
+        }
+        rightExtra={
+          <div className="hidden xl:block">
             <label htmlFor="lesson-switcher" className="sr-only">
               {tHeader('switchLessonLabel')}
             </label>
@@ -378,7 +488,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
               id="lesson-switcher"
               value={lesson.id}
               onChange={(e) => router.push(`/lesson/${e.target.value}`)}
-              className="border-border bg-background text-foreground min-h-[44px] max-w-[170px] cursor-pointer rounded-[12px] border-2 px-3 py-1.5 text-sm font-semibold sm:max-w-xs"
+              className="min-h-[44px] max-w-[210px] cursor-pointer rounded-[12px] border-2 border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground"
             >
               {allLessons.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -386,27 +496,14 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                 </option>
               ))}
             </select>
-
-            <div className="hidden items-center gap-2 sm:flex">
-              <Badge variant="warning">
-                <Flame className="h-4 w-4" aria-hidden="true" />
-                <span className="sr-only">
-                  {tHeader('streakLabel', { count: INITIAL_MOCK_STREAK })}
-                </span>
-                <span aria-hidden="true">{INITIAL_MOCK_STREAK}</span>
-              </Badge>
-              <Badge variant="primary">
-                <Coins className="h-4 w-4" aria-hidden="true" />
-                <span className="sr-only">{tHeader('coinsLabel', { count: coins })}</span>
-                <span aria-hidden="true">{coins}</span>
-              </Badge>
-            </div>
           </div>
-        </div>
-      </header>
+        }
+      />
+
+      <BadgeToast />
 
       {/* Mobile Tabs (< lg) */}
-      <div className="border-border bg-surface border-b px-4 py-2 lg:hidden">
+      <div className="border-b border-border bg-surface px-4 py-2 lg:hidden">
         <div role="tablist" aria-label={tTabs('ariaLabel')} className="grid grid-cols-3 gap-2">
           {(
             [
@@ -434,234 +531,252 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
         </div>
       </div>
 
-      {/* Main 3-column Desktop / Tabbed Mobile Content */}
-      <main className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-5 px-4 pt-5 pb-28 sm:px-6 lg:grid-cols-12">
-        {/* Column 1: Story, Analogy, Mission, Optional Widget, Hints */}
-        <section
-          className={cn('space-y-4 lg:col-span-4', mobileTab !== 'mission' && 'hidden lg:block')}
-        >
-          <div className="border-border bg-surface space-y-3 rounded-[var(--radius-card)] border-2 p-5 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <Badge variant="primary">
-                {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
-              </Badge>
-              <span className="text-muted-foreground inline-flex items-center gap-1 text-xs font-medium">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{tMission('estimatedTime', { minutes: lesson.estimatedMinutes })}</span>
-              </span>
-            </div>
+      {/* Main Content */}
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 pt-5 pb-28 sm:px-6">
+        {/* Boss Battle HP Bar (when lesson is a Boss) */}
+        {lesson.type === 'boss' && (
+          <BossBattleHeader
+            lesson={lesson}
+            totalHp={lesson.tests?.length ?? 0}
+            passedCount={passedTestsCount}
+          />
+        )}
 
-            <h1 className="text-foreground text-2xl leading-snug font-bold tracking-tight">
-              {lesson.title}
-            </h1>
-
-            {/* NPC Story Bubble */}
-            <div className="bg-background flex items-start gap-3 rounded-[12px] p-3.5">
-              <div
-                aria-hidden="true"
-                className="bg-primary-soft text-primary-ink flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-              >
-                <Bot className="h-5 w-5" />
-              </div>
-              <div className="space-y-1">
-                <p className="text-primary-ink text-xs font-bold">{npcName}</p>
-                {lesson.story.lines.map((line, idx) => (
-                  <p key={idx} className="text-foreground text-sm leading-relaxed">
-                    {line}
-                  </p>
-                ))}
-              </div>
-            </div>
-
-            {/* Analogy Callout */}
-            <div className="border-primary/25 bg-primary-soft/60 rounded-[12px] border p-3.5 text-sm">
-              <p className="text-primary-ink flex items-center gap-1.5 font-bold">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                <span>{tMission('analogyTitle')}</span>
-              </p>
-              <p className="text-foreground mt-1 leading-relaxed">{lesson.analogy}</p>
-            </div>
-
-            {/* Mission Task */}
-            <div className="border-border space-y-2 border-t pt-3">
-              <h2 className="text-foreground flex items-center gap-1.5 text-sm font-bold">
-                <Target className="text-success-ink h-4 w-4" aria-hidden="true" />
-                <span>{tMission('taskTitle')}</span>
-              </h2>
-              <p className="text-foreground text-sm leading-relaxed font-medium">
-                {lesson.instructions}
-              </p>
-
-              {lesson.tests && lesson.tests.length > 0 && (
-                <div className="pt-1">
-                  <p className="text-muted-foreground mb-1.5 text-xs font-bold">
-                    {tMission('checklistTitle')}
-                  </p>
-                  <ul className="space-y-1.5">
-                    {lesson.tests.map((testCase, idx) => {
-                      const result = testResults[idx];
-                      const passed = result?.passed === true;
-                      return (
-                        <li
-                          key={testCase.name}
-                          className="text-foreground flex items-start gap-2 text-sm"
-                        >
-                          {passed ? (
-                            <CheckCircle2
-                              className="text-success-ink mt-0.5 h-4 w-4 shrink-0"
-                              aria-hidden="true"
-                            />
-                          ) : (
-                            <Circle
-                              className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0"
-                              aria-hidden="true"
-                            />
-                          )}
-                          <span className={passed ? 'text-success-ink font-semibold' : ''}>
-                            {testCase.name}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Optional Widget Slot (D-04) */}
-          {lesson.widget === 'page-inspector' && lesson.widgetData && (
-            <PageInspectorWidget data={lesson.widgetData} />
-          )}
-
-          {/* 3-Level Hint Panel (D-03, FX-08) */}
-          <div ref={hintSectionRef}>
-            <HintPanel
-              lesson={lesson}
-              unlockedLevel={hintLevel}
-              coins={coins}
-              currentLearnerCode={currentLearnerCodeForDiff}
-              solutionCode={solutionCode}
-              canApplySolution={isCodeType}
-              onUnlockHint={handleUnlockHint}
-              onApplySolution={handleApplySolution}
-            />
-          </div>
-        </section>
-
-        {/* Column 2: Interactive Challenge / Code Editor */}
-        <section
-          className={cn(
-            'space-y-4',
-            hasPreview ? 'lg:col-span-4' : 'lg:col-span-8',
-            mobileTab !== 'code' && 'hidden lg:block',
-          )}
-        >
-          {lesson.type === 'code' && (
-            <CodeChallenge
-              lesson={lesson}
-              files={files}
-              activeFile={activeFile}
-              onActiveFileChange={setActiveFile}
-              onCodeChange={handleCodeChange}
-              highlightLine={highlightedLine}
-            />
-          )}
-
-          {lesson.type === 'bughunt' && (
-            <BugHuntChallenge
-              lesson={lesson}
-              files={files}
-              activeFile={activeFile}
-              onActiveFileChange={setActiveFile}
-              onCodeChange={handleCodeChange}
-              highlightLine={highlightedLine}
-            />
-          )}
-
-          {lesson.type === 'boss' && (
-            <CodeChallenge
-              lesson={lesson}
-              files={files}
-              activeFile={activeFile}
-              onActiveFileChange={setActiveFile}
-              onCodeChange={handleCodeChange}
-              highlightLine={highlightedLine}
-            />
-          )}
-
-          {lesson.type === 'quiz' && (
-            <QuizChallenge
-              lesson={lesson}
-              selectedOptionId={selectedOptionId}
-              onSelect={(id) => {
-                setSelectedOptionId(id);
-                setSavedIndicator(false);
-              }}
-            />
-          )}
-
-          {lesson.type === 'blocks' && (
-            <BlocksChallenge
-              lesson={lesson}
-              order={blocksOrder}
-              onOrderChange={(nextOrder) => {
-                setBlocksOrder(nextOrder);
-                setSavedIndicator(false);
-              }}
-            />
-          )}
-
-          {lesson.type === 'fill' && (
-            <FillChallenge
-              lesson={lesson}
-              answers={fillAnswers}
-              onAnswerChange={(blankId, value) => {
-                setFillAnswers((prev) => ({ ...prev, [blankId]: value }));
-                setSavedIndicator(false);
-              }}
-            />
-          )}
-
-          {lesson.type === 'predict' && (
-            <PredictChallenge
-              lesson={lesson}
-              selectedOptionId={selectedOptionId}
-              onSelect={(id) => {
-                setSelectedOptionId(id);
-                setSavedIndicator(false);
-              }}
-            />
-          )}
-        </section>
-
-        {/* Column 3: Live Sandboxed Preview + Progressive Disclosure Console */}
-        {hasPreview && (
+        <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* Column 1: Story, Analogy, Mission, Optional Widget, Hints */}
           <section
             className={cn(
-              'flex flex-col gap-4 lg:col-span-4',
-              mobileTab !== 'preview' && 'hidden lg:flex',
+              'space-y-4 lg:col-span-4',
+              mobileTab !== 'mission' && 'hidden lg:block',
             )}
           >
-            <div className="min-h-[300px] flex-1">
-              <PreviewPane
-                files={previewFiles}
-                tests={isCodeType ? lesson.tests : undefined}
-                testRunNonce={testRunNonce}
-                onConsoleClear={handleConsoleClear}
-                onConsoleEntry={handleConsoleEntry}
-                onRuntimeError={handleRuntimeError}
-                onTestResults={handleCodeTestResults}
-              />
+            <div className="space-y-3 rounded-[var(--radius-card)] border-2 border-border bg-surface p-5 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Badge variant={lesson.type === 'boss' ? 'warning' : 'primary'}>
+                  {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
+                </Badge>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{tMission('estimatedTime', { minutes: lesson.estimatedMinutes })}</span>
+                </span>
+              </div>
+
+              <h1 className="text-2xl leading-snug font-bold tracking-tight text-foreground">
+                {lesson.title}
+              </h1>
+
+              {/* NPC Story Bubble */}
+              <div className="flex items-start gap-3 rounded-[12px] bg-background p-3.5">
+                <div
+                  aria-hidden="true"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-ink"
+                >
+                  <Bot className="h-5 w-5" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xs font-bold text-primary-ink">{npcName}</p>
+                  {lesson.story.lines.map((line, idx) => (
+                    <p key={idx} className="text-sm leading-relaxed text-foreground">
+                      {line}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              {/* Analogy Callout */}
+              <div className="rounded-[12px] border border-primary/25 bg-primary-soft/60 p-3.5 text-sm">
+                <p className="flex items-center gap-1.5 font-bold text-primary-ink">
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  <span>{tMission('analogyTitle')}</span>
+                </p>
+                <p className="mt-1 leading-relaxed text-foreground">{lesson.analogy}</p>
+              </div>
+
+              {/* Mission Task */}
+              <div className="space-y-2 border-t border-border pt-3">
+                <h2 className="flex items-center gap-1.5 text-sm font-bold text-foreground">
+                  <Target className="h-4 w-4 text-success-ink" aria-hidden="true" />
+                  <span>{tMission('taskTitle')}</span>
+                </h2>
+                <p className="text-sm leading-relaxed font-medium text-foreground">
+                  {lesson.instructions}
+                </p>
+
+                {lesson.tests && lesson.tests.length > 0 && (
+                  <div className="pt-1">
+                    <p className="mb-1.5 text-xs font-bold text-muted-foreground">
+                      {tMission('checklistTitle')}
+                    </p>
+                    <ul className="space-y-1.5">
+                      {lesson.tests.map((testCase, idx) => {
+                        const result = testResults[idx];
+                        const passed = result?.passed === true;
+                        return (
+                          <li
+                            key={testCase.name}
+                            className="flex items-start gap-2 text-sm text-foreground"
+                          >
+                            {passed ? (
+                              <CheckCircle2
+                                className="mt-0.5 h-4 w-4 shrink-0 text-success-ink"
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <Circle
+                                className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span className={passed ? 'font-semibold text-success-ink' : ''}>
+                              {testCase.name}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+              </div>
             </div>
 
-            <ConsolePane entries={consoleEntries} visible={showConsole} />
+            {/* Optional Widget Slot (D-04) */}
+            {lesson.widget === 'page-inspector' && lesson.widgetData && (
+              <PageInspectorWidget data={lesson.widgetData} />
+            )}
+
+            {/* 3-Level Hint Panel (D-03, D-06, FX-08) */}
+            <div ref={hintSectionRef}>
+              <HintPanel
+                lesson={lesson}
+                unlockedLevel={hintLevel}
+                coins={coins}
+                currentLearnerCode={currentLearnerCodeForDiff}
+                solutionCode={solutionCode}
+                canApplySolution={isCodeType}
+                onUnlockHint={handleUnlockHint}
+                onApplySolution={handleApplySolution}
+              />
+            </div>
           </section>
-        )}
+
+          {/* Column 2: Interactive Challenge / Code Editor */}
+          <section
+            className={cn(
+              'space-y-4',
+              hasPreview ? 'lg:col-span-4' : 'lg:col-span-8',
+              mobileTab !== 'code' && 'hidden lg:block',
+            )}
+          >
+            {lesson.type === 'code' && (
+              <CodeChallenge
+                lesson={lesson}
+                files={files}
+                activeFile={activeFile}
+                onActiveFileChange={setActiveFile}
+                onCodeChange={handleCodeChange}
+                highlightLine={highlightedLine}
+              />
+            )}
+
+            {lesson.type === 'bughunt' && (
+              <BugHuntChallenge
+                lesson={lesson}
+                files={files}
+                activeFile={activeFile}
+                onActiveFileChange={setActiveFile}
+                onCodeChange={handleCodeChange}
+                highlightLine={highlightedLine}
+              />
+            )}
+
+            {lesson.type === 'boss' && (
+              <CodeChallenge
+                lesson={lesson}
+                files={files}
+                activeFile={activeFile}
+                onActiveFileChange={setActiveFile}
+                onCodeChange={handleCodeChange}
+                highlightLine={highlightedLine}
+              />
+            )}
+
+            {lesson.type === 'quiz' && (
+              <QuizChallenge
+                lesson={lesson}
+                selectedOptionId={selectedOptionId}
+                onSelect={(id) => {
+                  setSelectedOptionId(id);
+                  setSavedIndicator(false);
+                  setLastInteractionAt(Date.now());
+                }}
+              />
+            )}
+
+            {lesson.type === 'blocks' && (
+              <BlocksChallenge
+                lesson={lesson}
+                order={blocksOrder}
+                onOrderChange={(nextOrder) => {
+                  setBlocksOrder(nextOrder);
+                  setSavedIndicator(false);
+                  setLastInteractionAt(Date.now());
+                }}
+              />
+            )}
+
+            {lesson.type === 'fill' && (
+              <FillChallenge
+                lesson={lesson}
+                answers={fillAnswers}
+                onAnswerChange={(blankId, value) => {
+                  setFillAnswers((prev) => ({ ...prev, [blankId]: value }));
+                  setSavedIndicator(false);
+                  setLastInteractionAt(Date.now());
+                }}
+              />
+            )}
+
+            {lesson.type === 'predict' && (
+              <PredictChallenge
+                lesson={lesson}
+                selectedOptionId={selectedOptionId}
+                onSelect={(id) => {
+                  setSelectedOptionId(id);
+                  setSavedIndicator(false);
+                  setLastInteractionAt(Date.now());
+                }}
+              />
+            )}
+          </section>
+
+          {/* Column 3: Live Sandboxed Preview + Progressive Disclosure Console */}
+          {hasPreview && (
+            <section
+              className={cn(
+                'flex flex-col gap-4 lg:col-span-4',
+                mobileTab !== 'preview' && 'hidden lg:flex',
+              )}
+            >
+              <div className="min-h-[300px] flex-1">
+                <PreviewPane
+                  files={previewFiles}
+                  tests={isCodeType ? lesson.tests : undefined}
+                  testRunNonce={testRunNonce}
+                  onConsoleClear={handleConsoleClear}
+                  onConsoleEntry={handleConsoleEntry}
+                  onRuntimeError={handleRuntimeError}
+                  onTestResults={handleCodeTestResults}
+                />
+              </div>
+
+              <ConsolePane entries={consoleEntries} visible={showConsole} />
+            </section>
+          )}
+        </div>
       </main>
 
       {/* Bottom Action Bar */}
-      <footer className="border-border bg-surface/95 fixed inset-x-0 bottom-0 z-30 border-t backdrop-blur">
+      <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Button variant="secondary" size="default" onClick={handleReset}>
@@ -670,8 +785,8 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             </Button>
 
             {savedIndicator && (
-              <span className="text-muted-foreground hidden items-center gap-1.5 text-xs font-medium sm:inline-flex">
-                <Save className="text-success-ink h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden items-center gap-1.5 text-xs font-medium text-muted-foreground sm:inline-flex">
+                <Save className="h-3.5 w-3.5 text-success-ink" aria-hidden="true" />
                 <span>{tActions('saved')}</span>
               </span>
             )}
@@ -690,6 +805,16 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
         </div>
       </footer>
 
+      {/* Struggle Detection Prompt (FX-19) */}
+      <StrugglePrompt
+        open={struggleOpen && feedbackStatus === 'idle'}
+        onOpenHint={handleRequestHintFromPrompt}
+        onDismiss={() => {
+          setStruggleOpen(false);
+          setStruggleDismissed(true);
+        }}
+      />
+
       {/* Slide-up Feedback Sheet */}
       <FeedbackSheet
         lesson={lesson}
@@ -699,7 +824,42 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
         translatedError={translatedError}
         retryMessage={retryMessage}
         onDismiss={() => setFeedbackStatus('idle')}
-        onRequestHint={handleRequestHintFromFeedback}
+        onRequestHint={handleRequestHintFromPrompt}
+        onContinueAfterPass={handleOpenReward}
+      />
+
+      {/* Reward Modal (XP count-up, stars, badges, confetti, FX-37) */}
+      <RewardModal
+        open={rewardOpen}
+        lesson={lesson}
+        outcome={completionOutcome}
+        needsOnboarding={needsOnboardingAfterReward}
+        hasNextLesson={Boolean(nextLesson)}
+        onContinueToOnboarding={() => {
+          setRewardOpen(false);
+          setOnboardingOpen(true);
+        }}
+        onGoToMap={() => {
+          setRewardOpen(false);
+          router.push('/map');
+        }}
+        onGoToNextLesson={() => {
+          setRewardOpen(false);
+          if (nextLesson) {
+            router.push(`/lesson/${nextLesson.id}`);
+          } else {
+            router.push('/map');
+          }
+        }}
+      />
+
+      {/* Onboarding Modal (D-01: skippable 3 questions + avatar after w0-l1 Reward) */}
+      <OnboardingModal
+        open={onboardingOpen}
+        onDone={() => {
+          setOnboardingOpen(false);
+          router.push('/map');
+        }}
       />
     </div>
   );

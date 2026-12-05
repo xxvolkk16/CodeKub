@@ -19,6 +19,7 @@ export interface FeedbackSheetProps {
   retryMessage?: string;
   onDismiss: () => void;
   onRequestHint: () => void;
+  onContinueAfterPass?: () => void;
 }
 
 export function FeedbackSheet({
@@ -30,6 +31,7 @@ export function FeedbackSheet({
   retryMessage,
   onDismiss,
   onRequestHint,
+  onContinueAfterPass,
 }: FeedbackSheetProps) {
   const t = useTranslations('lesson.feedback');
 
@@ -122,7 +124,18 @@ export function FeedbackSheet({
 
         <div className="flex shrink-0 flex-wrap items-center gap-2.5">
           {isPassed ? (
-            nextLesson ? (
+            onContinueAfterPass ? (
+              <Button
+                variant="game3d"
+                size="lg"
+                onClick={onContinueAfterPass}
+                data-testid="feedback-open-reward"
+                className="w-full sm:w-auto"
+              >
+                <span>{t('nextLesson')}</span>
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Button>
+            ) : nextLesson ? (
               <Link
                 href={`/lesson/${nextLesson.id}`}
                 className={cn(
@@ -135,7 +148,7 @@ export function FeedbackSheet({
               </Link>
             ) : (
               <Link
-                href="/"
+                href="/map"
                 className={cn(
                   buttonVariants({ variant: 'game3d', size: 'lg' }),
                   'w-full sm:w-auto',
