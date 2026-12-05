@@ -112,4 +112,53 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     await page.getByTestId('feedback-open-reward').click();
     await expect(page.getByTestId('reward-modal')).toContainText('ปราบ Boss สำเร็จ');
   });
+
+  test('collapses cleared world section by default on /map while keeping incomplete worlds open', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        'codequest-guest-game-v1',
+        JSON.stringify({
+          state: {
+            xp: 40,
+            coins: 30,
+            lessonProgress: {
+              'w0-l1': {
+                status: 'completed',
+                attempts: 1,
+                hintsUsed: 0,
+                stars: 3,
+                completedAt: '2026-12-05T10:00:00.000Z',
+              },
+              'w0-l2': {
+                status: 'completed',
+                attempts: 1,
+                hintsUsed: 0,
+                stars: 3,
+                completedAt: '2026-12-05T10:05:00.000Z',
+              },
+            },
+          },
+          version: 0,
+        }),
+      );
+    });
+
+    await page.goto('/map');
+
+    // Cleared World 0 defaults to collapsed
+    await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByTestId('map-node-w0-l1')).toHaveCount(0);
+
+    // Incomplete World 1 stays expanded by default
+    await expect(page.getByTestId('world-toggle-1')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByTestId('map-node-w1-l1')).toBeVisible();
+
+    // User can still click World 0 header to expand and review sub-lessons
+    await page.getByTestId('world-toggle-0').click();
+    await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByTestId('map-node-w0-l1')).toBeVisible();
+  });
 });

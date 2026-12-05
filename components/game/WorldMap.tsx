@@ -31,12 +31,12 @@ export function WorldMap({ lessons }: WorldMapProps) {
   const timezone = useGameStore((s) => s.timezone);
 
   const [reviewOpen, setReviewOpen] = useState(false);
-  const [collapsedWorlds, setCollapsedWorlds] = useState<Record<number, boolean>>({});
+  const [expandedOverrides, setExpandedOverrides] = useState<Record<number, boolean>>({});
 
-  const toggleWorld = (worldNum: number) => {
-    setCollapsedWorlds((prev) => ({
+  const toggleWorld = (worldNum: number, currentlyExpanded: boolean) => {
+    setExpandedOverrides((prev) => ({
       ...prev,
-      [worldNum]: !prev[worldNum],
+      [worldNum]: !currentlyExpanded,
     }));
   };
 
@@ -213,10 +213,12 @@ export function WorldMap({ lessons }: WorldMapProps) {
         <div className="space-y-6">
           {worlds.map(([worldNum, worldLessons]) => {
             const meta = getWorldMeta(worldNum);
-            const isExpanded = !collapsedWorlds[worldNum];
             const completedInWorld = worldLessons.filter(
               (l) => lessonStatuses.get(l.id)?.state === 'completed',
             ).length;
+            const isWorldCompleted =
+              worldLessons.length > 0 && completedInWorld === worldLessons.length;
+            const isExpanded = expandedOverrides[worldNum] ?? !isWorldCompleted;
             const panelId = `world-lessons-${worldNum}`;
 
             return (
@@ -224,7 +226,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
                 <h2 className="m-0">
                   <button
                     type="button"
-                    onClick={() => toggleWorld(worldNum)}
+                    onClick={() => toggleWorld(worldNum, isExpanded)}
                     aria-expanded={isExpanded}
                     aria-controls={panelId}
                     data-testid={`world-toggle-${worldNum}`}
