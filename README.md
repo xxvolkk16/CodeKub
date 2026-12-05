@@ -2,12 +2,22 @@
 
 เว็บแอปสอนเขียนโค้ดทั้ง **Frontend** และ **Backend** ในรูปแบบเกมภาษาไทยสำหรับผู้เริ่มต้นที่ไม่มีพื้นฐานสายเทคนิค เป้าหมายปลายทางคือให้ผู้เรียนสร้าง **"เว็บร้านค้าของตัวเอง"** ที่มีหน้าร้าน, API, ฐานข้อมูล และเปิดใช้งานจริงได้
 
-## สถานะการพัฒนาปัจจุบัน
+## วัตถุประสงค์ (Objective)
 
-- **Phase 0 (Setup & Landing):** Next.js 15 App Router, TypeScript strict, Tailwind CSS v4, `next-intl` (ภาษาไทยเริ่มต้น), WCAG 2.2 AA, GitHub Actions CI
-- **Phase 1 (Lesson Engine):** ระบบเนื้อหา YAML + Zod schema, Sandbox `<iframe sandbox="allow-scripts">` + Loop Guard, CodeMirror 6, ตัวแปล error ภาษาไทยที่เป็นมิตร, Hint 3 ระดับ (Nudge / Pointer / Diff), และโหมดภารกิจ 7 รูปแบบ (`code`, `quiz`, `blocks`, `fill`, `bughunt`, `predict`, `boss`)
-- **Phase 2 (Game Systems):** ระบบ XP / Level / เหรียญ / Streak + Freeze / เหรียญตรา / Boss Battle / Spaced Repetition / World Map (บันทึกแบบ Guest ใน `localStorage`)
-- **ถัดไป (Phase 3+):** ระบบบัญชีผู้ใช้ + PostgreSQL/Prisma, เนื้อหาหลักสูตร MVP ครบทุกโลก (โลก 0–3, 5, 6) และระบบ Deploy ผลงาน
+โปรเจกต์นี้สร้างขึ้นโดยมีเป้าหมายหลักเพื่อให้ผู้พัฒนาได้ **ทบทวนและลงมือปฏิบัติเนื้อหาการพัฒนาเว็บไซต์แบบครบวงจร (Full-Stack Web Development)** ตั้งแต่พื้นฐาน Frontend (HTML, CSS, JavaScript, UX/UI, Accessibility) ไปจนถึง Backend (API, Database, Authentication, Testing, CI/CD และ Deployment) โดยถ่ายทอดออกมาในรูปแบบเกมสอนเขียนโค้ดที่อ่านง่าย เป็นมิตร และลองรันโค้ดได้จริงในเบราว์เซอร์
+
+## แผนการพัฒนาทั้งหมด (Roadmap: Phase 0 – Phase 7)
+
+| Phase       | ชื่อ Phase                      | สถานะ         | ขอบเขตและผลลัพธ์หลัก                                                                                                                                                                                                                                                          |
+| ----------- | ----------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Phase 0** | Setup & Landing               | ✅ เสร็จแล้ว    | โครงสร้าง Next.js 15 + TypeScript strict, Tailwind CSS v4, `next-intl` (ภาษาไทย), Design Tokens, หน้า Landing, WCAG 2.2 AA และ GitHub Actions CI                                                                                                                             |
+| **Phase 1** | Lesson Engine                 | ✅ เสร็จแล้ว    | ระบบเนื้อหา YAML + Zod schema, Sandbox `<iframe sandbox="allow-scripts">` + Loop Guard, CodeMirror 6, ตัวแปล error ภาษาไทย, Hint 3 ระดับ (Nudge / Pointer / Diff), Content CI ใน Chromium และภารกิจครบ 7 รูปแบบ (`code`, `quiz`, `blocks`, `fill`, `bughunt`, `predict`, `boss`) |
+| **Phase 2** | Game Systems                  | ✅ เสร็จแล้ว    | ระบบ XP / Level / เหรียญ / Streak + Freeze / เหรียญตรา / Boss Battle / Spaced Repetition / World Map (โหมด Guest ผ่าน `localStorage`)                                                                                                                                         |
+| **Phase 3** | Accounts & Persistence        | 🔜 ถัดไป       | ระบบสมัคร/ล็อกอิน (Auth.js — Magic Link + Google), ฐานข้อมูล PostgreSQL + Prisma, โอนความคืบหน้าจาก Guest เข้าบัญชีผู้ใช้ และ API บันทึก progress แบบ Server Authority                                                                                                                    |
+| **Phase 4** | Content MVP (Frontend Worlds) | ⏳ รอดำเนินการ | เนื้อหาหลักสูตรครบ **โลก 0–3** (ปฐมนิเทศ, HTML, CSS, JavaScript + DOM) พร้อม Boss ประจำโลก                                                                                                                                                                                       |
+| **Phase 5** | Backend Worlds                | ⏳ รอดำเนินการ | จำลองรัน Backend ฝั่ง Client (`node-sim` Web Worker + API Tester), รัน SQL ด้วย `sql.js` และเนื้อหา **โลก 5–6** (API & Backend ฉบับ MVP 10 ด่าน, Database ฉบับ MVP 8 ด่าน) พร้อม Boss                                                                                                  |
+| **Phase 6** | Polish & Launch               | ⏳ รอดำเนินการ | ขัดเกลา UX/Onboarding, เสียงและอนิเมชัน, Accessibility ครบระบบ, Analytics (PostHog), Error Tracking (Sentry), SEO/OG Card, PDPA และทดสอบ Beta                                                                                                                                  |
+| **Phase 7** | Post-MVP                      | ⏳ แผนระยะยาว | เนื้อหาเพิ่มเติม (โลก 4 React, โลก 7 Auth & Security, โลก 8 Deploy ผลงานจริง), AI Mentor, ระบบ League และโหมดห้องเรียน (Classroom)                                                                                                                                                 |
 
 ## Tech Stack
 
