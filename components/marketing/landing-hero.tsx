@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Bot, Code2, Eye, Sparkles } from 'lucide-react';
+import { ArrowRight, Code2, Sparkles } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { NongBitMascot } from '@/components/ui/pixel-mascot';
 import { ResumeBanner } from '@/components/marketing/resume-banner';
 import { cn } from '@/lib/utils';
 
@@ -48,15 +49,15 @@ export function LandingHero() {
             <ResumeBanner />
           </div>
 
-          <div className="border-border bg-surface flex w-full max-w-xl items-start gap-3 rounded-[var(--radius-card)] border-2 p-4 shadow-sm">
+          <div className="border-warning bg-warning-soft/70 flex w-full max-w-xl items-start gap-3 rounded-[var(--radius-card)] border-2 p-4 shadow-sm">
             <div
               aria-hidden="true"
-              className="bg-primary-soft text-primary-ink flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+              className="bg-surface flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-xs"
             >
-              <Bot className="h-6 w-6" />
+              <NongBitMascot className="h-10 w-10" mood="tip" />
             </div>
             <div className="space-y-1">
-              <p className="text-primary-ink text-sm font-bold">{tHero('mascotLabel')}</p>
+              <p className="text-warning-ink text-sm font-bold">{tHero('mascotLabel')}</p>
               <p className="text-foreground text-sm leading-relaxed">{tHero('mascotSpeech')}</p>
             </div>
           </div>
@@ -73,12 +74,19 @@ export function LandingHero() {
             </div>
 
             <div className="space-y-4">
-              <div className="border-border rounded-[12px] border bg-[#1E1B2E] p-4 text-[#FFF9F0]">
-                <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#C8C2DE]">
-                  <Code2 className="h-4 w-4 text-[#7DF0D4]" aria-hidden="true" />
-                  <span>{tPreview('codeLabel')}</span>
+              <div className="overflow-hidden rounded-[12px] border border-[#352F52] bg-[#1E1B2E] text-[#FFF9F0] shadow-xs">
+                <div className="flex items-center justify-between border-b border-[#352F52] bg-[#171426] px-3.5 py-2 text-xs font-semibold text-[#C8C2DE]">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
+                    </span>
+                    <Code2 className="ml-1 h-3.5 w-3.5 text-[#7DF0D4]" aria-hidden="true" />
+                    <span className="font-mono">{tPreview('codeLabel')}</span>
+                  </span>
                 </div>
-                <pre className="overflow-x-auto font-mono text-sm leading-relaxed">
+                <pre className="overflow-x-auto p-4 font-mono text-sm leading-relaxed">
                   <code>
                     <span className="text-[#A89BFF]">&lt;h1&gt;</span>
                     <span>{tPreview('shopSign')}</span>
@@ -91,14 +99,20 @@ export function LandingHero() {
                 </pre>
               </div>
 
-              <div className="border-border bg-background rounded-[12px] border-2 border-dashed p-4">
-                <div className="text-muted-foreground mb-2 flex items-center gap-2 text-xs font-semibold">
-                  <Eye className="text-success-ink h-4 w-4" aria-hidden="true" />
-                  <span>{tPreview('resultLabel')}</span>
+              <div className="border-border bg-surface overflow-hidden rounded-[12px] border-2 shadow-xs">
+                <div className="border-border bg-surface-muted flex items-center gap-2 border-b px-3 py-2">
+                  <span className="inline-flex items-center gap-1.5" aria-hidden="true">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
+                  </span>
+                  <span className="bg-surface text-muted-foreground flex-1 truncate rounded-full px-3 py-0.5 font-mono text-[11px] font-medium">
+                    preview.html • {tPreview('resultLabel')}
+                  </span>
                 </div>
-                <div className="bg-surface rounded-[10px] p-4 shadow-xs">
-                  <p className="text-foreground text-2xl font-bold">{tPreview('shopSign')}</p>
-                  <p className="text-muted-foreground mt-1 text-sm">{tPreview('shopTagline')}</p>
+                <div className="bg-primary px-4 py-3 text-center text-white">
+                  <p className="text-xl font-bold">{tPreview('shopSign')}</p>
+                  <p className="mt-0.5 text-xs font-medium text-white">{tPreview('shopTagline')}</p>
                 </div>
               </div>
             </div>

@@ -2,10 +2,11 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Coins, Compass, Flame, Home, Shield, Volume2, VolumeX, X } from 'lucide-react';
+import { Coins, Flame, Home, Shield, Volume2, VolumeX, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { NongBitMascot } from '@/components/ui/pixel-mascot';
 import { getAvatarById, getRankForLevel } from '@/lib/game/level';
 import { canBuyStreakFreeze, MAX_STREAK_FREEZES, STREAK_FREEZE_COST } from '@/lib/game/streak';
 import { getLevelProgress } from '@/lib/game/xp';
@@ -47,9 +48,9 @@ export function GameTopBar({ leftSlot, rightExtra }: GameTopBarProps) {
               >
                 <span
                   aria-hidden="true"
-                  className="bg-primary flex h-9 w-9 items-center justify-center rounded-[10px] text-white"
+                  className="bg-primary-soft flex h-10 w-10 items-center justify-center rounded-[12px] shadow-xs"
                 >
-                  <Compass className="h-5 w-5" />
+                  <NongBitMascot className="h-8 w-8" />
                 </span>
                 <span className="hidden text-base font-bold sm:inline">{tBrand('name')}</span>
               </Link>
@@ -70,7 +71,7 @@ export function GameTopBar({ leftSlot, rightExtra }: GameTopBarProps) {
           {rightExtra}
 
           {/* XP Bar & Level */}
-          <div className="border-border bg-background hidden items-center gap-2.5 rounded-[12px] border px-3 py-1.5 md:flex">
+          <div className="border-border bg-surface hidden items-center gap-2.5 rounded-full border px-3.5 py-1.5 shadow-xs md:flex">
             <span aria-hidden="true" className="text-lg">
               {avatar.emoji}
             </span>
@@ -108,7 +109,7 @@ export function GameTopBar({ leftSlot, rightExtra }: GameTopBarProps) {
               aria-expanded={streakOpen}
               aria-label={`${t('streakTitle')}: ${t('streakDays', { count: streak.current })}`}
               data-testid="topbar-streak-btn"
-              className="bg-warning-soft text-warning-ink hover:bg-warning/40 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold transition-colors"
+              className="border-warning/60 bg-warning-soft text-warning-ink hover:bg-warning/40 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-bold shadow-xs transition-colors"
             >
               <Flame className="h-4 w-4" aria-hidden="true" />
               <span>{streak.current}</span>
@@ -177,7 +178,11 @@ export function GameTopBar({ leftSlot, rightExtra }: GameTopBarProps) {
           </div>
 
           {/* Coins Counter */}
-          <Badge variant="primary" data-testid="topbar-coins">
+          <Badge
+            variant="primary"
+            data-testid="topbar-coins"
+            className="min-h-[36px] px-3.5 shadow-xs"
+          >
             <Coins className="h-4 w-4" aria-hidden="true" />
             <span className="sr-only">{t('coinsUnit', { count: coins })}</span>
             <span aria-hidden="true">{coins}</span>

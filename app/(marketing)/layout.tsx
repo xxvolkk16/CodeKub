@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { Compass } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
+import { NongBitMascot } from '@/components/ui/pixel-mascot';
 import { cn } from '@/lib/utils';
 
 export default async function MarketingLayout({ children }: { children: ReactNode }) {
@@ -28,9 +28,9 @@ export default async function MarketingLayout({ children }: { children: ReactNod
           >
             <span
               aria-hidden="true"
-              className="bg-primary flex h-10 w-10 items-center justify-center rounded-[12px] text-white shadow-sm"
+              className="bg-primary-soft flex h-10 w-10 items-center justify-center rounded-[12px] shadow-xs"
             >
-              <Compass className="h-5 w-5" />
+              <NongBitMascot className="h-8 w-8" />
             </span>
             <span className="flex flex-col leading-tight">
               <span className="text-lg font-bold tracking-tight">{tBrand('name')}</span>
