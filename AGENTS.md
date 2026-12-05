@@ -32,6 +32,9 @@
 - **D-03 (Hint ระดับ 3 & Schema):** ใน YAML เก็บ `hints` **2 ระดับพอดี** (`[0]` Nudge ฟรี, `[1]` Pointer 5 เหรียญ); ระดับ 3 (15 เหรียญ) แสดง `solution` แบบ **diff** (FX-08) เทียบโค้ดผู้เรียน + ฟิลด์ `solutionExplanation: [{ line, text }]`
 - **D-04 (Challenge Types & `widget`):** คง Challenge Types ไว้ **7 แบบเท่านั้น** (`quiz | blocks | fill | code | bughunt | predict | boss`) ไม่เพิ่ม `interactive`; ใช้ฟิลด์ไม่บังคับ `widget` (`page-inspector | code-stepper | request-journey`) ฝังในด่านประเภทใดก็ได้ (ด่าน 0.5 = `quiz` + `widget: page-inspector`)
 - **D-05 (เครื่องมือ Phase 0):** ใช้ **`next-intl`** สำหรับ i18n, **Tailwind CSS v4**, และยึด **WCAG 2.2 AA** เป็นเกณฑ์ Accessibility เดียวทั้งระบบ
+- **D-06 (Hint ระดับ 3 ของด่านที่ไม่ใช่โค้ด):** ด่าน `quiz / predict / blocks / fill` ระดับ 3 แสดงคำตอบที่ถูกต้อง (ไฮไลต์ตัวเลือก / ลำดับ / คำในช่อง) + `solutionExplanation` (ไม่ใช้ diff; `line` เป็นฟิลด์ไม่บังคับ)
+- **D-07 (Content Validator):** รัน tests ของด่านใน **Chromium จริงผ่าน Playwright** (ใช้ `iframeRunner` + `harness` ตัวเดียวกับของจริง) ไม่ใช้ jsdom
+- **D-08 (กฎภาษาในเนื้อหา):** ห้ามมีคำว่า "ผิด" (รวมคำประสมเช่น "ผิดปกติ", "ผิดพลาด") ในข้อความที่ผู้เรียนเห็น → **error**; ประโยคยาวเกิน 25 คำ (นับด้วย `Intl.Segmenter`) → **warning** ก่อน แล้วเปลี่ยนเป็น error ใน Phase 4
 
 ---
 
