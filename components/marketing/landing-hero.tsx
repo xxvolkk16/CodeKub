@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { ResumeBanner } from '@/components/marketing/resume-banner';
 import { cn } from '@/lib/utils';
 
 export function LandingHero() {
@@ -44,6 +45,7 @@ export function LandingHero() {
               <span className="sr-only">{tA11y('primaryCtaHint')}: </span>
               {tHero('ctaSubtext')}
             </p>
+            <ResumeBanner />
           </div>
 
           <div className="border-border bg-surface flex w-full max-w-xl items-start gap-3 rounded-[var(--radius-card)] border-2 p-4 shadow-sm">

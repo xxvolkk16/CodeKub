@@ -28,6 +28,10 @@
       "mascotLabel": "น้องบิต ผู้ช่วยคู่ใจ",
       "mascotSpeech": "สวัสดีช่างสร้างเว็บฝึกหัด! ป้ายร้านขนมป้าแดงกำลังรอคุณช่วยแก้ใน 60 วินาทีแรกเลยนะ"
     },
+    "resume": {
+      "label": "เล่นต่อจากที่ค้างไว้",
+      "button": "เล่นต่อ: {title}"
+    },
     "preview": {
       "codeLabel": "index.html",
       "resultLabel": "หน้าร้านจริง",
@@ -107,15 +111,117 @@
       "copyright": "© 2026 CodeQuest"
     }
   },
-  "lessonPlaceholder": {
-    "badge": "ด่าน 0.1 • โลก 0 ท่าเรือ",
-    "title": "แก้ป้ายร้านแรกของคุณ",
-    "description": "น้องบิตกำลังเตรียมห้องทดลองโค้ดและระบบตรวจภารกิจสำหรับด่านนี้ใน Phase 1 อีกไม่นานคุณจะได้แก้ป้ายร้านขนมป้าแดงจริง ๆ ตรงนี้เลย!",
-    "lessonIdLabel": "รหัสด่านที่เปิดอยู่",
-    "backToHome": "กลับหน้าแรก",
-    "nextStepTitle": "สิ่งที่จะมาถึงใน Phase 1 (Lesson Engine)",
-    "nextStep1": "ตัวแก้ไขโค้ด CodeMirror 6 พร้อมผลลัพธ์หน้าร้านแบบเรียลไทม์",
-    "nextStep2": "ระบบตรวจคำตอบอัตโนมัติพร้อมคำแนะนำภาษาไทยที่เป็นมิตร",
-    "nextStep3": "คำใบ้ 3 ระดับ (Nudge, Pointer และ Solution แบบ diff)"
+  "lesson": {
+    "header": {
+      "exitLabel": "ออกจากด่านกลับหน้าแรก",
+      "worldLesson": "โลก {world} • ด่าน {world}.{order}",
+      "streakLabel": "สตรีค {count} วัน",
+      "coinsLabel": "เหรียญ {count} เหรียญ",
+      "switchLessonLabel": "เลือกด่านตัวอย่าง"
+    },
+    "npcs": {
+      "captain_net": "กัปตันเน็ต",
+      "auntie_kanom": "ป้าขนม",
+      "designer_mew": "ดีไซเนอร์มิว",
+      "engineer_job": "วิศวกรจ๊อบ",
+      "nong_bit": "น้องบิต"
+    },
+    "tabs": {
+      "ariaLabel": "สลับมุมมองด่านเรียน",
+      "mission": "ภารกิจ",
+      "code": "โค้ด",
+      "preview": "ผลลัพธ์"
+    },
+    "mission": {
+      "analogyTitle": "เปรียบเทียบง่าย ๆ",
+      "taskTitle": "ภารกิจของคุณ",
+      "checklistTitle": "รายการตรวจสอบ",
+      "estimatedTime": "ใช้เวลาประมาณ {minutes} นาที",
+      "bughuntTip": "น้องบิตสงสัยว่าบั๊กตัวน้อยซ่อนอยู่แถวบรรทัดที่ {line} ลองตรวจดูนะ"
+    },
+    "editor": {
+      "ariaLabel": "พื้นที่เขียนโค้ดไฟล์ {filename}",
+      "fontSizeGroup": "ปรับขนาดตัวอักษรโค้ด",
+      "decreaseFont": "ลดขนาดตัวอักษร",
+      "increaseFont": "เพิ่มขนาดตัวอักษร"
+    },
+    "preview": {
+      "title": "หน้าร้านจริง (Preview)",
+      "iframeTitle": "ตัวอย่างหน้าเว็บจากโค้ดของคุณ",
+      "liveBadge": "อัปเดตอัตโนมัติ",
+      "updating": "กำลังอัปเดต..."
+    },
+    "console": {
+      "title": "บันทึกการทำงาน (Console)",
+      "empty": "ยังไม่มีข้อความในคอนโซล"
+    },
+    "toolbox": {
+      "symbolsLabel": "ปุ่มสัญลักษณ์ช่วยพิมพ์",
+      "insertSymbol": "แทรกสัญลักษณ์ {symbol}",
+      "snippetsTitle": "กล่องโค้ดสำเร็จรูป (กดเพื่อแทรก)"
+    },
+    "blocks": {
+      "instruction": "ลากวางหรือกดปุ่มลูกศรเพื่อเรียงลำดับบล็อกโค้ดจากบนลงล่าง",
+      "moveUp": "เลื่อนบล็อก {code} ขึ้น",
+      "moveDown": "เลื่อนบล็อก {code} ลง",
+      "dragHandle": "ลากเพื่อสลับตำแหน่งบล็อก {code}"
+    },
+    "fill": {
+      "instruction": "เติมข้อความในช่องว่างให้ครบเพื่อสร้างโค้ดที่สมบูรณ์",
+      "inputAria": "ช่องว่างที่ {index}: {placeholder}"
+    },
+    "predict": {
+      "codeTitle": "อ่านโค้ดนี้แล้วทายผลลัพธ์",
+      "optionsLabel": "ตัวเลือกคำตอบ"
+    },
+    "quiz": {
+      "optionsLabel": "ตัวเลือกคำตอบ"
+    },
+    "widget": {
+      "inspectorTitle": "ตาวิเศษส่องโค้ดเบื้องหลัง",
+      "inspectorHint": "ลองกดที่ส่วนต่าง ๆ บนหน้าร้านเพื่อดูโค้ด HTML ที่ซ่อนอยู่",
+      "inspectorCodeLabel": "โค้ดที่ซ่อนอยู่เบื้องหลัง",
+      "inspectorAnalogyLabel": "ความหมายแบบเข้าใจง่าย"
+    },
+    "hints": {
+      "title": "ตัวช่วยจากน้องบิต",
+      "encouragement": "ขอตัวช่วยเป็นเรื่องปกติ นักพัฒนาตัวจริงก็ค้นหาข้อมูลทุกวัน!",
+      "level1Button": "คำใบ้ที่ 1 (ฟรี)",
+      "level2Button": "คำใบ้ที่ 2 (ใช้ 5 เหรียญ)",
+      "level3Button": "ดูเฉลยแบบเทียบจุดต่าง (ใช้ 15 เหรียญ)",
+      "level1Title": "คำใบ้ที่ 1 • แนวคิด",
+      "level2Title": "คำใบ้ที่ 2 • ชี้จุดในโค้ด",
+      "level3Title": "คำใบ้ที่ 3 • เทียบจุดต่างกับเฉลย",
+      "diffLegendRemoved": "โค้ดเดิมของคุณ",
+      "diffLegendAdded": "ส่วนที่แนะนำในเฉลย",
+      "explanationTitle": "อธิบายทีละบรรทัด",
+      "lineLabel": "บรรทัด {line}",
+      "applySolution": "ลองนำโค้ดเฉลยไปใส่ในตัวแก้ไข",
+      "notEnoughCoins": "เหรียญยังไม่พอสำหรับตัวช่วยระดับนี้ ลองใช้คำใบ้ก่อนหน้าดูนะ"
+    },
+    "actions": {
+      "reset": "เริ่มใหม่",
+      "check": "ตรวจคำตอบ",
+      "checking": "กำลังตรวจ...",
+      "saved": "บันทึกอัตโนมัติแล้ว"
+    },
+    "feedback": {
+      "passTitle": "เยี่ยมมาก! ผ่านภารกิจแล้ว 🎉",
+      "retryTitle": "เกือบแล้ว! ลองปรับอีกนิดนะ 💡",
+      "recapLabel": "สิ่งที่ได้เรียนรู้วันนี้",
+      "realWorldLabel": "ใช้จริงตอนไหน?",
+      "rewardPreview": "+{xp} XP • +{coins} เหรียญ",
+      "nextLesson": "ไปด่านต่อไป",
+      "backToHome": "กลับหน้าแรก",
+      "askHint": "ขอคำใบ้",
+      "close": "ปิดแถบผลลัพธ์",
+      "technicalDetails": "ดูรายละเอียดเชิงเทคนิค (สำหรับผู้สนใจ)"
+    },
+    "notFound": {
+      "title": "ยังไม่พบด่านที่คุณเลือก",
+      "description": "ด่านนี้อาจกำลังอยู่ในแผนการสร้างใน Phase ถัดไป ลองกลับไปเริ่มจากด่านแรกกันก่อนนะ",
+      "goFirstLesson": "ไปด่าน 0.1 แก้ป้ายร้านแรก",
+      "backHome": "กลับหน้าแรก"
+    }
   }
 }
