@@ -60,30 +60,49 @@ export function HintPanel({
   return (
     <section
       aria-label={t('title')}
-      className="space-y-3 rounded-[18px] border-2 border-[#FDCB6E] bg-[#FFF4D6] p-4 shadow-xs"
+      className={cn(
+        'rounded-[18px] border-2 border-[#FDCB6E] bg-[#FFF4D6] shadow-xs',
+        unlockedLevel === 0 ? 'px-4 py-2.5' : 'space-y-3 p-4',
+      )}
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
           <div
             aria-hidden="true"
-            className="bg-surface flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-xs"
+            className="bg-surface flex h-10 w-10 shrink-0 items-center justify-center rounded-full shadow-xs"
           >
-            <NongBitMascot className="h-10 w-10" mood="tip" />
+            <NongBitMascot className="h-8 w-8" mood="tip" />
           </div>
-          <div>
+          <div className="min-w-0">
             <h2 className="text-foreground text-sm font-extrabold">{t('title')}</h2>
-            <p className="text-warning-ink text-xs leading-snug">{t('encouragement')}</p>
+            {unlockedLevel > 0 && (
+              <p className="text-warning-ink text-xs leading-snug">{t('encouragement')}</p>
+            )}
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-2">
+          {unlockedLevel === 0 && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => onUnlockHint(1, HINT_COSTS[1])}
+              className="shadow-xs"
+            >
+              <Lightbulb className="text-warning-ink h-4 w-4" aria-hidden="true" />
+              <span>{t('level1Button')}</span>
+            </Button>
+          )}
           {unlockedLevel > 0 && (
             <Badge variant="warning">
               <Coins className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{coins}</span>
             </Badge>
           )}
-          <Lightbulb className="h-6 w-6 fill-[#FDCB6E] text-[#D99100]" aria-hidden="true" />
+          <Lightbulb
+            className="hidden h-5 w-5 fill-[#FDCB6E] text-[#D99100] sm:block"
+            aria-hidden="true"
+          />
         </div>
       </div>
 
@@ -235,62 +254,52 @@ export function HintPanel({
         </div>
       )}
 
-      <div className="flex flex-col gap-2">
-        {isLessonCleared && unlockedLevel < 3 && (
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => onUnlockHint(3, 0)}
-            className="border-primary/40 bg-primary-soft/60 text-primary-ink hover:bg-primary-soft w-full justify-start"
-          >
-            <Sparkles className="text-primary-ink h-4 w-4" aria-hidden="true" />
-            <span>{t('freeReviewSolution')}</span>
-          </Button>
-        )}
+      {(unlockedLevel > 0 || isLessonCleared) && (
+        <div className={cn('flex flex-col gap-2', unlockedLevel === 0 && 'mt-2')}>
+          {isLessonCleared && unlockedLevel < 3 && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => onUnlockHint(3, 0)}
+              className="border-primary/40 bg-primary-soft/60 text-primary-ink hover:bg-primary-soft w-full justify-start"
+            >
+              <Sparkles className="text-primary-ink h-4 w-4" aria-hidden="true" />
+              <span>{t('freeReviewSolution')}</span>
+            </Button>
+          )}
 
-        {unlockedLevel === 0 && (
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => onUnlockHint(1, HINT_COSTS[1])}
-            className="w-full justify-start"
-          >
-            <Lightbulb className="text-warning-ink h-4 w-4" aria-hidden="true" />
-            <span>{t('level1Button')}</span>
-          </Button>
-        )}
+          {unlockedLevel === 1 && (
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={coins < HINT_COSTS[2]}
+              onClick={() => onUnlockHint(2, HINT_COSTS[2])}
+              className="w-full justify-start"
+            >
+              <Coins className="text-warning-ink h-4 w-4" aria-hidden="true" />
+              <span>{t('level2Button')}</span>
+            </Button>
+          )}
 
-        {unlockedLevel === 1 && (
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={coins < HINT_COSTS[2]}
-            onClick={() => onUnlockHint(2, HINT_COSTS[2])}
-            className="w-full justify-start"
-          >
-            <Coins className="text-warning-ink h-4 w-4" aria-hidden="true" />
-            <span>{t('level2Button')}</span>
-          </Button>
-        )}
+          {unlockedLevel === 2 && (
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={coins < HINT_COSTS[3]}
+              onClick={() => onUnlockHint(3, HINT_COSTS[3])}
+              className="w-full justify-start"
+            >
+              <Coins className="text-primary-ink h-4 w-4" aria-hidden="true" />
+              <span>{isCodeLesson ? t('level3Button') : t('level3ButtonNonCode')}</span>
+            </Button>
+          )}
 
-        {unlockedLevel === 2 && (
-          <Button
-            variant="secondary"
-            size="sm"
-            disabled={coins < HINT_COSTS[3]}
-            onClick={() => onUnlockHint(3, HINT_COSTS[3])}
-            className="w-full justify-start"
-          >
-            <Coins className="text-primary-ink h-4 w-4" aria-hidden="true" />
-            <span>{isCodeLesson ? t('level3Button') : t('level3ButtonNonCode')}</span>
-          </Button>
-        )}
-
-        {((unlockedLevel === 1 && coins < HINT_COSTS[2]) ||
-          (unlockedLevel === 2 && coins < HINT_COSTS[3])) && (
-          <p className="text-muted-foreground text-xs">{t('notEnoughCoins')}</p>
-        )}
-      </div>
+          {((unlockedLevel === 1 && coins < HINT_COSTS[2]) ||
+            (unlockedLevel === 2 && coins < HINT_COSTS[3])) && (
+            <p className="text-muted-foreground text-xs">{t('notEnoughCoins')}</p>
+          )}
+        </div>
+      )}
     </section>
   );
 }

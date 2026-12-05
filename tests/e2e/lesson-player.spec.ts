@@ -143,4 +143,25 @@ test.describe('Lesson Engine (Phase 1)', () => {
     );
     expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
   });
+
+  test('fits key controls (mission, editor/widget, hint, check button) above the fold on 1280x720 laptop without scrolling', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+
+    for (const lessonPath of ['/lesson/w0-l1', '/lesson/w0-l2', '/lesson/w1-l5']) {
+      await page.goto(lessonPath);
+      const checkBtn = page.getByTestId('check-answer-btn');
+      const hintBtn = page.getByRole('button', { name: /คำใบ้ที่ 1/ });
+      await expect(checkBtn).toBeVisible();
+      await expect(hintBtn).toBeVisible();
+
+      const checkBox = await checkBtn.boundingBox();
+      const hintBox = await hintBtn.boundingBox();
+      expect(checkBox, `${lessonPath}: check button boundingBox`).not.toBeNull();
+      expect(hintBox, `${lessonPath}: hint button boundingBox`).not.toBeNull();
+      expect(checkBox!.y + checkBox!.height).toBeLessThanOrEqual(720);
+      expect(hintBox!.y + hintBox!.height).toBeLessThanOrEqual(720);
+    }
+  });
 });

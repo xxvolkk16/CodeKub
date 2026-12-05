@@ -30,7 +30,6 @@ import { HintPanel } from '@/components/lesson/HintPanel';
 import { PredictChallenge } from '@/components/lesson/PredictChallenge';
 import { QuizChallenge } from '@/components/lesson/QuizChallenge';
 import { PageInspectorWidget } from '@/components/lesson/widgets/PageInspectorWidget';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { NongBitMascot, PixelBossBug } from '@/components/ui/pixel-mascot';
 import type { Lesson } from '@/lib/content/schema';
@@ -519,9 +518,9 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
         </div>
       </div>
 
-      {/* Main Content — exact D-09 mockup 02 structure */}
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 pt-2 pb-28 sm:px-6 lg:pb-10">
-        {/* Centered Top Mission / Boss Battle Card (matches docs/mockups/02-frontend-boss-lesson.jpg) */}
+      {/* Main Content — Fit-to-Viewport D-09 mockup 02 structure */}
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-3.5 px-4 pt-1 pb-24 sm:px-6">
+        {/* Centered Top Mission / Boss Battle Card (compact height to fit 720p laptop viewports) */}
         <section
           aria-labelledby="lesson-mission-title"
           data-testid={lesson.type === 'boss' ? 'boss-battle-header' : 'mission-banner'}
@@ -530,24 +529,24 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             hasPreview && mobileTab === 'preview' && 'hidden lg:block',
           )}
         >
-          {/* Purple Header Bar */}
-          <div className="bg-primary flex flex-col gap-3 px-5 py-3 text-white sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 items-center gap-3">
+          {/* Compact Purple Header Bar with integrated Story toggle */}
+          <div className="bg-primary flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-white">
+            <div className="flex min-w-0 items-center gap-2.5">
               <div
                 aria-hidden="true"
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-white/15 p-1"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-white/15 p-0.5"
               >
                 {lesson.type === 'boss' ? (
-                  <PixelBossBug className="h-9 w-9" />
+                  <PixelBossBug className="h-8 w-8" />
                 ) : (
-                  <NongBitMascot className="h-9 w-9" mood="happy" />
+                  <NongBitMascot className="h-8 w-8" mood="happy" />
                 )}
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1
                     id="lesson-mission-title"
-                    className="truncate text-base leading-snug font-extrabold tracking-tight text-white sm:text-lg"
+                    className="truncate text-base leading-snug font-extrabold tracking-tight text-white"
                   >
                     {lesson.title}
                   </h1>
@@ -564,52 +563,65 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
               </div>
             </div>
 
-            {lesson.type === 'boss' && totalBossHp > 0 ? (
-              <div className="flex shrink-0 items-center gap-2.5">
-                <div
-                  role="progressbar"
-                  aria-label={`${remainingBossHp}/${totalBossHp} HP`}
-                  aria-valuenow={remainingBossHp}
-                  aria-valuemin={0}
-                  aria-valuemax={totalBossHp}
-                  className="flex items-center gap-1 rounded-full bg-white/20 p-1"
-                >
-                  {Array.from({ length: totalBossHp }).map((_, idx) => (
-                    <span
-                      key={idx}
-                      aria-hidden="true"
-                      className={cn(
-                        'h-3 w-6 rounded-full transition-colors duration-300 sm:w-7',
-                        idx < remainingBossHp ? 'bg-[#00D2A0]' : 'bg-white/25',
-                      )}
-                    />
-                  ))}
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              {lesson.type === 'boss' && totalBossHp > 0 ? (
+                <div className="flex items-center gap-2">
+                  <div
+                    role="progressbar"
+                    aria-label={`${remainingBossHp}/${totalBossHp} HP`}
+                    aria-valuenow={remainingBossHp}
+                    aria-valuemin={0}
+                    aria-valuemax={totalBossHp}
+                    className="flex items-center gap-1 rounded-full bg-white/20 p-1"
+                  >
+                    {Array.from({ length: totalBossHp }).map((_, idx) => (
+                      <span
+                        key={idx}
+                        aria-hidden="true"
+                        className={cn(
+                          'h-2.5 w-6 rounded-full transition-colors duration-300',
+                          idx < remainingBossHp ? 'bg-[#00D2A0]' : 'bg-white/25',
+                        )}
+                      />
+                    ))}
+                  </div>
+                  <span className="font-mono text-xs font-extrabold whitespace-nowrap text-white">
+                    {remainingBossHp}/{totalBossHp} HP
+                  </span>
                 </div>
-                <span className="font-mono text-xs font-extrabold whitespace-nowrap text-white sm:text-sm">
-                  {remainingBossHp}/{totalBossHp} HP
-                </span>
-              </div>
-            ) : (
-              <div className="flex shrink-0 items-center gap-2 text-xs font-bold text-white">
-                <span className="rounded-full bg-[#4B3CC4] px-2.5 py-1">
-                  {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
-                </span>
-                <span className="inline-flex items-center gap-1">
+              ) : (
+                <span className="hidden items-center gap-1 text-xs font-bold text-white sm:inline-flex">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{tMission('estimatedTime', { minutes: lesson.estimatedMinutes })}</span>
                 </span>
-              </div>
-            )}
+              )}
+
+              <button
+                type="button"
+                onClick={() => setStoryOpen((prev) => !prev)}
+                aria-expanded={storyOpen}
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full bg-[#4B3CC4] px-3 text-xs font-bold text-white transition-colors hover:bg-[#3F31AD]"
+              >
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">
+                  {storyOpen ? tMission('storyToggleClose') : tMission('storyToggleOpen')}
+                </span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn('h-3.5 w-3.5 transition-transform', storyOpen && 'rotate-180')}
+                />
+              </button>
+            </div>
           </div>
 
-          {/* Crisp White Body: Instruction + 2-Column Clean Checklist + Optional Story Disclosure */}
-          <div className="px-5 py-4">
+          {/* Crisp White Body: Instruction + 2-Column Clean Checklist */}
+          <div className="px-4 py-2.5">
             <p className="text-foreground text-sm leading-snug font-bold sm:text-base">
               {lesson.instructions}
             </p>
 
             {bossDialogue && (
-              <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+              <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed">
                 &ldquo;{bossDialogue}&rdquo;
               </p>
             )}
@@ -617,7 +629,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             {lesson.tests && lesson.tests.length > 0 && (
               <ul
                 aria-label={tMission('checklistTitle')}
-                className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2"
+                className="mt-2 grid grid-cols-1 gap-x-5 gap-y-1.5 sm:grid-cols-2"
               >
                 {lesson.tests.map((testCase, idx) => {
                   const result = testResults[idx];
@@ -625,7 +637,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                   return (
                     <li
                       key={testCase.name}
-                      className="text-foreground flex items-center gap-2.5 text-sm font-semibold"
+                      className="text-foreground flex items-center gap-2 text-xs font-semibold sm:text-sm"
                     >
                       <span
                         aria-hidden="true"
@@ -636,7 +648,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                             : 'border-border bg-surface text-transparent',
                         )}
                       >
-                        <Check className="h-3.5 w-3.5 stroke-[3]" />
+                        <Check className="h-3 w-3 stroke-[3]" />
                       </span>
                       <span className="leading-snug">{testCase.name}</span>
                     </li>
@@ -645,31 +657,8 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
               </ul>
             )}
 
-            {/* Progressive Disclosure for NPC Story & Analogy */}
-            <div className="mt-3 flex items-center justify-between gap-2 border-t border-dashed pt-2.5">
-              <button
-                type="button"
-                onClick={() => setStoryOpen((prev) => !prev)}
-                aria-expanded={storyOpen}
-                className="text-primary-ink hover:bg-primary-soft/60 inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[10px] px-2.5 text-xs font-bold transition-colors"
-              >
-                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>
-                  {storyOpen ? tMission('storyToggleClose') : tMission('storyToggleOpen')}
-                </span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={cn('h-3.5 w-3.5 transition-transform', storyOpen && 'rotate-180')}
-                />
-              </button>
-
-              <Badge variant="neutral" className="hidden sm:inline-flex">
-                {npcName}
-              </Badge>
-            </div>
-
             {storyOpen && (
-              <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-2.5 grid grid-cols-1 gap-2.5 border-t border-dashed pt-2.5 sm:grid-cols-2">
                 <div className="bg-background rounded-[12px] p-3 text-xs leading-relaxed">
                   <p className="text-primary-ink font-bold">{npcName}</p>
                   {lesson.story.lines.map((line, idx) => (
@@ -693,11 +682,11 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
 
         {/* Main 50/50 Workspace (D-09 mockup 02: Left = Editor + Nong Bit Hint; Right = Preview) */}
         {hasPreview ? (
-          <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-12">
             {/* Left 6 cols: Challenge/Code Editor + Warm Yellow Nong Bit Hint Card */}
             <section
               className={cn(
-                'flex flex-col gap-4 lg:col-span-6',
+                'flex flex-col gap-3 lg:col-span-6',
                 mobileTab === 'preview' && 'hidden lg:flex',
               )}
             >
@@ -779,11 +768,11 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             {/* Right 6 cols: Browser-Framed Preview + Progressive Disclosure Console */}
             <section
               className={cn(
-                'flex flex-col gap-4 lg:col-span-6',
+                'flex flex-col gap-3 lg:col-span-6',
                 mobileTab !== 'preview' && 'hidden lg:flex',
               )}
             >
-              <div className="min-h-[360px] flex-1">
+              <div className="min-h-[260px] flex-1 lg:min-h-[300px]">
                 <PreviewPane
                   files={previewFiles}
                   tests={isCodeType ? lesson.tests : undefined}
@@ -798,13 +787,55 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
               <ConsolePane entries={consoleEntries} visible={showConsole} />
             </section>
           </div>
-        ) : (
-          /* Non-preview lessons (Quiz / Predict): Centered clean stack matching D-09 */
-          <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4">
-            {lesson.widget === 'page-inspector' && lesson.widgetData && (
+        ) : lesson.widget === 'page-inspector' && lesson.widgetData ? (
+          /* Quiz + Interactive Widget (e.g. w0-l2): 2-Column 50/50 side-by-side so everything fits without scrolling */
+          <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-12">
+            <section className="flex flex-col gap-3 lg:col-span-6">
               <PageInspectorWidget data={lesson.widgetData} />
-            )}
+              <div ref={hintSectionRef}>
+                <HintPanel
+                  lesson={lesson}
+                  unlockedLevel={hintLevel}
+                  coins={coins}
+                  isLessonCleared={isLessonCleared}
+                  currentLearnerCode={currentLearnerCodeForDiff}
+                  solutionCode={solutionCode}
+                  canApplySolution={isCodeType}
+                  onUnlockHint={handleUnlockHint}
+                  onApplySolution={handleApplySolution}
+                />
+              </div>
+            </section>
 
+            <section className="flex flex-col gap-3 lg:col-span-6">
+              {lesson.type === 'quiz' && (
+                <QuizChallenge
+                  lesson={lesson}
+                  selectedOptionId={selectedOptionId}
+                  onSelect={(id) => {
+                    setSelectedOptionId(id);
+                    setSavedIndicator(false);
+                    setLastInteractionAt(Date.now());
+                  }}
+                />
+              )}
+
+              {lesson.type === 'predict' && (
+                <PredictChallenge
+                  lesson={lesson}
+                  selectedOptionId={selectedOptionId}
+                  onSelect={(id) => {
+                    setSelectedOptionId(id);
+                    setSavedIndicator(false);
+                    setLastInteractionAt(Date.now());
+                  }}
+                />
+              )}
+            </section>
+          </div>
+        ) : (
+          /* Non-preview lessons without widget (Predict / Quiz): Centered compact stack */
+          <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3">
             {lesson.type === 'quiz' && (
               <QuizChallenge
                 lesson={lesson}
@@ -844,46 +875,43 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             </div>
           </div>
         )}
+      </main>
 
-        {/* Single Action Row: sticky bottom on mobile (< lg), right-aligned inline under Preview on desktop (D-09 mockup 02) */}
-        <footer
-          className={cn(
-            'border-border bg-surface/95 fixed inset-x-0 bottom-0 z-30 border-t px-4 py-3 backdrop-blur lg:static lg:inset-auto lg:z-auto lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none',
-            !hasPreview && 'lg:mx-auto lg:w-full lg:max-w-3xl',
-          )}
-        >
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 lg:justify-end">
-            <div className="flex items-center gap-2">
-              {savedIndicator && (
-                <span className="text-muted-foreground hidden items-center gap-1.5 text-xs font-medium sm:inline-flex">
-                  <Save className="text-success-ink h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{tActions('saved')}</span>
-                </span>
-              )}
+      {/* Always-visible Sticky Action Bar (Desktop & Mobile) so primary CTA never falls below the fold */}
+      <footer className="border-border/80 bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t px-4 py-2.5 backdrop-blur sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            {savedIndicator && (
+              <span className="text-muted-foreground hidden items-center gap-1.5 text-xs font-medium sm:inline-flex">
+                <Save className="text-success-ink h-3.5 w-3.5" aria-hidden="true" />
+                <span>{tActions('saved')}</span>
+              </span>
+            )}
+          </div>
 
-              {isLessonCleared && (
-                <Button
-                  variant="secondary"
-                  size="default"
-                  onClick={handleRevealReviewSolution}
-                  data-testid="review-solution-btn"
-                  className="rounded-[14px] shadow-xs"
-                >
-                  <Eye className="text-primary-ink h-4 w-4" aria-hidden="true" />
-                  <span>{tActions('showSolution')}</span>
-                </Button>
-              )}
-
+          <div className="flex items-center gap-2.5">
+            {isLessonCleared && (
               <Button
                 variant="secondary"
                 size="default"
-                onClick={handleReset}
-                className="rounded-[14px] px-5 shadow-xs"
+                onClick={handleRevealReviewSolution}
+                data-testid="review-solution-btn"
+                className="rounded-[14px] shadow-xs"
               >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                <span>{tActions('reset')}</span>
+                <Eye className="text-primary-ink h-4 w-4" aria-hidden="true" />
+                <span>{tActions('showSolution')}</span>
               </Button>
-            </div>
+            )}
+
+            <Button
+              variant="secondary"
+              size="default"
+              onClick={handleReset}
+              className="rounded-[14px] px-5 shadow-xs"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              <span>{tActions('reset')}</span>
+            </Button>
 
             <Button
               variant="game3d"
@@ -897,8 +925,8 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
               <span>{isChecking ? tActions('checking') : tActions('check')}</span>
             </Button>
           </div>
-        </footer>
-      </main>
+        </div>
+      </footer>
 
       {/* Struggle Detection Prompt (FX-19) */}
       <StrugglePrompt

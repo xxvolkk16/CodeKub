@@ -110,7 +110,7 @@ export function GameTopBar({
     const safePercent = Math.max(8, Math.min(100, lessonProgressPercent));
     return (
       <header className="bg-background/95 sticky top-0 z-40 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
           {/* Left: Back to Map white pill button */}
           <Link
             href={backHref}
