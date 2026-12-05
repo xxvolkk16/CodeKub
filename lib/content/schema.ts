@@ -93,6 +93,13 @@ export const pageInspectorWidgetDataSchema = z.object({
   elements: z.array(pageInspectorElementSchema).min(2),
 });
 
+export const bossConfigSchema = z.object({
+  name: z.string().min(1),
+  taunt: z.string().min(1),
+  hitLine: z.string().min(1),
+  defeatLine: z.string().min(1),
+});
+
 export const codeFilesSchema = z
   .record(z.string().min(1), z.string())
   .refine((files) => Object.keys(files).length > 0, {
@@ -128,6 +135,7 @@ export const lessonSchema = z
     blocks: blocksConfigSchema.optional(),
     fill: fillConfigSchema.optional(),
     predict: predictConfigSchema.optional(),
+    boss: bossConfigSchema.optional(),
     recap: z.string().min(1),
     realWorld: z.string().min(1),
     rewards: z.object({
