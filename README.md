@@ -8,16 +8,16 @@
 
 ## แผนการพัฒนาทั้งหมด (Roadmap: Phase 0 – Phase 7)
 
-| Phase            | ชื่อ&nbsp;Phase                 | สถานะ              | ขอบเขตและผลลัพธ์หลัก                                                                                                                                                                                                                                                          |
-| ---------------- | ----------------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Phase&nbsp;0** | Setup & Landing               | ✅&nbsp;เสร็จแล้ว    | โครงสร้าง Next.js 15 + TypeScript strict, Tailwind CSS v4, `next-intl` (ภาษาไทย), Design Tokens, หน้า Landing, WCAG 2.2 AA และ GitHub Actions CI                                                                                                                             |
-| **Phase&nbsp;1** | Lesson Engine                 | ✅&nbsp;เสร็จแล้ว    | ระบบเนื้อหา YAML + Zod schema, Sandbox `<iframe sandbox="allow-scripts">` + Loop Guard, CodeMirror 6, ตัวแปล error ภาษาไทย, Hint 3 ระดับ (Nudge / Pointer / Diff), Content CI ใน Chromium และภารกิจครบ 7 รูปแบบ (`code`, `quiz`, `blocks`, `fill`, `bughunt`, `predict`, `boss`) |
-| **Phase&nbsp;2** | Game Systems                  | ✅&nbsp;เสร็จแล้ว    | ระบบ XP / Level / เหรียญ / Streak + Freeze / เหรียญตรา / Boss Battle / Spaced Repetition / World Map (โหมด Guest ผ่าน `localStorage`)                                                                                                                                         |
-| **Phase&nbsp;3** | Accounts & Persistence        | 🔜&nbsp;ถัดไป       | ระบบสมัคร/ล็อกอิน (Auth.js — Magic Link + Google), ฐานข้อมูล PostgreSQL + Prisma, โอนความคืบหน้าจาก Guest เข้าบัญชีผู้ใช้ และ API บันทึก progress แบบ Server Authority                                                                                                                    |
-| **Phase&nbsp;4** | Content MVP (Frontend Worlds) | ⏳&nbsp;รอดำเนินการ | เนื้อหาหลักสูตรครบ **โลก 0–3** (ปฐมนิเทศ, HTML, CSS, JavaScript + DOM) พร้อม Boss ประจำโลก                                                                                                                                                                                       |
-| **Phase&nbsp;5** | Backend Worlds                | ⏳&nbsp;รอดำเนินการ | จำลองรัน Backend ฝั่ง Client (`node-sim` Web Worker + API Tester), รัน SQL ด้วย `sql.js` และเนื้อหา **โลก 5–6** (API & Backend ฉบับ MVP 10 ด่าน, Database ฉบับ MVP 8 ด่าน) พร้อม Boss                                                                                                  |
-| **Phase&nbsp;6** | Polish & Launch               | ⏳&nbsp;รอดำเนินการ | ขัดเกลา UX/Onboarding, เสียงและอนิเมชัน, Accessibility ครบระบบ, Analytics (PostHog), Error Tracking (Sentry), SEO/OG Card, PDPA และทดสอบ Beta                                                                                                                                  |
-| **Phase&nbsp;7** | Post-MVP                      | ⏳&nbsp;แผนระยะยาว | เนื้อหาเพิ่มเติม (โลก 4 React, โลก 7 Auth & Security, โลก 8 Deploy ผลงานจริง), AI Mentor, ระบบ League และโหมดห้องเรียน (Classroom)                                                                                                                                                 |
+| Phase            | ชื่อ&nbsp;Phase                 | สถานะ           | ขอบเขตและผลลัพธ์หลัก                                                                                                                                                                                                                                                          |
+| ---------------- | ----------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Phase&nbsp;0** | Setup&nbsp;&amp;&nbsp;Landing | ✅&nbsp;Done    | โครงสร้าง Next.js 15 + TypeScript strict, Tailwind CSS v4, `next-intl` (ภาษาไทย), Design Tokens, หน้า Landing, WCAG 2.2 AA และ GitHub Actions CI                                                                                                                             |
+| **Phase&nbsp;1** | Lesson&nbsp;Engine            | ✅&nbsp;Done    | ระบบเนื้อหา YAML + Zod schema, Sandbox `<iframe sandbox="allow-scripts">` + Loop Guard, CodeMirror 6, ตัวแปล error ภาษาไทย, Hint 3 ระดับ (Nudge / Pointer / Diff), Content CI ใน Chromium และภารกิจครบ 7 รูปแบบ (`code`, `quiz`, `blocks`, `fill`, `bughunt`, `predict`, `boss`) |
+| **Phase&nbsp;2** | Game&nbsp;Systems             | ✅&nbsp;Done    | ระบบ XP / Level / เหรียญ / Streak + Freeze / เหรียญตรา / Boss Battle / Spaced Repetition / World Map (โหมด Guest ผ่าน `localStorage`)                                                                                                                                         |
+| **Phase&nbsp;3** | Accounts&nbsp;&amp;&nbsp;DB   | 🔜&nbsp;Next    | ระบบสมัคร/ล็อกอิน (Auth.js — Magic Link + Google), ฐานข้อมูล PostgreSQL + Prisma, โอนความคืบหน้าจาก Guest เข้าบัญชีผู้ใช้ และ API บันทึก progress แบบ Server Authority                                                                                                                    |
+| **Phase&nbsp;4** | Content&nbsp;MVP              | ⏳&nbsp;Planned | เนื้อหาหลักสูตร Frontend ครบ **โลก 0–3** (ปฐมนิเทศ, HTML, CSS, JavaScript + DOM) พร้อม Boss ประจำโลก                                                                                                                                                                             |
+| **Phase&nbsp;5** | Backend&nbsp;Worlds           | ⏳&nbsp;Planned | จำลองรัน Backend ฝั่ง Client (`node-sim` Web Worker + API Tester), รัน SQL ด้วย `sql.js` และเนื้อหา **โลก 5–6** (API & Backend ฉบับ MVP 10 ด่าน, Database ฉบับ MVP 8 ด่าน) พร้อม Boss                                                                                                  |
+| **Phase&nbsp;6** | Polish&nbsp;&amp;&nbsp;Launch | ⏳&nbsp;Planned | ขัดเกลา UX/Onboarding, เสียงและอนิเมชัน, Accessibility ครบระบบ, Analytics (PostHog), Error Tracking (Sentry), SEO/OG Card, PDPA และทดสอบ Beta                                                                                                                                  |
+| **Phase&nbsp;7** | Post&#8209;MVP                | ⏳&nbsp;Later   | เนื้อหาเพิ่มเติม (โลก 4 React, โลก 7 Auth & Security, โลก 8 Deploy ผลงานจริง), AI Mentor, ระบบ League และโหมดห้องเรียน (Classroom)                                                                                                                                                 |
 
 ## Tech Stack
 
@@ -44,18 +44,18 @@ pnpm dev
 
 ## คำสั่งที่ใช้บ่อย
 
-| คำสั่ง                    | หน้าที่                                                       |
-| ----------------------- | ---------------------------------------------------------- |
-| `pnpm dev`              | รันแอปโหมดพัฒนา (Next.js Turbopack)                          |
-| `pnpm build`            | build เนื้อหาบทเรียน + Next.js production bundle              |
-| `pnpm start`            | รันเซิร์ฟเวอร์ production หลัง build                            |
-| `pnpm content:build`    | แปลงไฟล์บทเรียน YAML ใน `content/worlds/` เป็น static JSON    |
-| `pnpm content:validate` | ตรวจ schema, กฎภาษาไทย และรัน tests ของทุกด่านใน Chromium จริง |
-| `pnpm lint`             | ตรวจ ESLint                                                |
-| `pnpm format:check`     | ตรวจการจัดรูปแบบโค้ดด้วย Prettier                              |
-| `pnpm typecheck`        | ตรวจ TypeScript strict (`tsc --noEmit`)                    |
-| `pnpm test`             | รัน Unit Tests ด้วย Vitest                                   |
-| `pnpm test:e2e`         | รัน E2E & WCAG 2.2 AA Tests ด้วย Playwright (ต้อง build ก่อน)  |
+| คำสั่ง                                    | หน้าที่                                                       |
+| --------------------------------------- | ---------------------------------------------------------- |
+| <code>pnpm&nbsp;dev</code>              | รันแอปโหมดพัฒนา (Next.js Turbopack)                          |
+| <code>pnpm&nbsp;build</code>            | build เนื้อหาบทเรียน + Next.js production bundle              |
+| <code>pnpm&nbsp;start</code>            | รันเซิร์ฟเวอร์ production หลัง build                            |
+| <code>pnpm&nbsp;content:build</code>    | แปลงไฟล์บทเรียน YAML ใน `content/worlds/` เป็น static JSON    |
+| <code>pnpm&nbsp;content:validate</code> | ตรวจ schema, กฎภาษาไทย และรัน tests ของทุกด่านใน Chromium จริง |
+| <code>pnpm&nbsp;lint</code>             | ตรวจ ESLint                                                |
+| <code>pnpm&nbsp;format:check</code>     | ตรวจการจัดรูปแบบโค้ดด้วย Prettier                              |
+| <code>pnpm&nbsp;typecheck</code>        | ตรวจ TypeScript strict (`tsc --noEmit`)                    |
+| <code>pnpm&nbsp;test</code>             | รัน Unit Tests ด้วย Vitest                                   |
+| <code>pnpm&nbsp;test:e2e</code>         | รัน E2E & WCAG 2.2 AA Tests ด้วย Playwright (ต้อง build ก่อน)  |
 
 ## โครงสร้างโฟลเดอร์
 
