@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { Award, Brain, Crown, Lock, Play, Sparkles, Star } from 'lucide-react';
+import { Award, Brain, ChevronDown, Crown, Lock, Play, Sparkles, Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { BadgeToast } from '@/components/game/BadgeToast';
 import { GameTopBar } from '@/components/game/GameTopBar';
@@ -31,6 +31,14 @@ export function WorldMap({ lessons }: WorldMapProps) {
   const timezone = useGameStore((s) => s.timezone);
 
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [collapsedWorlds, setCollapsedWorlds] = useState<Record<number, boolean>>({});
+
+  const toggleWorld = (worldNum: number) => {
+    setCollapsedWorlds((prev) => ({
+      ...prev,
+      [worldNum]: !prev[worldNum],
+    }));
+  };
 
   const now = useMemo(() => new Date(), []);
 
@@ -202,149 +210,191 @@ export function WorldMap({ lessons }: WorldMapProps) {
         </section>
 
         {/* Scrollable World Path */}
-        <div className="space-y-8">
+        <div className="space-y-6">
           {worlds.map(([worldNum, worldLessons]) => {
             const meta = getWorldMeta(worldNum);
+            const isExpanded = !collapsedWorlds[worldNum];
+            const completedInWorld = worldLessons.filter(
+              (l) => lessonStatuses.get(l.id)?.state === 'completed',
+            ).length;
+            const panelId = `world-lessons-${worldNum}`;
+
             return (
               <Card key={worldNum} className="overflow-hidden">
-                <CardHeader className="border-border bg-surface-muted/60 border-b">
-                  <div className="flex items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="bg-surface flex h-12 w-12 items-center justify-center rounded-[14px] text-2xl shadow-xs"
-                    >
-                      {meta.emoji}
+                <h2 className="m-0">
+                  <button
+                    type="button"
+                    onClick={() => toggleWorld(worldNum)}
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
+                    data-testid={`world-toggle-${worldNum}`}
+                    className={cn(
+                      'bg-surface-muted/60 hover:bg-surface-muted flex w-full cursor-pointer items-center justify-between gap-3 p-5 text-left transition-colors',
+                      isExpanded && 'border-border border-b',
+                    )}
+                  >
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="bg-surface flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] text-2xl shadow-xs"
+                      >
+                        {meta.emoji}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="text-foreground block text-lg leading-snug font-bold tracking-tight sm:text-xl">
+                          {meta.nameTh}
+                        </span>
+                        <span className="text-muted-foreground mt-0.5 block text-sm font-normal">
+                          {meta.subtitleTh}
+                        </span>
+                      </span>
                     </span>
-                    <div>
-                      <CardTitle>{meta.nameTh}</CardTitle>
-                      <p className="text-muted-foreground mt-0.5 text-sm">{meta.subtitleTh}</p>
-                    </div>
-                  </div>
-                </CardHeader>
 
-                <CardContent className="p-6">
-                  <ol className="relative space-y-4">
-                    {worldLessons.map((lesson, idx) => {
-                      const info = lessonStatuses.get(lesson.id) ?? {
-                        state: 'locked' as const,
-                        stars: 0 as const,
-                      };
-                      const isLocked = info.state === 'locked';
-                      const isCurrent = info.state === 'current';
-                      const isCompleted = info.state === 'completed';
-                      const isBoss = lesson.type === 'boss';
+                    <span className="flex shrink-0 items-center gap-2.5">
+                      <Badge
+                        variant={completedInWorld === worldLessons.length ? 'success' : 'neutral'}
+                      >
+                        {t('worldProgress', {
+                          completed: completedInWorld,
+                          total: worldLessons.length,
+                        })}
+                      </Badge>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={cn(
+                          'text-muted-foreground h-5 w-5 transition-transform duration-200',
+                          isExpanded && 'rotate-180',
+                        )}
+                      />
+                    </span>
+                  </button>
+                </h2>
 
-                      const nodeContent = (
-                        <div className="flex w-full items-center gap-4">
-                          {/* Circular Path Node */}
-                          <div
-                            aria-hidden="true"
-                            className={cn(
-                              'flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 text-lg font-bold shadow-xs',
-                              isCompleted && 'border-success bg-success text-white',
-                              isCurrent &&
-                                'border-primary bg-primary ring-primary-soft text-white ring-4',
-                              isLocked && 'border-border bg-surface-muted text-muted-foreground',
-                              isBoss && !isLocked && 'border-warning bg-primary text-white',
-                            )}
-                          >
-                            {isLocked ? (
-                              <Lock className="h-5 w-5" />
-                            ) : isBoss ? (
-                              <Crown className="h-6 w-6" />
-                            ) : isCompleted ? (
-                              <Star className="h-6 w-6 fill-current" />
-                            ) : (
-                              <Play className="h-5 w-5 fill-current" />
-                            )}
-                          </div>
+                {isExpanded && (
+                  <CardContent id={panelId} className="p-6">
+                    <ol className="relative space-y-4">
+                      {worldLessons.map((lesson, idx) => {
+                        const info = lessonStatuses.get(lesson.id) ?? {
+                          state: 'locked' as const,
+                          stars: 0 as const,
+                        };
+                        const isLocked = info.state === 'locked';
+                        const isCurrent = info.state === 'current';
+                        const isCompleted = info.state === 'completed';
+                        const isBoss = lesson.type === 'boss';
 
-                          <div className="min-w-0 flex-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-primary-ink font-mono text-xs font-bold">
-                                {lesson.world}.{lesson.order}
-                              </span>
-                              {isBoss && (
-                                <Badge variant="warning">
-                                  <Crown className="h-3 w-3" aria-hidden="true" />
-                                  <span>{t('bossBadge')}</span>
-                                </Badge>
-                              )}
-                              <Badge
-                                variant={
-                                  isCompleted ? 'success' : isCurrent ? 'primary' : 'neutral'
-                                }
-                              >
-                                {isCompleted
-                                  ? t('statusCompleted')
-                                  : isCurrent
-                                    ? t('statusCurrent')
-                                    : t('statusLocked')}
-                              </Badge>
-                            </div>
-                            <p className="text-foreground mt-1 text-base font-bold">
-                              {lesson.title}
-                            </p>
-                          </div>
-
-                          {isCompleted && (
-                            <div className="text-warning-ink flex shrink-0 items-center gap-0.5">
-                              <span className="sr-only">
-                                {t('starsLabel', { stars: info.stars })}
-                              </span>
-                              {[1, 2, 3].map((starNum) => (
-                                <Star
-                                  key={starNum}
-                                  aria-hidden="true"
-                                  className={cn(
-                                    'h-4 w-4',
-                                    starNum <= info.stars
-                                      ? 'fill-warning text-warning-ink'
-                                      : 'text-border',
-                                  )}
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      );
-
-                      return (
-                        <li key={lesson.id} className="relative">
-                          {idx < worldLessons.length - 1 && (
+                        const nodeContent = (
+                          <div className="flex w-full items-center gap-4">
+                            {/* Circular Path Node */}
                             <div
                               aria-hidden="true"
-                              className="bg-border pointer-events-none absolute top-full left-[44px] z-0 h-4 w-1 -translate-x-1/2"
-                            />
-                          )}
-
-                          {isLocked ? (
-                            <div
-                              aria-disabled="true"
-                              data-testid={`map-node-${lesson.id}`}
-                              className="border-border bg-surface-muted/50 relative z-10 flex min-h-[76px] items-center rounded-[var(--radius-card)] border-2 border-dashed p-3.5"
-                            >
-                              {nodeContent}
-                            </div>
-                          ) : (
-                            <Link
-                              href={`/lesson/${lesson.id}`}
-                              data-testid={`map-node-${lesson.id}`}
                               className={cn(
-                                'relative z-10 flex min-h-[76px] items-center rounded-[var(--radius-card)] border-2 p-3.5 transition-colors',
-                                isCurrent
-                                  ? 'border-primary bg-primary-soft/50 hover:bg-primary-soft'
-                                  : 'border-border bg-background hover:border-primary/40 hover:bg-surface-muted/50',
+                                'flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 text-lg font-bold shadow-xs',
+                                isCompleted && 'border-success bg-success text-white',
+                                isCurrent &&
+                                  'border-primary bg-primary ring-primary-soft text-white ring-4',
+                                isLocked && 'border-border bg-surface-muted text-muted-foreground',
+                                isBoss && !isLocked && 'border-warning bg-primary text-white',
                               )}
                             >
-                              {nodeContent}
-                            </Link>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </CardContent>
+                              {isLocked ? (
+                                <Lock className="h-5 w-5" />
+                              ) : isBoss ? (
+                                <Crown className="h-6 w-6" />
+                              ) : isCompleted ? (
+                                <Star className="h-6 w-6 fill-current" />
+                              ) : (
+                                <Play className="h-5 w-5 fill-current" />
+                              )}
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="text-primary-ink font-mono text-xs font-bold">
+                                  {lesson.world}.{lesson.order}
+                                </span>
+                                {isBoss && (
+                                  <Badge variant="warning">
+                                    <Crown className="h-3 w-3" aria-hidden="true" />
+                                    <span>{t('bossBadge')}</span>
+                                  </Badge>
+                                )}
+                                <Badge
+                                  variant={
+                                    isCompleted ? 'success' : isCurrent ? 'primary' : 'neutral'
+                                  }
+                                >
+                                  {isCompleted
+                                    ? t('statusCompleted')
+                                    : isCurrent
+                                      ? t('statusCurrent')
+                                      : t('statusLocked')}
+                                </Badge>
+                              </div>
+                              <p className="text-foreground mt-1 text-base font-bold">
+                                {lesson.title}
+                              </p>
+                            </div>
+
+                            {isCompleted && (
+                              <div className="text-warning-ink flex shrink-0 items-center gap-0.5">
+                                <span className="sr-only">
+                                  {t('starsLabel', { stars: info.stars })}
+                                </span>
+                                {[1, 2, 3].map((starNum) => (
+                                  <Star
+                                    key={starNum}
+                                    aria-hidden="true"
+                                    className={cn(
+                                      'h-4 w-4',
+                                      starNum <= info.stars
+                                        ? 'fill-warning text-warning-ink'
+                                        : 'text-border',
+                                    )}
+                                  />
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+
+                        return (
+                          <li key={lesson.id} className="relative">
+                            {idx < worldLessons.length - 1 && (
+                              <div
+                                aria-hidden="true"
+                                className="bg-border pointer-events-none absolute top-full left-[44px] z-0 h-4 w-1 -translate-x-1/2"
+                              />
+                            )}
+
+                            {isLocked ? (
+                              <div
+                                aria-disabled="true"
+                                data-testid={`map-node-${lesson.id}`}
+                                className="border-border bg-surface-muted/50 relative z-10 flex min-h-[76px] items-center rounded-[var(--radius-card)] border-2 border-dashed p-3.5"
+                              >
+                                {nodeContent}
+                              </div>
+                            ) : (
+                              <Link
+                                href={`/lesson/${lesson.id}`}
+                                data-testid={`map-node-${lesson.id}`}
+                                className={cn(
+                                  'relative z-10 flex min-h-[76px] items-center rounded-[var(--radius-card)] border-2 p-3.5 transition-colors',
+                                  isCurrent
+                                    ? 'border-primary bg-primary-soft/50 hover:bg-primary-soft'
+                                    : 'border-border bg-background hover:border-primary/40 hover:bg-surface-muted/50',
+                                )}
+                              >
+                                {nodeContent}
+                              </Link>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </CardContent>
+                )}
               </Card>
             );
           })}

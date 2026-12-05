@@ -262,6 +262,7 @@
       "statusCompleted": "ผ่านแล้ว",
       "bossBadge": "Boss Battle",
       "starsLabel": "ได้ {stars} จาก 3 ดาว",
+      "worldProgress": "ผ่านแล้ว {completed}/{total} ด่าน",
       "badgesSectionTitle": "เหรียญตราที่สะสมได้ ({earned}/{total})",
       "welcomeBackTitle": "ยินดีต้อนรับกลับมาเมืองพิกเซล! 👋",
       "welcomeBackMessage": "หายไป {days} วันไม่เป็นไรเลย น้องบิตเตรียมทบทวนสั้น ๆ 2 นาทีให้พร้อมลุยต่อแบบสบาย ๆ",

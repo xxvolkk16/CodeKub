@@ -51,7 +51,13 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     await expect(page.getByTestId('topbar-coins')).toContainText('25');
     await expect(page.getByTestId('map-node-w0-l1')).toContainText('ผ่านแล้ว');
 
-    // 7. WCAG 2.2 AA check on /map
+    // 7. World section header toggles sub-lessons open/closed cleanly
+    await page.getByTestId('world-toggle-0').click();
+    await expect(page.getByTestId('map-node-w0-l1')).toHaveCount(0);
+    await page.getByTestId('world-toggle-0').click();
+    await expect(page.getByTestId('map-node-w0-l1')).toBeVisible();
+
+    // 8. WCAG 2.2 AA check on /map
     const axeResults = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();
