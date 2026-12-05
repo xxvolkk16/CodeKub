@@ -8,9 +8,13 @@
     "node": ">=20.15.0"
   },
   "scripts": {
+    "predev": "pnpm content:build",
     "dev": "next dev --turbopack",
+    "prebuild": "pnpm content:build",
     "build": "next build",
     "start": "next start",
+    "content:build": "tsx scripts/build-content.ts",
+    "content:validate": "tsx scripts/validate-content.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
