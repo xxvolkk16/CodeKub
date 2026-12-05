@@ -3,7 +3,6 @@ import { JetBrains_Mono, Noto_Sans_Thai } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { BgmController } from '@/components/ui/bgm-controller';
 import { MotionProvider } from '@/components/ui/motion-provider';
 import { ScrollResetOnReload } from '@/components/ui/scroll-reset-on-reload';
 import './globals.css';
@@ -39,7 +38,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="bg-background text-foreground min-h-screen font-sans antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ScrollResetOnReload />
-          <BgmController />
           <MotionProvider>{children}</MotionProvider>
         </NextIntlClientProvider>
       </body>

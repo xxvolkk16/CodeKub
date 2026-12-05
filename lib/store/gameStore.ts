@@ -96,7 +96,6 @@ interface GameStoreState {
   bossProjects: Record<string, BossProjectRecord>;
   lessonFeedbacks: Record<string, LessonFeedbackRecord>;
   soundEnabled: boolean;
-  bgmEnabled: boolean;
 
   setHasHydrated: (value: boolean) => void;
   recordAttempt: (lessonId: string) => void;
@@ -114,7 +113,6 @@ interface GameStoreState {
   submitLessonDifficulty: (lessonId: string, difficulty: DifficultyVote) => void;
   reportLessonIssue: (lessonId: string, note: string) => void;
   toggleSound: () => void;
-  toggleBgm: () => void;
   dismissBadgeToast: (badgeId: string) => void;
   resetGuestProgress: () => void;
 }
@@ -154,7 +152,6 @@ function createInitialState() {
     bossProjects: {} as Record<string, BossProjectRecord>,
     lessonFeedbacks: {} as Record<string, LessonFeedbackRecord>,
     soundEnabled: true,
-    bgmEnabled: true,
   };
 }
 
@@ -453,8 +450,6 @@ export const useGameStore = create<GameStoreState>()(
 
       toggleSound: () => set((state) => ({ soundEnabled: !state.soundEnabled })),
 
-      toggleBgm: () => set((state) => ({ bgmEnabled: !state.bgmEnabled })),
-
       dismissBadgeToast: (badgeId) =>
         set((state) => ({
           pendingBadgeToasts: state.pendingBadgeToasts.filter((id) => id !== badgeId),
@@ -478,7 +473,6 @@ export const useGameStore = create<GameStoreState>()(
         bossProjects: state.bossProjects,
         lessonFeedbacks: state.lessonFeedbacks,
         soundEnabled: state.soundEnabled,
-        bgmEnabled: state.bgmEnabled,
       }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
