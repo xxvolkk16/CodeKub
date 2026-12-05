@@ -19,6 +19,14 @@
 | **Phase&nbsp;6** | Polish&nbsp;&amp;&nbsp;Launch | ⏳&nbsp;Planned | ขัดเกลา UX/Onboarding, เสียงและอนิเมชัน, Accessibility ครบระบบ, Analytics (PostHog), Error Tracking (Sentry), SEO/OG Card, PDPA และทดสอบ Beta                                                                                                                                  |
 | **Phase&nbsp;7** | Post&#8209;MVP                | ⏳&nbsp;Later   | เนื้อหาเพิ่มเติม (โลก 4 React, โลก 7 Auth & Security, โลก 8 Deploy ผลงานจริง), AI Mentor, ระบบ League และโหมดห้องเรียน (Classroom)                                                                                                                                                 |
 
+## ภาพตัวอย่างเมื่อระบบพัฒนาครบ 100% (Vision Mockups)
+
+|                        แผนที่ผจญภัยครบ 8 โลก (World 0–8)                         |                           หน้าด่าน Frontend & Boss Battle                            |
+| :---------------------------------------------------------------------------: | :--------------------------------------------------------------------------------: |
+|  ![CodeQuest 8-World Adventure Map](docs/mockups/01-world-map-complete.jpg)   | ![CodeQuest Frontend Boss Battle Lesson](docs/mockups/02-frontend-boss-lesson.jpg) |
+|                    **ห้องแล็บ Backend API & SQL (โลก 5–6)**                     |                  **หน้า Portfolio & เว็บร้านค้าที่ Deploy จริง (โลก 8)**                  |
+| ![CodeQuest Backend API and SQL Lab](docs/mockups/03-backend-api-sql-lab.jpg) | ![CodeQuest Deployed Shop Portfolio](docs/mockups/04-deployed-shop-portfolio.jpg)  |
+
 ## Tech Stack
 
 - **Framework:** Next.js 15 (App Router) + React 19 + TypeScript (strict)
