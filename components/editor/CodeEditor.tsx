@@ -39,10 +39,17 @@ export const CodeEditor = forwardRef<CodeEditorHandle, CodeEditorProps>(function
 
   return (
     <div className="border-border flex flex-col overflow-hidden rounded-[var(--radius-card)] border-2 bg-[#1E1B2E] shadow-sm">
-      <div className="flex items-center justify-between gap-2 border-b border-[#352F52] bg-[#171426] px-3 py-2">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#FFF9F0]">
-          <Code2 className="h-4 w-4 text-[#7DF0D4]" aria-hidden="true" />
-          <span className="font-mono">{filename}</span>
+      <div className="flex items-center justify-between gap-2 border-b border-[#352F52] bg-[#171426] px-3.5 py-2">
+        <div className="flex items-center gap-3 text-sm font-semibold text-[#FFF9F0]">
+          <span className="inline-flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#26223D] px-2.5 py-1 text-xs font-semibold text-[#FFF9F0]">
+            <Code2 className="h-3.5 w-3.5 text-[#7DF0D4]" aria-hidden="true" />
+            <span className="font-mono">{filename}</span>
+          </span>
         </div>
 
         <div className="flex items-center gap-1" role="group" aria-label={t('fontSizeGroup')}>

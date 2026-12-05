@@ -485,16 +485,21 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             </Link>
 
             <div className="hidden flex-col sm:flex">
-              <span className="text-primary-ink text-xs font-bold">
-                {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-primary-ink text-xs font-bold">
+                  {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
+                </span>
+                <span className="text-muted-foreground font-mono text-[11px] font-bold">
+                  {progressPercent}%
+                </span>
+              </div>
               <div
                 role="progressbar"
                 aria-label={tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
                 aria-valuenow={progressPercent}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                className="bg-surface-muted mt-1 h-2.5 w-32 overflow-hidden rounded-full lg:w-40"
+                className="bg-surface-muted mt-1 h-3 w-36 overflow-hidden rounded-full lg:w-48"
               >
                 <div
                   className="bg-success h-full rounded-full transition-all duration-300"

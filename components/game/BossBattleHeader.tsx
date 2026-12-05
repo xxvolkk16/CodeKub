@@ -1,9 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Crown, Heart } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { PixelBossBug } from '@/components/ui/pixel-mascot';
 import type { Lesson } from '@/lib/content/schema';
+import { cn } from '@/lib/utils';
 
 export interface BossBattleHeaderProps {
   lesson: Lesson;
@@ -17,7 +18,6 @@ export function BossBattleHeader({ lesson, totalHp, passedCount }: BossBattleHea
   if (!boss || totalHp <= 0) return null;
 
   const remainingHp = Math.max(0, totalHp - passedCount);
-  const hpPercent = Math.round((remainingHp / totalHp) * 100);
   const dialogue =
     remainingHp === 0 ? boss.defeatLine : passedCount > 0 ? boss.hitLine : boss.taunt;
 
@@ -27,44 +27,54 @@ export function BossBattleHeader({ lesson, totalHp, passedCount }: BossBattleHea
       animate={passedCount > 0 && remainingHp > 0 ? { x: [-4, 4, -3, 3, 0] } : { x: 0 }}
       transition={{ duration: 0.25 }}
       data-testid="boss-battle-header"
-      className="border-warning bg-warning-soft/70 rounded-[var(--radius-card)] border-2 p-4 shadow-sm"
+      className="border-primary/40 bg-surface overflow-hidden rounded-[var(--radius-card)] border-2 shadow-sm"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* Signature D-09 purple Boss Battle header bar with Pixel Boss Bug & segmented HP */}
+      <div className="bg-primary flex flex-col gap-3 px-4 py-3 text-white sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="flex items-center gap-3">
           <div
             aria-hidden="true"
-            className="bg-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white shadow-sm"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-white/15 p-1 shadow-xs"
           >
-            <Crown className="h-6 w-6" />
+            <PixelBossBug className="h-10 w-10" />
           </div>
-          <div>
-            <p className="text-foreground text-base font-bold">{boss.name}</p>
-            <p className="text-warning-ink text-xs leading-relaxed">&ldquo;{dialogue}&rdquo;</p>
-          </div>
+          <p className="text-base font-bold tracking-tight sm:text-lg">{boss.name}</p>
         </div>
 
-        <div className="w-full sm:w-56">
-          <div className="text-foreground flex items-center justify-between text-xs font-bold">
-            <span className="inline-flex items-center gap-1">
-              <Heart className="fill-error text-error h-3.5 w-3.5" aria-hidden="true" />
-              <span>{t('hpLabel', { remaining: remainingHp, total: totalHp })}</span>
-            </span>
-            <span className="font-mono">{hpPercent}%</span>
-          </div>
+        <div className="flex items-center gap-3">
           <div
             role="progressbar"
             aria-label={t('hpLabel', { remaining: remainingHp, total: totalHp })}
             aria-valuenow={remainingHp}
             aria-valuemin={0}
             aria-valuemax={totalHp}
-            className="bg-surface mt-1.5 h-3.5 w-full overflow-hidden rounded-full"
+            className="flex items-center gap-1 rounded-full bg-white/20 p-1"
           >
-            <div
-              className="bg-error h-full rounded-full transition-all duration-300"
-              style={{ width: `${hpPercent}%` }}
-            />
+            {Array.from({ length: totalHp }).map((_, idx) => {
+              const filled = idx < remainingHp;
+              return (
+                <span
+                  key={idx}
+                  aria-hidden="true"
+                  className={cn(
+                    'h-3 w-7 rounded-full transition-colors duration-300 sm:w-8',
+                    filled ? 'bg-[#00D2A0]' : 'bg-white/25',
+                  )}
+                />
+              );
+            })}
           </div>
+          <span className="shrink-0 font-mono text-xs font-bold text-white sm:text-sm">
+            {t('hpLabel', { remaining: remainingHp, total: totalHp })}
+          </span>
         </div>
+      </div>
+
+      {/* Boss dialogue strip */}
+      <div className="bg-surface px-4 py-2.5 sm:px-5">
+        <p className="text-foreground text-sm leading-relaxed font-medium">
+          &ldquo;{dialogue}&rdquo;
+        </p>
       </div>
     </motion.section>
   );

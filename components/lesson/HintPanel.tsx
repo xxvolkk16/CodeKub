@@ -4,6 +4,7 @@ import { CheckCircle2, Coins, Lightbulb, Sparkles, Wand2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { NongBitMascot } from '@/components/ui/pixel-mascot';
 import type { Lesson } from '@/lib/content/schema';
 import { computeSolutionDiff } from '@/lib/lesson/diff';
 import { cn } from '@/lib/utils';
@@ -59,35 +60,45 @@ export function HintPanel({
   return (
     <section
       aria-label={t('title')}
-      className="border-border bg-surface space-y-3 rounded-[var(--radius-card)] border-2 p-4"
+      className="border-warning bg-warning-soft/65 space-y-3 rounded-[var(--radius-card)] border-2 p-4 shadow-xs"
     >
-      {unlockedLevel > 0 && (
-        <>
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-foreground flex items-center gap-2 text-sm font-bold">
-              <Lightbulb className="text-warning-ink h-4 w-4" aria-hidden="true" />
-              <span>{t('title')}</span>
-            </h2>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <div
+            aria-hidden="true"
+            className="bg-surface flex h-10 w-10 shrink-0 items-center justify-center rounded-full shadow-xs"
+          >
+            <NongBitMascot className="h-8 w-8" mood="tip" />
+          </div>
+          <div>
+            <h2 className="text-foreground text-sm font-bold">{t('title')}</h2>
+            {unlockedLevel > 0 && (
+              <p className="text-warning-ink text-xs leading-snug">{t('encouragement')}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5">
+          {unlockedLevel > 0 && (
             <Badge variant="warning">
               <Coins className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{coins}</span>
             </Badge>
-          </div>
-
-          <p className="text-muted-foreground text-xs leading-relaxed">{t('encouragement')}</p>
-        </>
-      )}
+          )}
+          <Lightbulb className="text-warning-ink h-5 w-5" aria-hidden="true" />
+        </div>
+      </div>
 
       {unlockedLevel >= 1 && (
-        <div className="border-warning bg-warning-soft text-warning-ink rounded-[12px] border p-3 text-sm">
-          <p className="font-bold">{t('level1Title')}</p>
+        <div className="border-warning/70 bg-surface text-foreground rounded-[12px] border p-3 text-sm shadow-xs">
+          <p className="text-warning-ink font-bold">{t('level1Title')}</p>
           <p className="mt-1 leading-relaxed">{lesson.hints[0]}</p>
         </div>
       )}
 
       {unlockedLevel >= 2 && (
-        <div className="border-warning bg-warning-soft text-warning-ink rounded-[12px] border p-3 text-sm">
-          <p className="font-bold">{t('level2Title')}</p>
+        <div className="border-warning/70 bg-surface text-foreground rounded-[12px] border p-3 text-sm shadow-xs">
+          <p className="text-warning-ink font-bold">{t('level2Title')}</p>
           <p className="mt-1 leading-relaxed">{lesson.hints[1]}</p>
         </div>
       )}

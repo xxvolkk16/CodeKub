@@ -210,18 +210,29 @@ export function PreviewPane({
 
   return (
     <div className="border-border bg-surface flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border-2 shadow-sm">
-      <div className="border-border bg-surface-muted flex items-center justify-between gap-2 border-b px-4 py-2.5">
-        <div className="text-foreground flex items-center gap-2 text-sm font-bold">
-          <Eye className="text-success-ink h-4 w-4" aria-hidden="true" />
-          <span>{t('title')}</span>
+      {/* D-09 browser-framed preview header */}
+      <div className="border-border bg-surface-muted flex items-center justify-between gap-2 border-b px-3.5 py-2.5">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+          <span className="inline-flex shrink-0 items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]" />
+          </span>
+          <div className="border-border bg-surface text-foreground flex min-w-0 flex-1 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold">
+            <Eye className="text-success-ink h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate font-mono text-[11px]">preview.html</span>
+            <span className="text-muted-foreground hidden truncate sm:inline">• {t('title')}</span>
+          </div>
         </div>
         {isRunning ? (
-          <span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs font-medium">
+          <span className="text-muted-foreground inline-flex shrink-0 items-center gap-1.5 text-xs font-medium">
             <RefreshCw className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             <span>{t('updating')}</span>
           </span>
         ) : (
-          <span className="text-muted-foreground text-xs font-medium">{t('liveBadge')}</span>
+          <span className="text-muted-foreground shrink-0 text-xs font-medium">
+            {t('liveBadge')}
+          </span>
         )}
       </div>
 
