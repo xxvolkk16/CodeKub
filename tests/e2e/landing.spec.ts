@@ -76,4 +76,15 @@ test.describe('Landing page (Phase 0)', () => {
     await page.keyboard.press('Enter');
     await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
   });
+
+  test('scrolls back to the top when the user reloads the page', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+
+    await page.locator('footer').scrollIntoViewIfNeeded();
+    await expect.poll(async () => page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
+
+    await page.reload();
+    await expect.poll(async () => page.evaluate(() => window.scrollY)).toBe(0);
+  });
 });

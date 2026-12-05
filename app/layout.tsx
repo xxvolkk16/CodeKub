@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { MotionProvider } from '@/components/ui/motion-provider';
+import { ScrollResetOnReload } from '@/components/ui/scroll-reset-on-reload';
 import './globals.css';
 
 const notoSansThai = Noto_Sans_Thai({
@@ -36,6 +37,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang={locale} className={`${notoSansThai.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-background text-foreground min-h-screen font-sans antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <ScrollResetOnReload />
           <MotionProvider>{children}</MotionProvider>
         </NextIntlClientProvider>
       </body>
