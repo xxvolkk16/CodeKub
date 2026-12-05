@@ -522,78 +522,89 @@ export function WorldMap({ lessons }: WorldMapProps) {
           {/* Compact Illustrated Winding S-Curve Pixel Town Map (World 0 – World 8) */}
           <section
             aria-label={t('worldPathAria')}
-            className="relative overflow-hidden rounded-[22px] px-2 py-2 sm:px-3 sm:py-3"
+            className="relative overflow-hidden rounded-[22px] px-2 pt-3 pb-2 sm:px-3 sm:pt-9 sm:pb-3"
           >
-            {/* Winding S-curve sand road only (stretched cleanly across 5x2 grid) */}
-            <svg
-              viewBox="0 0 800 260"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
-            >
-              {/* Soft road border + inner sand path */}
-              <path
-                d="M 80 72 L 240 72 C 285 72, 285 188, 240 188 L 400 188 C 440 188, 360 72, 400 72 L 560 72 C 605 72, 520 188, 560 188 L 720 188 C 760 188, 760 72, 720 72"
-                stroke="#E5D5B7"
-                strokeWidth="28"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M 80 72 L 240 72 C 285 72, 285 188, 240 188 L 400 188 C 440 188, 360 72, 400 72 L 560 72 C 605 72, 520 188, 560 188 L 720 188 C 760 188, 760 72, 720 72"
-                stroke="#F3E7D0"
-                strokeWidth="22"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-
-            {/* Non-stretched crisp 1:1 pixel-art mountains, pine trees & rocks matching D-09 mockup 01 */}
+            {/* Sky Strip strictly ABOVE Row 1: Pixel Mountains clear of every world node & stars */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 hidden sm:block"
+              className="pointer-events-none absolute inset-x-0 top-0 hidden h-9 sm:block"
             >
-              {/* Top-left warm peach pixel mountain range */}
               <PixelMountainRange
+                data-map-prop="true"
                 tone="peach"
-                className="absolute top-0 left-1 h-14 w-32 opacity-90"
+                className="absolute top-0 left-[15%] h-8 w-20 opacity-90"
               />
-              {/* Top-right lavender pixel mountain range */}
               <PixelMountainRange
+                data-map-prop="true"
                 tone="lavender"
-                className="absolute top-1 right-10 h-12 w-28 opacity-85"
+                className="absolute top-0 left-[74%] h-8 w-20 opacity-85"
               />
-
-              {/* Bottom-left pine tree cluster (empty slot col 1 row 2) */}
-              <div className="absolute bottom-4 left-5 flex items-end gap-2">
-                <PixelPineTree variant="emerald" className="h-11 w-8" />
-                <PixelPineTree variant="mint" className="h-9 w-7" />
-              </div>
-
-              {/* Accent pine trees nestled along the S-curve */}
-              <PixelPineTree
-                variant="mint"
-                className="absolute top-4 left-[39%] h-8 w-6 opacity-95"
-              />
-              <PixelPineTree
-                variant="emerald"
-                className="absolute right-2 bottom-[42%] h-9 w-7 opacity-95"
-              />
-              <PixelPineTree
-                variant="emerald"
-                className="absolute bottom-3 left-[63%] h-7 w-5 opacity-90"
-              />
-
-              {/* Pixel rock mounds & grass tufts */}
-              <PixelRockMound className="absolute top-[47%] left-[37%] h-4 w-8" />
-              <PixelRockMound className="absolute bottom-3 left-[57%] h-4 w-8" />
             </div>
 
-            {/* Single DOM 9-World Grid: 3x3 on mobile (< sm), 5x2 S-curve on sm+ */}
-            <div className="relative grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-5 sm:grid-rows-2 sm:gap-y-5">
-              {WORLD_METADATA.map((meta) => renderWorldNode(meta.world))}
+            {/* Inner Grid Wrapper: Road SVG + Safe-Corridor Props locked to exact 5x2 node coordinates */}
+            <div className="relative">
+              {/* Winding S-curve sand road only */}
+              <svg
+                viewBox="0 0 800 260"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
+              >
+                <path
+                  d="M 80 62 L 240 62 C 285 62, 285 186, 240 186 L 400 186 C 440 186, 360 62, 400 62 L 560 62 C 605 62, 520 186, 560 186 L 720 186 C 760 186, 760 62, 720 62"
+                  stroke="#E5D5B7"
+                  strokeWidth="26"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M 80 62 L 240 62 C 285 62, 285 186, 240 186 L 400 186 C 440 186, 360 62, 400 62 L 560 62 C 605 62, 520 186, 560 186 L 720 186 C 760 186, 760 62, 720 62"
+                  stroke="#F3E7D0"
+                  strokeWidth="20"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+
+              {/* Zero-overlap 1:1 pixel scenery placed strictly inside empty pockets & inter-column corridors */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 hidden sm:block"
+              >
+                {/* Pocket A: Empty Col 1 Row 2 cell */}
+                <div
+                  data-map-prop="true"
+                  className="absolute bottom-3 left-[4%] flex items-end gap-1.5"
+                >
+                  <PixelPineTree variant="emerald" className="h-11 w-8" />
+                  <PixelPineTree variant="mint" className="h-8 w-6" />
+                </div>
+
+                {/* Pocket B: Empty gap between World 1 (30%) and World 4 (50%) at x=40% */}
+                <div data-map-prop="true" className="absolute top-3 left-[40%] -translate-x-1/2">
+                  <PixelPineTree variant="mint" className="h-7 w-5" />
+                </div>
+
+                {/* Pocket C: Center gap between Col 3 (50%) and Col 4 (70%) at x=60%, y=48% */}
+                <div
+                  data-map-prop="true"
+                  className="absolute top-[48%] left-[60%] -translate-x-1/2 -translate-y-1/2"
+                >
+                  <PixelRockMound className="h-3.5 w-7" />
+                </div>
+
+                {/* Pocket D: Empty gap between World 5 (70%) and World 8 (90%) at x=80% */}
+                <div data-map-prop="true" className="absolute top-3 left-[80%] -translate-x-1/2">
+                  <PixelPineTree variant="emerald" className="h-7 w-5" />
+                </div>
+              </div>
+
+              {/* Single DOM 9-World Grid: 3x3 on mobile (< sm), 5x2 S-curve on sm+ */}
+              <div className="relative grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-5 sm:grid-rows-2 sm:gap-y-5">
+                {WORLD_METADATA.map((meta) => renderWorldNode(meta.world))}
+              </div>
             </div>
           </section>
         </div>

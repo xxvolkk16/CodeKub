@@ -168,6 +168,43 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     expect(subLessonBox!.y + subLessonBox!.height).toBeLessThanOrEqual(720);
     expect(bottomWorldBox!.y + bottomWorldBox!.height).toBeLessThanOrEqual(720);
 
+    // Zero decorative map props (mountains, trees, rocks) may overlap any world button or label
+    const overlaps = await page.evaluate(() => {
+      const props = Array.from(document.querySelectorAll('[data-map-prop="true"]')).map((el) =>
+        el.getBoundingClientRect(),
+      );
+      const targets: Array<{ id: string; rect: DOMRect }> = [];
+      for (const btn of Array.from(document.querySelectorAll('[data-testid^="world-toggle-"]'))) {
+        const id = btn.getAttribute('data-testid') ?? 'world';
+        targets.push({ id, rect: btn.getBoundingClientRect() });
+        const parent = btn.parentElement;
+        if (parent) {
+          for (const child of Array.from(parent.children)) {
+            if (child !== btn) {
+              const r = child.getBoundingClientRect();
+              if (r.width > 0 && r.height > 0) {
+                targets.push({ id: `${id}-label`, rect: r });
+              }
+            }
+          }
+        }
+      }
+      const hits: string[] = [];
+      for (const p of props) {
+        if (p.width === 0 || p.height === 0) continue;
+        for (const t of targets) {
+          const r = t.rect;
+          const intersects =
+            p.left < r.right && p.right > r.left && p.top < r.bottom && p.bottom > r.top;
+          if (intersects) {
+            hits.push(`${t.id} (${Math.round(p.left)},${Math.round(p.top)})`);
+          }
+        }
+      }
+      return hits;
+    });
+    expect(overlaps, `Overlapping props: ${overlaps.join(', ')}`).toEqual([]);
+
     // Selecting World 0 switches ONLY World 0 into the Hero Card and hides World 1 sub-lessons
     await page.getByTestId('world-toggle-0').click();
     await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-pressed', 'true');

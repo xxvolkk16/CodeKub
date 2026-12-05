@@ -369,10 +369,11 @@ export function PixelPineTree({
 export function PixelMountainRange({
   className,
   tone = 'peach',
+  ...rest
 }: {
   className?: string;
   tone?: 'peach' | 'lavender';
-}) {
+} & React.SVGProps<SVGSVGElement>) {
   const base = tone === 'peach' ? '#F0D4BA' : '#E2D6EE';
   const shadow = tone === 'peach' ? '#E4C0A0' : '#D0BFE4';
   const cap = tone === 'peach' ? '#FFF6EC' : '#F6F1FC';
@@ -380,6 +381,7 @@ export function PixelMountainRange({
 
   return (
     <svg
+      {...rest}
       viewBox="0 0 128 56"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
