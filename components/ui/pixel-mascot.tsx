@@ -318,3 +318,123 @@ export function PixelBadgeRibbon({
     </div>
   );
 }
+
+/**
+ * Crisp 1:1 stepped pixel-art pine tree for Pixel Town World Map scenery.
+ */
+export function PixelPineTree({
+  className,
+  variant = 'emerald',
+}: {
+  className?: string;
+  variant?: 'emerald' | 'mint';
+}) {
+  const dark = variant === 'emerald' ? '#1E8E61' : '#25A073';
+  const mid = variant === 'emerald' ? '#2DBE82' : '#3FD095';
+  const light = variant === 'emerald' ? '#63E2AC' : '#7BF0BE';
+
+  return (
+    <svg
+      viewBox="0 0 24 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      shapeRendering="crispEdges"
+      className={cn('h-10 w-8 shrink-0', className)}
+    >
+      {/* Ground shadow */}
+      <rect x="6" y="29" width="12" height="2" fill="#E3D5BC" />
+      {/* Trunk */}
+      <rect x="10" y="23" width="4" height="7" fill="#8C6239" />
+      <rect x="10" y="23" width="2" height="7" fill="#A6784B" />
+      {/* Bottom tier */}
+      <rect x="2" y="18" width="20" height="5" fill={dark} />
+      <rect x="4" y="16" width="16" height="4" fill={mid} />
+      <rect x="6" y="16" width="6" height="2" fill={light} />
+      {/* Middle tier */}
+      <rect x="4" y="12" width="16" height="4" fill={dark} />
+      <rect x="6" y="10" width="12" height="4" fill={mid} />
+      <rect x="8" y="10" width="4" height="2" fill={light} />
+      {/* Top peak */}
+      <rect x="8" y="6" width="8" height="4" fill={mid} />
+      <rect x="10" y="3" width="4" height="4" fill={light} />
+      <rect x="11" y="2" width="2" height="2" fill={light} />
+    </svg>
+  );
+}
+
+/**
+ * Stepped pixel-art pastel mountain range matching docs/mockups/01-world-map-complete.jpg.
+ */
+export function PixelMountainRange({
+  className,
+  tone = 'peach',
+}: {
+  className?: string;
+  tone?: 'peach' | 'lavender';
+}) {
+  const base = tone === 'peach' ? '#F0D4BA' : '#E2D6EE';
+  const shadow = tone === 'peach' ? '#E4C0A0' : '#D0BFE4';
+  const cap = tone === 'peach' ? '#FFF6EC' : '#F6F1FC';
+  const ridge = tone === 'peach' ? '#F6E2CE' : '#EDE4F7';
+
+  return (
+    <svg
+      viewBox="0 0 128 56"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      shapeRendering="crispEdges"
+      className={cn('h-14 w-32 shrink-0', className)}
+    >
+      {/* Back secondary peak (right) */}
+      <rect x="64" y="48" width="60" height="8" fill={shadow} />
+      <rect x="70" y="40" width="48" height="8" fill={shadow} />
+      <rect x="78" y="32" width="32" height="8" fill={base} />
+      <rect x="84" y="24" width="20" height="8" fill={base} />
+      <rect x="90" y="18" width="8" height="6" fill={cap} />
+
+      {/* Main foreground peak (left-center) */}
+      <rect x="4" y="48" width="88" height="8" fill={base} />
+      <rect x="12" y="40" width="72" height="8" fill={base} />
+      <rect x="20" y="32" width="56" height="8" fill={base} />
+      <rect x="28" y="24" width="40" height="8" fill={base} />
+      <rect x="34" y="16" width="28" height="8" fill={ridge} />
+      <rect x="40" y="10" width="16" height="6" fill={cap} />
+      <rect x="44" y="6" width="8" height="4" fill={cap} />
+
+      {/* Pixel shadow facet on right slope of main peak */}
+      <rect x="52" y="16" width="10" height="8" fill={shadow} />
+      <rect x="56" y="24" width="12" height="8" fill={shadow} />
+      <rect x="60" y="32" width="16" height="8" fill={shadow} />
+      <rect x="64" y="40" width="20" height="8" fill={shadow} />
+      <rect x="68" y="48" width="24" height="8" fill={shadow} />
+    </svg>
+  );
+}
+
+/**
+ * Cute pixel stone / grass mound matching the path details in docs/mockups/01-world-map-complete.jpg.
+ */
+export function PixelRockMound({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 18"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      shapeRendering="crispEdges"
+      className={cn('h-4 w-8 shrink-0', className)}
+    >
+      <rect x="4" y="14" width="24" height="3" fill="#E3D5BC" />
+      <rect x="6" y="10" width="14" height="5" fill="#9D96B8" />
+      <rect x="8" y="6" width="10" height="4" fill="#B8B1CF" />
+      <rect x="10" y="4" width="6" height="2" fill="#D5CFE8" />
+      <rect x="18" y="11" width="8" height="4" fill="#8A82A6" />
+      <rect x="20" y="9" width="5" height="2" fill="#B8B1CF" />
+      {/* Tiny pixel grass tuft */}
+      <rect x="3" y="12" width="3" height="3" fill="#2DBE82" />
+      <rect x="26" y="12" width="3" height="3" fill="#3FD095" />
+    </svg>
+  );
+}

@@ -13,6 +13,9 @@ import {
   NongBitMascot,
   PixelBadgeRibbon,
   PixelCastleRocket,
+  PixelMountainRange,
+  PixelPineTree,
+  PixelRockMound,
   PixelShieldCrown,
   PixelWorldHeroArt,
 } from '@/components/ui/pixel-mascot';
@@ -521,6 +524,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
             aria-label={t('worldPathAria')}
             className="relative overflow-hidden rounded-[22px] px-2 py-2 sm:px-3 sm:py-3"
           >
+            {/* Winding S-curve sand road only (stretched cleanly across 5x2 grid) */}
             <svg
               viewBox="0 0 800 260"
               fill="none"
@@ -529,31 +533,63 @@ export function WorldMap({ lessons }: WorldMapProps) {
               preserveAspectRatio="none"
               className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
             >
-              {/* Soft pastel hills */}
-              <path d="M10 92 L85 35 L165 92 Z" fill="#F2DEC6" fillOpacity="0.65" />
-              <path d="M580 100 L650 50 L720 100 Z" fill="#E8D8EE" fillOpacity="0.55" />
-
-              {/* Winding S-curve sand road connecting 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 */}
+              {/* Soft road border + inner sand path */}
               <path
                 d="M 80 72 L 240 72 C 285 72, 285 188, 240 188 L 400 188 C 440 188, 360 72, 400 72 L 560 72 C 605 72, 520 188, 560 188 L 720 188 C 760 188, 760 72, 720 72"
-                stroke="#EFE1C8"
-                strokeWidth="24"
+                stroke="#E5D5B7"
+                strokeWidth="28"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-
-              {/* Tiny pixel trees */}
-              <g>
-                <rect x="42" y="176" width="12" height="15" fill="#2EAE7A" />
-                <rect x="46" y="191" width="4" height="7" fill="#8C6239" />
-                <rect x="74" y="166" width="10" height="13" fill="#3CC28A" />
-                <rect x="77" y="179" width="4" height="6" fill="#8C6239" />
-                <rect x="305" y="28" width="10" height="13" fill="#2EAE7A" />
-                <rect x="308" y="41" width="4" height="6" fill="#8C6239" />
-                <rect x="752" y="110" width="10" height="13" fill="#2EAE7A" />
-                <rect x="755" y="123" width="4" height="6" fill="#8C6239" />
-              </g>
+              <path
+                d="M 80 72 L 240 72 C 285 72, 285 188, 240 188 L 400 188 C 440 188, 360 72, 400 72 L 560 72 C 605 72, 520 188, 560 188 L 720 188 C 760 188, 760 72, 720 72"
+                stroke="#F3E7D0"
+                strokeWidth="22"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
+
+            {/* Non-stretched crisp 1:1 pixel-art mountains, pine trees & rocks matching D-09 mockup 01 */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 hidden sm:block"
+            >
+              {/* Top-left warm peach pixel mountain range */}
+              <PixelMountainRange
+                tone="peach"
+                className="absolute top-0 left-1 h-14 w-32 opacity-90"
+              />
+              {/* Top-right lavender pixel mountain range */}
+              <PixelMountainRange
+                tone="lavender"
+                className="absolute top-1 right-10 h-12 w-28 opacity-85"
+              />
+
+              {/* Bottom-left pine tree cluster (empty slot col 1 row 2) */}
+              <div className="absolute bottom-4 left-5 flex items-end gap-2">
+                <PixelPineTree variant="emerald" className="h-11 w-8" />
+                <PixelPineTree variant="mint" className="h-9 w-7" />
+              </div>
+
+              {/* Accent pine trees nestled along the S-curve */}
+              <PixelPineTree
+                variant="mint"
+                className="absolute top-4 left-[39%] h-8 w-6 opacity-95"
+              />
+              <PixelPineTree
+                variant="emerald"
+                className="absolute right-2 bottom-[42%] h-9 w-7 opacity-95"
+              />
+              <PixelPineTree
+                variant="emerald"
+                className="absolute bottom-3 left-[63%] h-7 w-5 opacity-90"
+              />
+
+              {/* Pixel rock mounds & grass tufts */}
+              <PixelRockMound className="absolute top-[47%] left-[37%] h-4 w-8" />
+              <PixelRockMound className="absolute bottom-3 left-[57%] h-4 w-8" />
+            </div>
 
             {/* Single DOM 9-World Grid: 3x3 on mobile (< sm), 5x2 S-curve on sm+ */}
             <div className="relative grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-5 sm:grid-rows-2 sm:gap-y-5">
