@@ -103,29 +103,29 @@ export function ReviewModal({ open, items, allLessons, onClose }: ReviewModalPro
       aria-labelledby="review-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
     >
-      <div className="w-full max-w-xl space-y-4 rounded-[var(--radius-card)] border-2 border-border bg-surface p-6 shadow-2xl">
+      <div className="border-border bg-surface w-full max-w-xl space-y-4 rounded-[var(--radius-card)] border-2 p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-3">
           <div>
             <Badge variant="primary">
               <Brain className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t('progress', { current: index + 1, total: questions.length })}</span>
             </Badge>
-            <h2 id="review-modal-title" className="mt-2 text-xl font-bold text-foreground">
+            <h2 id="review-modal-title" className="text-foreground mt-2 text-xl font-bold">
               {t('title')}
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t('subtitle')}</p>
+            <p className="text-muted-foreground mt-1 text-sm">{t('subtitle')}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t('closeButton')}
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[10px] text-muted-foreground hover:bg-surface-muted"
+            className="text-muted-foreground hover:bg-surface-muted inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-[10px]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <p className="rounded-[12px] bg-background p-3.5 text-sm font-bold text-foreground">
+        <p className="bg-background text-foreground rounded-[12px] p-3.5 text-sm font-bold">
           {t('questionPrompt', { title: current.lessonTitle })}
         </p>
 

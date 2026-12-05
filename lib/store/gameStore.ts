@@ -243,7 +243,14 @@ export const useGameStore = create<GameStoreState>()(
         return true;
       },
 
-      completeLesson: ({ lesson, allLessons, attempts, hintsUsed, codeFiles, now = new Date() }) => {
+      completeLesson: ({
+        lesson,
+        allLessons,
+        attempts,
+        hintsUsed,
+        codeFiles,
+        now = new Date(),
+      }) => {
         const state = get();
         const existing = state.lessonProgress[lesson.id];
         const alreadyCompleted = existing?.status === 'completed';

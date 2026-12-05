@@ -32,27 +32,27 @@ export function BadgeToast() {
       role="status"
       aria-live="polite"
       data-testid="badge-toast"
-      className="fixed top-20 right-4 z-50 flex max-w-sm items-start gap-3 rounded-[var(--radius-card)] border-2 border-primary bg-surface p-4 shadow-xl"
+      className="border-primary bg-surface fixed top-20 right-4 z-50 flex max-w-sm items-start gap-3 rounded-[var(--radius-card)] border-2 p-4 shadow-xl"
     >
       <div
         aria-hidden="true"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-2xl"
+        className="bg-primary-soft flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-2xl"
       >
         {badge.icon}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="flex items-center gap-1 text-xs font-bold text-primary-ink">
+        <p className="text-primary-ink flex items-center gap-1 text-xs font-bold">
           <Award className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{t('unlocked')}</span>
         </p>
-        <p className="mt-0.5 text-sm font-bold text-foreground">{badge.nameTh}</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">{badge.descriptionTh}</p>
+        <p className="text-foreground mt-0.5 text-sm font-bold">{badge.nameTh}</p>
+        <p className="text-muted-foreground mt-0.5 text-xs">{badge.descriptionTh}</p>
       </div>
       <button
         type="button"
         onClick={() => dismissBadgeToast(badge.id)}
         aria-label={t('close')}
-        className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] text-muted-foreground hover:bg-surface-muted"
+        className="text-muted-foreground hover:bg-surface-muted inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-[10px]"
       >
         <X className="h-4 w-4" aria-hidden="true" />
       </button>

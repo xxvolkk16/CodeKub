@@ -6,11 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AVATAR_OPTIONS } from '@/lib/game/level';
-import {
-  useGameStore,
-  type CodingExperience,
-  type LearningGoal,
-} from '@/lib/store/gameStore';
+import { useGameStore, type CodingExperience, type LearningGoal } from '@/lib/store/gameStore';
 import { cn } from '@/lib/utils';
 
 export interface OnboardingModalProps {
@@ -48,32 +44,27 @@ export function OnboardingModal({ open, onDone }: OnboardingModalProps) {
       data-testid="onboarding-modal"
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/55 p-4 backdrop-blur-xs"
     >
-      <div className="my-auto w-full max-w-2xl space-y-5 rounded-[var(--radius-card)] border-2 border-border bg-surface p-6 shadow-2xl">
+      <div className="border-border bg-surface my-auto w-full max-w-2xl space-y-5 rounded-[var(--radius-card)] border-2 p-6 shadow-2xl">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <Badge variant="primary">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t('badge')}</span>
             </Badge>
-            <h2 id="onboarding-title" className="mt-2 text-2xl font-bold text-foreground">
+            <h2 id="onboarding-title" className="text-foreground mt-2 text-2xl font-bold">
               {t('title')}
             </h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t('subtitle')}</p>
+            <p className="text-muted-foreground mt-1 text-sm">{t('subtitle')}</p>
           </div>
 
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleSkip}
-            data-testid="onboarding-skip-btn"
-          >
+          <Button variant="ghost" size="sm" onClick={handleSkip} data-testid="onboarding-skip-btn">
             {t('skipButton')}
           </Button>
         </div>
 
         {/* Q1: Goal */}
         <div className="space-y-2">
-          <p className="text-sm font-bold text-foreground">{t('q1Label')}</p>
+          <p className="text-foreground text-sm font-bold">{t('q1Label')}</p>
           <div className="grid gap-2 sm:grid-cols-3">
             {(
               [
@@ -102,7 +93,7 @@ export function OnboardingModal({ open, onDone }: OnboardingModalProps) {
 
         {/* Q2: Daily Minutes */}
         <div className="space-y-2">
-          <p className="text-sm font-bold text-foreground">{t('q2Label')}</p>
+          <p className="text-foreground text-sm font-bold">{t('q2Label')}</p>
           <div className="grid grid-cols-3 gap-2">
             {(
               [
@@ -131,7 +122,7 @@ export function OnboardingModal({ open, onDone }: OnboardingModalProps) {
 
         {/* Q3: Experience */}
         <div className="space-y-2">
-          <p className="text-sm font-bold text-foreground">{t('q3Label')}</p>
+          <p className="text-foreground text-sm font-bold">{t('q3Label')}</p>
           <div className="grid gap-2 sm:grid-cols-3">
             {(
               [
@@ -160,7 +151,7 @@ export function OnboardingModal({ open, onDone }: OnboardingModalProps) {
 
         {/* Q4: Avatar */}
         <div className="space-y-2">
-          <p className="text-sm font-bold text-foreground">{t('avatarLabel')}</p>
+          <p className="text-foreground text-sm font-bold">{t('avatarLabel')}</p>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
             {AVATAR_OPTIONS.map((av) => (
               <button
@@ -178,7 +169,7 @@ export function OnboardingModal({ open, onDone }: OnboardingModalProps) {
                 <span aria-hidden="true" className="text-2xl">
                   {av.emoji}
                 </span>
-                <span className="text-[11px] font-semibold leading-tight">{av.labelTh}</span>
+                <span className="text-[11px] leading-tight font-semibold">{av.labelTh}</span>
               </button>
             ))}
           </div>

@@ -112,16 +112,14 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     getPrimaryFileKey(getDefaultFiles(lesson)),
   );
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
-  const [blocksOrder, setBlocksOrder] = useState<string[]>(
-    () => lesson.blocks?.initialOrder ?? [],
-  );
+  const [blocksOrder, setBlocksOrder] = useState<string[]>(() => lesson.blocks?.initialOrder ?? []);
   const [fillAnswers, setFillAnswers] = useState<Record<string, string>>({});
 
   const [mobileTab, setMobileTab] = useState<MobileTab>(isCodeType ? 'code' : 'mission');
   const [hintLevel, setHintLevel] = useState<0 | 1 | 2 | 3>(0);
 
   const [attemptsInSession, setAttemptsInSession] = useState<number>(0);
-  const [consecutiveFails, setConsecutiveFails] = useState<number>(0);
+  const consecutiveFailsRef = useRef<number>(0);
   const [struggleOpen, setStruggleOpen] = useState<boolean>(false);
   const [struggleDismissed, setStruggleDismissed] = useState<boolean>(false);
   const [lastInteractionAt, setLastInteractionAt] = useState<number>(() => Date.now());
@@ -165,7 +163,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setFillAnswers(draft?.fillAnswers ?? {});
     setHintLevel(0);
     setAttemptsInSession(0);
-    setConsecutiveFails(0);
+    consecutiveFailsRef.current = 0;
     setStruggleOpen(false);
     setStruggleDismissed(false);
     setLastInteractionAt(Date.now());
@@ -249,11 +247,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     try {
       return tNpcs(
         lesson.story.npc as
-          | 'captain_net'
-          | 'auntie_kanom'
-          | 'designer_mew'
-          | 'engineer_job'
-          | 'nong_bit',
+          'captain_net' | 'auntie_kanom' | 'designer_mew' | 'engineer_job' | 'nong_bit',
       );
     } catch {
       return tNpcs('nong_bit');
@@ -270,7 +264,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
         codeFiles: passedFiles,
       });
       setCompletionOutcome(outcome);
-      setConsecutiveFails(0);
+      consecutiveFailsRef.current = 0;
       setStruggleOpen(false);
       playGameSound(lesson.type === 'boss' ? 'bossDefeat' : 'pass', soundEnabled);
       setFeedbackStatus('passed');
@@ -281,13 +275,10 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const registerFailure = useCallback(
     (passedPartialBoss: boolean) => {
       playGameSound(passedPartialBoss ? 'bossHit' : 'retry', soundEnabled);
-      setConsecutiveFails((prev) => {
-        const next = prev + 1;
-        if (next >= STRUGGLE_FAIL_THRESHOLD && !struggleDismissed) {
-          setStruggleOpen(true);
-        }
-        return next;
-      });
+      consecutiveFailsRef.current += 1;
+      if (consecutiveFailsRef.current >= STRUGGLE_FAIL_THRESHOLD && !struggleDismissed) {
+        setStruggleOpen(true);
+      }
       setFeedbackStatus('retry');
     },
     [soundEnabled, struggleDismissed],
@@ -446,7 +437,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const needsOnboardingAfterReward = lesson.id === 'w0-l1' && !onboardingCompleted;
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="bg-background flex min-h-screen flex-col">
       {/* Unified Top Bar with real XP, Level, Streak, Coins & Sound */}
       <GameTopBar
         leftSlot={
@@ -454,13 +445,13 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             <Link
               href={onboardingCompleted ? '/map' : '/'}
               aria-label={tHeader('exitLabel')}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border border-border bg-background text-foreground transition-colors hover:bg-surface-muted"
+              className="border-border bg-background text-foreground hover:bg-surface-muted inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border transition-colors"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </Link>
 
             <div className="hidden flex-col sm:flex">
-              <span className="text-xs font-bold text-primary-ink">
+              <span className="text-primary-ink text-xs font-bold">
                 {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
               </span>
               <div
@@ -469,10 +460,10 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                 aria-valuenow={progressPercent}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                className="mt-1 h-2.5 w-32 overflow-hidden rounded-full bg-surface-muted lg:w-40"
+                className="bg-surface-muted mt-1 h-2.5 w-32 overflow-hidden rounded-full lg:w-40"
               >
                 <div
-                  className="h-full rounded-full bg-success transition-all duration-300"
+                  className="bg-success h-full rounded-full transition-all duration-300"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -488,7 +479,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
               id="lesson-switcher"
               value={lesson.id}
               onChange={(e) => router.push(`/lesson/${e.target.value}`)}
-              className="min-h-[44px] max-w-[210px] cursor-pointer rounded-[12px] border-2 border-border bg-background px-3 py-1.5 text-xs font-semibold text-foreground"
+              className="border-border bg-background text-foreground min-h-[44px] max-w-[210px] cursor-pointer rounded-[12px] border-2 px-3 py-1.5 text-xs font-semibold"
             >
               {allLessons.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -503,7 +494,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       <BadgeToast />
 
       {/* Mobile Tabs (< lg) */}
-      <div className="border-b border-border bg-surface px-4 py-2 lg:hidden">
+      <div className="border-border bg-surface border-b px-4 py-2 lg:hidden">
         <div role="tablist" aria-label={tTabs('ariaLabel')} className="grid grid-cols-3 gap-2">
           {(
             [
@@ -545,38 +536,35 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
         <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Column 1: Story, Analogy, Mission, Optional Widget, Hints */}
           <section
-            className={cn(
-              'space-y-4 lg:col-span-4',
-              mobileTab !== 'mission' && 'hidden lg:block',
-            )}
+            className={cn('space-y-4 lg:col-span-4', mobileTab !== 'mission' && 'hidden lg:block')}
           >
-            <div className="space-y-3 rounded-[var(--radius-card)] border-2 border-border bg-surface p-5 shadow-sm">
+            <div className="border-border bg-surface space-y-3 rounded-[var(--radius-card)] border-2 p-5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Badge variant={lesson.type === 'boss' ? 'warning' : 'primary'}>
                   {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
                 </Badge>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                <span className="text-muted-foreground inline-flex items-center gap-1 text-xs font-medium">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{tMission('estimatedTime', { minutes: lesson.estimatedMinutes })}</span>
                 </span>
               </div>
 
-              <h1 className="text-2xl leading-snug font-bold tracking-tight text-foreground">
+              <h1 className="text-foreground text-2xl leading-snug font-bold tracking-tight">
                 {lesson.title}
               </h1>
 
               {/* NPC Story Bubble */}
-              <div className="flex items-start gap-3 rounded-[12px] bg-background p-3.5">
+              <div className="bg-background flex items-start gap-3 rounded-[12px] p-3.5">
                 <div
                   aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-ink"
+                  className="bg-primary-soft text-primary-ink flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
                 >
                   <Bot className="h-5 w-5" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-bold text-primary-ink">{npcName}</p>
+                  <p className="text-primary-ink text-xs font-bold">{npcName}</p>
                   {lesson.story.lines.map((line, idx) => (
-                    <p key={idx} className="text-sm leading-relaxed text-foreground">
+                    <p key={idx} className="text-foreground text-sm leading-relaxed">
                       {line}
                     </p>
                   ))}
@@ -584,27 +572,27 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
               </div>
 
               {/* Analogy Callout */}
-              <div className="rounded-[12px] border border-primary/25 bg-primary-soft/60 p-3.5 text-sm">
-                <p className="flex items-center gap-1.5 font-bold text-primary-ink">
+              <div className="border-primary/25 bg-primary-soft/60 rounded-[12px] border p-3.5 text-sm">
+                <p className="text-primary-ink flex items-center gap-1.5 font-bold">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                   <span>{tMission('analogyTitle')}</span>
                 </p>
-                <p className="mt-1 leading-relaxed text-foreground">{lesson.analogy}</p>
+                <p className="text-foreground mt-1 leading-relaxed">{lesson.analogy}</p>
               </div>
 
               {/* Mission Task */}
-              <div className="space-y-2 border-t border-border pt-3">
-                <h2 className="flex items-center gap-1.5 text-sm font-bold text-foreground">
-                  <Target className="h-4 w-4 text-success-ink" aria-hidden="true" />
+              <div className="border-border space-y-2 border-t pt-3">
+                <h2 className="text-foreground flex items-center gap-1.5 text-sm font-bold">
+                  <Target className="text-success-ink h-4 w-4" aria-hidden="true" />
                   <span>{tMission('taskTitle')}</span>
                 </h2>
-                <p className="text-sm leading-relaxed font-medium text-foreground">
+                <p className="text-foreground text-sm leading-relaxed font-medium">
                   {lesson.instructions}
                 </p>
 
                 {lesson.tests && lesson.tests.length > 0 && (
                   <div className="pt-1">
-                    <p className="mb-1.5 text-xs font-bold text-muted-foreground">
+                    <p className="text-muted-foreground mb-1.5 text-xs font-bold">
                       {tMission('checklistTitle')}
                     </p>
                     <ul className="space-y-1.5">
@@ -614,20 +602,20 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                         return (
                           <li
                             key={testCase.name}
-                            className="flex items-start gap-2 text-sm text-foreground"
+                            className="text-foreground flex items-start gap-2 text-sm"
                           >
                             {passed ? (
                               <CheckCircle2
-                                className="mt-0.5 h-4 w-4 shrink-0 text-success-ink"
+                                className="text-success-ink mt-0.5 h-4 w-4 shrink-0"
                                 aria-hidden="true"
                               />
                             ) : (
                               <Circle
-                                className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
+                                className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0"
                                 aria-hidden="true"
                               />
                             )}
-                            <span className={passed ? 'font-semibold text-success-ink' : ''}>
+                            <span className={passed ? 'text-success-ink font-semibold' : ''}>
                               {testCase.name}
                             </span>
                           </li>
@@ -776,7 +764,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       </main>
 
       {/* Bottom Action Bar */}
-      <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 backdrop-blur">
+      <footer className="border-border bg-surface/95 fixed inset-x-0 bottom-0 z-30 border-t backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <Button variant="secondary" size="default" onClick={handleReset}>
@@ -785,8 +773,8 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             </Button>
 
             {savedIndicator && (
-              <span className="hidden items-center gap-1.5 text-xs font-medium text-muted-foreground sm:inline-flex">
-                <Save className="h-3.5 w-3.5 text-success-ink" aria-hidden="true" />
+              <span className="text-muted-foreground hidden items-center gap-1.5 text-xs font-medium sm:inline-flex">
+                <Save className="text-success-ink h-3.5 w-3.5" aria-hidden="true" />
                 <span>{tActions('saved')}</span>
               </span>
             )}

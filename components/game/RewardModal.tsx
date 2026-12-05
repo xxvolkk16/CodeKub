@@ -127,10 +127,10 @@ export function RewardModal({
       data-testid="reward-modal"
       className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/55 p-4 backdrop-blur-xs"
     >
-      <div className="my-auto w-full max-w-lg space-y-5 rounded-[var(--radius-card)] border-2 border-border bg-surface p-6 shadow-2xl">
+      <div className="border-border bg-surface my-auto w-full max-w-lg space-y-5 rounded-[var(--radius-card)] border-2 p-6 shadow-2xl">
         {/* Header & Stars */}
         <div className="text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success-soft text-success-ink">
+          <div className="bg-success-soft text-success-ink mx-auto flex h-16 w-16 items-center justify-center rounded-full">
             {isBoss ? (
               <Crown className="h-9 w-9" aria-hidden="true" />
             ) : (
@@ -140,7 +140,7 @@ export function RewardModal({
 
           <h2
             id="reward-modal-title"
-            className="mt-3 text-2xl font-bold tracking-tight text-foreground"
+            className="text-foreground mt-3 text-2xl font-bold tracking-tight"
           >
             {isBoss ? t('bossTitle') : t('title')}
           </h2>
@@ -152,9 +152,7 @@ export function RewardModal({
                 aria-hidden="true"
                 className={cn(
                   'h-7 w-7',
-                  starNum <= outcome.reward.stars
-                    ? 'fill-warning text-warning-ink'
-                    : 'text-border',
+                  starNum <= outcome.reward.stars ? 'fill-warning text-warning-ink' : 'text-border',
                 )}
               />
             ))}
@@ -164,37 +162,37 @@ export function RewardModal({
         {/* XP & Coins Summary */}
         {outcome.isFirstCompletion ? (
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-[14px] border-2 border-primary/30 bg-primary-soft/60 p-4 text-center">
-              <p className="font-mono text-2xl font-bold text-primary-ink" data-testid="reward-xp">
+            <div className="border-primary/30 bg-primary-soft/60 rounded-[14px] border-2 p-4 text-center">
+              <p className="text-primary-ink font-mono text-2xl font-bold" data-testid="reward-xp">
                 {t('xpEarned', { xp: animatedXp })}
               </p>
-              <div className="mt-1.5 space-y-0.5 text-xs text-muted-foreground">
+              <div className="text-muted-foreground mt-1.5 space-y-0.5 text-xs">
                 <p>
                   {t('baseXpLabel')}: +{outcome.reward.breakdown.baseXp}
                 </p>
                 {outcome.reward.breakdown.noHintBonus > 0 && (
-                  <p className="font-semibold text-success-ink">
+                  <p className="text-success-ink font-semibold">
                     {t('noHintBonusLabel')}: +{outcome.reward.breakdown.noHintBonus}
                   </p>
                 )}
                 {outcome.reward.breakdown.firstTryBonus > 0 && (
-                  <p className="font-semibold text-success-ink">
+                  <p className="text-success-ink font-semibold">
                     {t('firstTryBonusLabel')}: +{outcome.reward.breakdown.firstTryBonus}
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="flex flex-col items-center justify-center rounded-[14px] border-2 border-warning bg-warning-soft p-4 text-center">
+            <div className="border-warning bg-warning-soft flex flex-col items-center justify-center rounded-[14px] border-2 p-4 text-center">
               <p
-                className="flex items-center gap-1.5 font-mono text-2xl font-bold text-warning-ink"
+                className="text-warning-ink flex items-center gap-1.5 font-mono text-2xl font-bold"
                 data-testid="reward-coins"
               >
                 <Coins className="h-6 w-6" aria-hidden="true" />
                 <span>{t('coinsEarned', { coins: totalCoins })}</span>
               </p>
               {outcome.streakUpdate.milestoneReached && (
-                <p className="mt-1 text-xs font-semibold text-warning-ink">
+                <p className="text-warning-ink mt-1 text-xs font-semibold">
                   {t('milestoneBonusLabel', {
                     days: outcome.streakUpdate.milestoneReached.days,
                   })}
@@ -203,22 +201,22 @@ export function RewardModal({
             </div>
           </div>
         ) : (
-          <p className="rounded-[12px] bg-background p-3 text-center text-sm text-muted-foreground">
+          <p className="bg-background text-muted-foreground rounded-[12px] p-3 text-center text-sm">
             {t('alreadyCompletedNote')}
           </p>
         )}
 
         {/* Level Up Banner */}
         {leveledUp && (
-          <div className="rounded-[12px] border border-primary bg-primary-soft p-3 text-center text-sm font-bold text-primary-ink">
+          <div className="border-primary bg-primary-soft text-primary-ink rounded-[12px] border p-3 text-center text-sm font-bold">
             🎉 {t('levelUpBanner', { level: nextProgress.level, rank: rank.titleTh })}
           </div>
         )}
 
         {/* Newly Earned Badges */}
         {outcome.newlyEarnedBadges.length > 0 && (
-          <div className="space-y-2 rounded-[12px] border border-border bg-background p-3.5">
-            <p className="flex items-center gap-1.5 text-xs font-bold text-primary-ink">
+          <div className="border-border bg-background space-y-2 rounded-[12px] border p-3.5">
+            <p className="text-primary-ink flex items-center gap-1.5 text-xs font-bold">
               <Award className="h-4 w-4" aria-hidden="true" />
               <span>{t('newBadgesTitle')}</span>
             </p>
@@ -234,13 +232,13 @@ export function RewardModal({
         )}
 
         {/* 1-Click Difficulty Vote + Issue Report (FX-37) */}
-        <div className="space-y-2.5 rounded-[12px] border border-border bg-background p-3.5">
+        <div className="border-border bg-background space-y-2.5 rounded-[12px] border p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold text-foreground">{t('difficultyTitle')}</p>
+            <p className="text-foreground text-xs font-bold">{t('difficultyTitle')}</p>
             <button
               type="button"
               onClick={() => setReportOpen((prev) => !prev)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-xs font-semibold text-muted-foreground hover:bg-surface-muted hover:text-foreground"
+              className="text-muted-foreground hover:bg-surface-muted hover:text-foreground inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-[10px] px-2 text-xs font-semibold"
             >
               <Flag className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t('reportButton')}</span>
@@ -272,7 +270,7 @@ export function RewardModal({
             ))}
           </div>
 
-          {voted && <p className="text-xs font-medium text-success-ink">{t('difficultyThanks')}</p>}
+          {voted && <p className="text-success-ink text-xs font-medium">{t('difficultyThanks')}</p>}
 
           {reportOpen && (
             <form onSubmit={handleReportSubmit} className="space-y-2 pt-1">
@@ -281,7 +279,7 @@ export function RewardModal({
                 onChange={(e) => setReportNote(e.target.value)}
                 rows={2}
                 placeholder={t('reportPlaceholder')}
-                className="w-full rounded-[10px] border border-border bg-surface p-2.5 text-sm text-foreground"
+                className="border-border bg-surface text-foreground w-full rounded-[10px] border p-2.5 text-sm"
               />
               <Button type="submit" variant="secondary" size="sm">
                 {t('reportSubmit')}
@@ -290,7 +288,7 @@ export function RewardModal({
           )}
 
           {reportSent && (
-            <p className="text-xs font-medium text-success-ink">{t('reportSubmitted')}</p>
+            <p className="text-success-ink text-xs font-medium">{t('reportSubmitted')}</p>
           )}
         </div>
 

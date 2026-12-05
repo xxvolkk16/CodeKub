@@ -105,18 +105,18 @@ export function WorldMap({ lessons }: WorldMapProps) {
   const earnedSet = useMemo(() => new Set(earnedBadges), [earnedBadges]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="bg-background flex min-h-screen flex-col">
       <GameTopBar />
       <BadgeToast />
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6">
         {/* Hero & Prominent Resume CTA (FX-05) */}
-        <section className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border-2 border-border bg-surface p-6 shadow-sm sm:flex-row sm:items-center">
+        <section className="border-border bg-surface flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border-2 p-6 shadow-sm sm:flex-row sm:items-center">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h1 className="text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
               {t('title')}
             </h1>
-            <p className="mt-1 text-sm text-muted-foreground sm:text-base">{t('subtitle')}</p>
+            <p className="text-muted-foreground mt-1 text-sm sm:text-base">{t('subtitle')}</p>
           </div>
 
           {currentLesson && (
@@ -146,11 +146,11 @@ export function WorldMap({ lessons }: WorldMapProps) {
         {welcomeBack.show && (
           <section
             data-testid="welcome-back-banner"
-            className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border-2 border-warning bg-warning-soft p-5 sm:flex-row sm:items-center"
+            className="border-warning bg-warning-soft flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border-2 p-5 sm:flex-row sm:items-center"
           >
             <div className="space-y-1">
-              <h2 className="text-base font-bold text-warning-ink">{t('welcomeBackTitle')}</h2>
-              <p className="text-sm text-foreground">
+              <h2 className="text-warning-ink text-base font-bold">{t('welcomeBackTitle')}</h2>
+              <p className="text-foreground text-sm">
                 {t('welcomeBackMessage', { days: welcomeBack.daysAway })}
               </p>
             </div>
@@ -161,7 +161,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
                 onClick={() => setReviewOpen(true)}
                 className="shrink-0"
               >
-                <Sparkles className="h-4 w-4 text-primary-ink" aria-hidden="true" />
+                <Sparkles className="text-primary-ink h-4 w-4" aria-hidden="true" />
                 <span>{t('welcomeBackCta')}</span>
               </Button>
             )}
@@ -169,17 +169,17 @@ export function WorldMap({ lessons }: WorldMapProps) {
         )}
 
         {/* Spaced Repetition Card (FX-16) */}
-        <section className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border-2 border-border bg-surface p-5 sm:flex-row sm:items-center">
+        <section className="border-border bg-surface flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border-2 p-5 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
             <div
               aria-hidden="true"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-ink"
+              className="bg-primary-soft text-primary-ink flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
             >
               <Brain className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-foreground">{t('reviewCardTitle')}</h2>
-              <p className="mt-0.5 text-sm text-muted-foreground">
+              <h2 className="text-foreground text-base font-bold">{t('reviewCardTitle')}</h2>
+              <p className="text-muted-foreground mt-0.5 text-sm">
                 {dueReviews.length > 0
                   ? t('reviewCardDesc', { count: dueReviews.length })
                   : t('reviewCardEmpty')}
@@ -195,7 +195,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
               data-testid="start-review-btn"
               className="shrink-0"
             >
-              <Sparkles className="h-4 w-4 text-primary-ink" aria-hidden="true" />
+              <Sparkles className="text-primary-ink h-4 w-4" aria-hidden="true" />
               <span>{t('reviewCardCta')}</span>
             </Button>
           )}
@@ -207,17 +207,17 @@ export function WorldMap({ lessons }: WorldMapProps) {
             const meta = getWorldMeta(worldNum);
             return (
               <Card key={worldNum} className="overflow-hidden">
-                <CardHeader className="border-b border-border bg-surface-muted/60">
+                <CardHeader className="border-border bg-surface-muted/60 border-b">
                   <div className="flex items-center gap-3">
                     <span
                       aria-hidden="true"
-                      className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-surface text-2xl shadow-xs"
+                      className="bg-surface flex h-12 w-12 items-center justify-center rounded-[14px] text-2xl shadow-xs"
                     >
                       {meta.emoji}
                     </span>
                     <div>
                       <CardTitle>{meta.nameTh}</CardTitle>
-                      <p className="mt-0.5 text-sm text-muted-foreground">{meta.subtitleTh}</p>
+                      <p className="text-muted-foreground mt-0.5 text-sm">{meta.subtitleTh}</p>
                     </div>
                   </div>
                 </CardHeader>
@@ -242,7 +242,8 @@ export function WorldMap({ lessons }: WorldMapProps) {
                             className={cn(
                               'flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 text-lg font-bold shadow-xs',
                               isCompleted && 'border-success bg-success text-white',
-                              isCurrent && 'border-primary bg-primary text-white ring-4 ring-primary-soft',
+                              isCurrent &&
+                                'border-primary bg-primary ring-primary-soft text-white ring-4',
                               isLocked && 'border-border bg-surface-muted text-muted-foreground',
                               isBoss && !isLocked && 'border-warning bg-primary text-white',
                             )}
@@ -260,7 +261,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
 
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-xs font-bold text-primary-ink">
+                              <span className="text-primary-ink font-mono text-xs font-bold">
                                 {lesson.world}.{lesson.order}
                               </span>
                               {isBoss && (
@@ -281,13 +282,13 @@ export function WorldMap({ lessons }: WorldMapProps) {
                                     : t('statusLocked')}
                               </Badge>
                             </div>
-                            <p className="mt-1 text-base font-bold text-foreground">
+                            <p className="text-foreground mt-1 text-base font-bold">
                               {lesson.title}
                             </p>
                           </div>
 
                           {isCompleted && (
-                            <div className="flex shrink-0 items-center gap-0.5 text-warning-ink">
+                            <div className="text-warning-ink flex shrink-0 items-center gap-0.5">
                               <span className="sr-only">
                                 {t('starsLabel', { stars: info.stars })}
                               </span>
@@ -313,7 +314,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
                           {idx < worldLessons.length - 1 && (
                             <div
                               aria-hidden="true"
-                              className="absolute top-14 left-10 -bottom-4 w-1 -translate-x-1/2 bg-border"
+                              className="bg-border absolute top-14 -bottom-4 left-10 w-1 -translate-x-1/2"
                             />
                           )}
 
@@ -321,7 +322,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
                             <div
                               aria-disabled="true"
                               data-testid={`map-node-${lesson.id}`}
-                              className="flex min-h-[76px] items-center rounded-[var(--radius-card)] border-2 border-border bg-background/60 p-3.5 opacity-75"
+                              className="border-border bg-surface-muted/50 flex min-h-[76px] items-center rounded-[var(--radius-card)] border-2 border-dashed p-3.5"
                             >
                               {nodeContent}
                             </div>
@@ -353,7 +354,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Award className="h-5 w-5 text-primary-ink" aria-hidden="true" />
+              <Award className="text-primary-ink h-5 w-5" aria-hidden="true" />
               <span>
                 {t('badgesSectionTitle', {
                   earned: earnedBadges.length,
@@ -374,14 +375,17 @@ export function WorldMap({ lessons }: WorldMapProps) {
                       'flex flex-col items-center rounded-[12px] border-2 p-3 text-center',
                       unlocked
                         ? 'border-primary/40 bg-primary-soft/40'
-                        : 'border-border bg-background opacity-60',
+                        : 'border-border bg-surface-muted/50 border-dashed',
                     )}
                   >
-                    <span aria-hidden="true" className="text-2xl">
+                    <span
+                      aria-hidden="true"
+                      className={cn('text-2xl', !unlocked && 'opacity-50 grayscale')}
+                    >
                       {badge.icon}
                     </span>
-                    <p className="mt-1.5 text-xs font-bold text-foreground">{badge.nameTh}</p>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    <p className="text-foreground mt-1.5 text-xs font-bold">{badge.nameTh}</p>
+                    <p className="text-muted-foreground mt-0.5 text-[11px]">
                       {badge.descriptionTh}
                     </p>
                   </div>
