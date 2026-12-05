@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bot,
   CheckCircle2,
+  ChevronDown,
   Circle,
   Clock,
   RotateCcw,
@@ -471,7 +472,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
           </div>
         }
         rightExtra={
-          <div className="hidden xl:block">
+          <div className="relative hidden items-center xl:inline-flex">
             <label htmlFor="lesson-switcher" className="sr-only">
               {tHeader('switchLessonLabel')}
             </label>
@@ -479,7 +480,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
               id="lesson-switcher"
               value={lesson.id}
               onChange={(e) => router.push(`/lesson/${e.target.value}`)}
-              className="border-border bg-background text-foreground min-h-[44px] max-w-[210px] cursor-pointer rounded-[12px] border-2 px-3 py-1.5 text-xs font-semibold"
+              className="border-border bg-background text-foreground hover:border-primary/40 min-h-[44px] w-[224px] cursor-pointer appearance-none truncate rounded-[12px] border-2 py-2 pr-10 pl-3.5 text-xs font-semibold transition-colors"
             >
               {allLessons.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -487,6 +488,10 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                 </option>
               ))}
             </select>
+            <ChevronDown
+              aria-hidden="true"
+              className="text-muted-foreground pointer-events-none absolute right-3.5 h-4 w-4 shrink-0"
+            />
           </div>
         }
       />
