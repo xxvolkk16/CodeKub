@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { Compass } from 'lucide-react';
+import { BgmToggleButton } from '@/components/ui/bgm-toggle-button';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -59,12 +60,15 @@ export default async function MarketingLayout({ children }: { children: ReactNod
             </a>
           </nav>
 
-          <Link
-            href="/lesson/w0-l1"
-            className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'shrink-0')}
-          >
-            {tNav('startNow')}
-          </Link>
+          <div className="flex shrink-0 items-center gap-2">
+            <BgmToggleButton />
+            <Link
+              href="/lesson/w0-l1"
+              className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }), 'shrink-0')}
+            >
+              {tNav('startNow')}
+            </Link>
+          </div>
         </div>
       </header>
 

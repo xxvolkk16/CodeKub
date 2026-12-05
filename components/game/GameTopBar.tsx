@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Coins, Compass, Flame, Home, Shield, Volume2, VolumeX, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
+import { BgmToggleButton } from '@/components/ui/bgm-toggle-button';
 import { Button } from '@/components/ui/button';
 import { getAvatarById, getRankForLevel } from '@/lib/game/level';
 import { canBuyStreakFreeze, MAX_STREAK_FREEZES, STREAK_FREEZE_COST } from '@/lib/game/streak';
@@ -182,6 +183,9 @@ export function GameTopBar({ leftSlot, rightExtra }: GameTopBarProps) {
             <span className="sr-only">{t('coinsUnit', { count: coins })}</span>
             <span aria-hidden="true">{coins}</span>
           </Badge>
+
+          {/* Background Music Toggle */}
+          <BgmToggleButton />
 
           {/* Sound Toggle */}
           <button

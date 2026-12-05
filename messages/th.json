@@ -250,6 +250,8 @@
       "xpProgress": "{current} / {next} XP",
       "muteSound": "ปิดเสียงเอฟเฟกต์",
       "unmuteSound": "เปิดเสียงเอฟเฟกต์",
+      "muteBgm": "ปิดเพลงพื้นหลัง",
+      "unmuteBgm": "เปิดเพลงพื้นหลัง",
       "closePopover": "ปิดหน้าต่างสตรีค"
     },
     "map": {
