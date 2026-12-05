@@ -12,6 +12,7 @@ export interface HintPanelProps {
   lesson: Lesson;
   unlockedLevel: 0 | 1 | 2 | 3;
   coins: number;
+  isLessonCleared?: boolean;
   currentLearnerCode: string;
   solutionCode: string;
   canApplySolution: boolean;
@@ -29,6 +30,7 @@ export function HintPanel({
   lesson,
   unlockedLevel,
   coins,
+  isLessonCleared = false,
   currentLearnerCode,
   solutionCode,
   canApplySolution,
@@ -221,6 +223,18 @@ export function HintPanel({
       )}
 
       <div className="flex flex-col gap-2">
+        {isLessonCleared && unlockedLevel < 3 && (
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => onUnlockHint(3, 0)}
+            className="border-primary/40 bg-primary-soft/60 text-primary-ink hover:bg-primary-soft w-full justify-start"
+          >
+            <Sparkles className="text-primary-ink h-4 w-4" aria-hidden="true" />
+            <span>{t('freeReviewSolution')}</span>
+          </Button>
+        )}
+
         {unlockedLevel === 0 && (
           <Button
             variant="secondary"

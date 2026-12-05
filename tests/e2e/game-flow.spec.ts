@@ -60,7 +60,25 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     );
     expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
 
-    // 8. Can navigate back to Home (/) from /map cleanly
+    // 8. Revisiting cleared lesson w0-l1 resets starter code for fresh practice and shows free "ดูเฉลย" button
+    await page.getByTestId('map-node-w0-l1').click();
+    await expect(page).toHaveURL(/\/lesson\/w0-l1$/);
+    await expect(page.getByTestId('review-mode-badge')).toBeVisible();
+    await expect(page.locator('[data-testid="codemirror-editor"] .cm-content')).toContainText(
+      'ร้านลึกลับ',
+    );
+    await expect(page.getByTestId('review-solution-btn')).toBeVisible();
+    await page.getByTestId('review-solution-btn').click();
+    await expect(page.getByTestId('solution-diff')).toBeVisible();
+    // Free review solution must not spend coins (still 25)
+    await expect(page.getByTestId('topbar-coins')).toContainText('25');
+
+    // Un-cleared lesson w0-l2 must NOT show the free "ดูเฉลย" button
+    await page.goto('/lesson/w0-l2');
+    await expect(page.getByTestId('review-solution-btn')).toHaveCount(0);
+
+    // 9. Can navigate back to Home (/) from /map cleanly
+    await page.goto('/map');
     await page.getByTestId('map-home-link').click();
     await expect(page).toHaveURL(/\/$/);
   });

@@ -9,6 +9,7 @@ import {
   ChevronDown,
   Circle,
   Clock,
+  Eye,
   RotateCcw,
   Save,
   Sparkles,
@@ -92,9 +93,11 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const tMission = useTranslations('lesson.mission');
   const tActions = useTranslations('lesson.actions');
 
+  const hasHydrated = useGameStore((s) => s.hasHydrated);
   const coins = useGameStore((s) => s.coins);
   const soundEnabled = useGameStore((s) => s.soundEnabled);
   const onboardingCompleted = useGameStore((s) => s.profile.onboardingCompleted);
+  const isLessonCleared = useGameStore((s) => s.lessonProgress[lesson.id]?.status === 'completed');
   const recordAttempt = useGameStore((s) => s.recordAttempt);
   const spendCoins = useGameStore((s) => s.spendCoins);
   const completeLesson = useGameStore((s) => s.completeLesson);
@@ -137,31 +140,52 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const [completionOutcome, setCompletionOutcome] = useState<CompleteLessonOutcome | null>(null);
   const [rewardOpen, setRewardOpen] = useState<boolean>(false);
   const [onboardingOpen, setOnboardingOpen] = useState<boolean>(false);
+  const [isReviewMode, setIsReviewMode] = useState<boolean>(false);
 
   const hydratedRef = useRef<boolean>(false);
+  const initializedLessonIdRef = useRef<string | null>(null);
   const hintSectionRef = useRef<HTMLDivElement | null>(null);
 
-  // Restore draft from localStorage & record last visited lesson (FX-05, NX-08)
+  // Initialize lesson state: reset fresh when revisiting a cleared lesson for review,
+  // or restore autosaved draft when continuing an in-progress lesson (FX-05, NX-08)
   useEffect(() => {
-    hydratedRef.current = false;
-    const draft = loadLessonDraft(lesson.id);
-    const defaultFiles = getDefaultFiles(lesson);
+    if (!hasHydrated) return;
+    if (initializedLessonIdRef.current === lesson.id) return;
+    initializedLessonIdRef.current = lesson.id;
 
-    if (draft?.files && Object.keys(draft.files).length > 0) {
-      setFiles(draft.files);
-      setActiveFile(getPrimaryFileKey(draft.files));
-    } else {
+    hydratedRef.current = false;
+    const defaultFiles = getDefaultFiles(lesson);
+    const clearedOnEntry =
+      useGameStore.getState().lessonProgress[lesson.id]?.status === 'completed';
+
+    if (clearedOnEntry) {
+      clearLessonDraft(lesson.id);
       setFiles(defaultFiles);
       setActiveFile(getPrimaryFileKey(defaultFiles));
+      setSelectedOptionId(null);
+      setBlocksOrder(lesson.blocks?.initialOrder ?? []);
+      setFillAnswers({});
+      setIsReviewMode(true);
+    } else {
+      const draft = loadLessonDraft(lesson.id);
+      if (draft?.files && Object.keys(draft.files).length > 0) {
+        setFiles(draft.files);
+        setActiveFile(getPrimaryFileKey(draft.files));
+      } else {
+        setFiles(defaultFiles);
+        setActiveFile(getPrimaryFileKey(defaultFiles));
+      }
+
+      setSelectedOptionId(draft?.selectedOptionId ?? null);
+      setBlocksOrder(
+        draft?.blocksOrder && draft.blocksOrder.length === (lesson.blocks?.items.length ?? 0)
+          ? draft.blocksOrder
+          : (lesson.blocks?.initialOrder ?? []),
+      );
+      setFillAnswers(draft?.fillAnswers ?? {});
+      setIsReviewMode(false);
     }
 
-    setSelectedOptionId(draft?.selectedOptionId ?? null);
-    setBlocksOrder(
-      draft?.blocksOrder && draft.blocksOrder.length === (lesson.blocks?.items.length ?? 0)
-        ? draft.blocksOrder
-        : (lesson.blocks?.initialOrder ?? []),
-    );
-    setFillAnswers(draft?.fillAnswers ?? {});
     setHintLevel(0);
     setAttemptsInSession(0);
     consecutiveFailsRef.current = 0;
@@ -180,7 +204,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
 
     saveLastVisitedLesson(lesson.id, lesson.title);
     hydratedRef.current = true;
-  }, [lesson]);
+  }, [lesson, hasHydrated]);
 
   // Autosave draft every 2 seconds after edits (FX-05)
   useEffect(() => {
@@ -432,6 +456,15 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setRewardOpen(true);
   };
 
+  const handleRevealReviewSolution = () => {
+    if (!isLessonCleared) return;
+    setHintLevel(3);
+    setFeedbackStatus('idle');
+    setStruggleOpen(false);
+    setMobileTab('mission');
+    hintSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
   const showConsole = lesson.runtime === 'js' || consoleEntries.length > 0;
   const highlightedLine = translatedError?.line ?? null;
   const passedTestsCount = testResults.filter((r) => r.passed).length;
@@ -558,6 +591,13 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                 {lesson.title}
               </h1>
 
+              {isReviewMode && (
+                <Badge variant="success" data-testid="review-mode-badge" className="w-fit">
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{tMission('reviewModeBadge')}</span>
+                </Badge>
+              )}
+
               {/* NPC Story Bubble */}
               <div className="bg-background flex items-start gap-3 rounded-[12px] p-3.5">
                 <div
@@ -643,6 +683,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                 lesson={lesson}
                 unlockedLevel={hintLevel}
                 coins={coins}
+                isLessonCleared={isLessonCleared}
                 currentLearnerCode={currentLearnerCodeForDiff}
                 solutionCode={solutionCode}
                 canApplySolution={isCodeType}
@@ -771,11 +812,23 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       {/* Bottom Action Bar */}
       <footer className="border-border bg-surface/95 fixed inset-x-0 bottom-0 z-30 border-t backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Button variant="secondary" size="default" onClick={handleReset}>
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>{tActions('reset')}</span>
             </Button>
+
+            {isLessonCleared && (
+              <Button
+                variant="secondary"
+                size="default"
+                onClick={handleRevealReviewSolution}
+                data-testid="review-solution-btn"
+              >
+                <Eye className="text-primary-ink h-4 w-4" aria-hidden="true" />
+                <span>{tActions('showSolution')}</span>
+              </Button>
+            )}
 
             {savedIndicator && (
               <span className="text-muted-foreground hidden items-center gap-1.5 text-xs font-medium sm:inline-flex">
