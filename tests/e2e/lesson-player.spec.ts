@@ -65,6 +65,23 @@ test.describe('Lesson Engine (Phase 1)', () => {
 
     // w1-l1: blocks reordered with accessible Up/Down buttons (WCAG 2.2 AA)
     await page.goto('/lesson/w1-l1');
+    await expect(page.getByText('อัปเดตอัตโนมัติ')).toBeVisible();
+
+    // Regression guard: idle preview iframe on w1-l1 must not continuously remount/flicker
+    const remountCount = await page.evaluate(async () => {
+      const container = document.querySelector('iframe[sandbox="allow-scripts"]')?.parentElement;
+      if (!container) return -1;
+      let changes = 0;
+      const observer = new MutationObserver(() => {
+        changes += 1;
+      });
+      observer.observe(container, { childList: true });
+      await new Promise((r) => setTimeout(r, 900));
+      observer.disconnect();
+      return changes;
+    });
+    expect(remountCount).toBe(0);
+
     // Initial order: close-h1 (0), text-shop (1), open-h1 (2)
     // Move open-h1 up twice to index 0, then move close-h1 down once to index 2
     await page.getByRole('button', { name: 'เลื่อนบล็อก <h1> ขึ้น' }).click();

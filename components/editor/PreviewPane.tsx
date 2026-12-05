@@ -14,6 +14,8 @@ import {
 } from '@/lib/runtime/iframeRunner';
 import type { TestExecutionResult } from '@/lib/testing/harness';
 
+const EMPTY_TESTS: LessonTestCase[] = [];
+
 export interface PreviewPaneProps {
   files: Record<string, string>;
   tests?: LessonTestCase[];
@@ -26,7 +28,7 @@ export interface PreviewPaneProps {
 
 export function PreviewPane({
   files,
-  tests = [],
+  tests = EMPTY_TESTS,
   testRunNonce,
   onConsoleEntry,
   onRuntimeError,
@@ -38,10 +40,20 @@ export function PreviewPane({
   const activeRunIdRef = useRef<string>('');
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastHandledTestNonceRef = useRef<number>(0);
+  const lastRenderedFilesKeyRef = useRef<string | null>(null);
+  const filesRef = useRef(files);
+  const testsRef = useRef(tests);
 
   const [iframeKey, setIframeKey] = useState(0);
   const [srcdoc, setSrcdoc] = useState<string>('');
   const [isRunning, setIsRunning] = useState(false);
+
+  const filesKey = JSON.stringify(files);
+
+  useEffect(() => {
+    filesRef.current = files;
+    testsRef.current = tests;
+  }, [files, tests]);
 
   const callbacksRef = useRef({
     onConsoleEntry,
@@ -106,20 +118,31 @@ export function PreviewPane({
 
   useEffect(() => {
     const shouldRunTests = testRunNonce > lastHandledTestNonceRef.current;
-    const delay = shouldRunTests ? 0 : PREVIEW_DEBOUNCE_MS;
+    const filesChanged = filesKey !== lastRenderedFilesKeyRef.current;
+
+    if (!shouldRunTests && !filesChanged) {
+      return;
+    }
+
+    const delay =
+      shouldRunTests || lastRenderedFilesKeyRef.current === null ? 0 : PREVIEW_DEBOUNCE_MS;
 
     const timer = setTimeout(() => {
       if (shouldRunTests) {
         lastHandledTestNonceRef.current = testRunNonce;
       }
+      lastRenderedFilesKeyRef.current = filesKey;
+
+      const currentFiles = filesRef.current;
+      const currentTests = testsRef.current;
 
       const runId = `run-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
       activeRunIdRef.current = runId;
       callbacksRef.current.onConsoleClear?.();
 
-      const built = buildSandboxSrcdoc(files, {
+      const built = buildSandboxSrcdoc(currentFiles, {
         runId,
-        tests,
+        tests: currentTests,
         runTests: shouldRunTests,
       });
 
@@ -128,7 +151,7 @@ export function PreviewPane({
         callbacksRef.current.onRuntimeError?.(built.syntaxError);
         if (shouldRunTests) {
           callbacksRef.current.onTestResults?.(
-            tests.map((testCase) => ({
+            currentTests.map((testCase) => ({
               name: testCase.name,
               passed: false,
               failMessage: testCase.failMessage,
@@ -161,7 +184,7 @@ export function PreviewPane({
         });
         if (shouldRunTests) {
           callbacksRef.current.onTestResults?.(
-            tests.map((testCase) => ({
+            currentTests.map((testCase) => ({
               name: testCase.name,
               passed: false,
               failMessage: testCase.failMessage,
@@ -175,7 +198,7 @@ export function PreviewPane({
     return () => {
       clearTimeout(timer);
     };
-  }, [files, tests, testRunNonce]);
+  }, [filesKey, testRunNonce]);
 
   useEffect(() => {
     return () => {
