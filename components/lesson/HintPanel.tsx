@@ -60,21 +60,19 @@ export function HintPanel({
   return (
     <section
       aria-label={t('title')}
-      className="border-warning bg-warning-soft/65 space-y-3 rounded-[var(--radius-card)] border-2 p-4 shadow-xs"
+      className="space-y-3 rounded-[18px] border-2 border-[#FDCB6E] bg-[#FFF4D6] p-4 shadow-xs"
     >
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <div
             aria-hidden="true"
-            className="bg-surface flex h-10 w-10 shrink-0 items-center justify-center rounded-full shadow-xs"
+            className="bg-surface flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-xs"
           >
-            <NongBitMascot className="h-8 w-8" mood="tip" />
+            <NongBitMascot className="h-10 w-10" mood="tip" />
           </div>
           <div>
-            <h2 className="text-foreground text-sm font-bold">{t('title')}</h2>
-            {unlockedLevel > 0 && (
-              <p className="text-warning-ink text-xs leading-snug">{t('encouragement')}</p>
-            )}
+            <h2 className="text-foreground text-sm font-extrabold">{t('title')}</h2>
+            <p className="text-warning-ink text-xs leading-snug">{t('encouragement')}</p>
           </div>
         </div>
 
@@ -85,7 +83,7 @@ export function HintPanel({
               <span>{coins}</span>
             </Badge>
           )}
-          <Lightbulb className="text-warning-ink h-5 w-5" aria-hidden="true" />
+          <Lightbulb className="h-6 w-6 fill-[#FDCB6E] text-[#D99100]" aria-hidden="true" />
         </div>
       </div>
 

@@ -14,7 +14,7 @@ export function MobileToolbox({ snippets = [], onInsert }: MobileToolboxProps) {
   const t = useTranslations('lesson.toolbox');
 
   return (
-    <div className="border-border bg-surface space-y-2 rounded-[var(--radius-card)] border-2 p-3">
+    <div className="border-border bg-surface space-y-2 rounded-[var(--radius-card)] border-2 p-3 lg:hidden">
       <div
         className="flex flex-wrap items-center gap-1.5"
         role="group"

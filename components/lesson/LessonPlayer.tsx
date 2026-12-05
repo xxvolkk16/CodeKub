@@ -1,26 +1,22 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Bot,
+  BookOpen,
+  Check,
   CheckCircle2,
   ChevronDown,
-  Circle,
   Clock,
   Eye,
   RotateCcw,
   Save,
   Sparkles,
-  Target,
-  X,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { ConsolePane } from '@/components/editor/ConsolePane';
 import { PreviewPane } from '@/components/editor/PreviewPane';
 import { BadgeToast } from '@/components/game/BadgeToast';
-import { BossBattleHeader } from '@/components/game/BossBattleHeader';
 import { GameTopBar } from '@/components/game/GameTopBar';
 import { OnboardingModal } from '@/components/game/OnboardingModal';
 import { RewardModal } from '@/components/game/RewardModal';
@@ -36,6 +32,7 @@ import { QuizChallenge } from '@/components/lesson/QuizChallenge';
 import { PageInspectorWidget } from '@/components/lesson/widgets/PageInspectorWidget';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { NongBitMascot, PixelBossBug } from '@/components/ui/pixel-mascot';
 import type { Lesson } from '@/lib/content/schema';
 import {
   inspectCssIssues,
@@ -120,6 +117,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const [fillAnswers, setFillAnswers] = useState<Record<string, string>>({});
 
   const [mobileTab, setMobileTab] = useState<MobileTab>(isCodeType ? 'code' : 'mission');
+  const [storyOpen, setStoryOpen] = useState(false);
   const [hintLevel, setHintLevel] = useState<0 | 1 | 2 | 3>(0);
 
   const [attemptsInSession, setAttemptsInSession] = useState<number>(0);
@@ -444,7 +442,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const handleRequestHintFromPrompt = () => {
     setFeedbackStatus('idle');
     setStruggleOpen(false);
-    setMobileTab('mission');
+    setMobileTab(hasPreview ? 'code' : 'mission');
     if (hintLevel === 0) {
       setHintLevel(1);
     }
@@ -461,77 +459,33 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setHintLevel(3);
     setFeedbackStatus('idle');
     setStruggleOpen(false);
-    setMobileTab('mission');
+    setMobileTab(hasPreview ? 'code' : 'mission');
     hintSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   const showConsole = lesson.runtime === 'js' || consoleEntries.length > 0;
   const highlightedLine = translatedError?.line ?? null;
   const passedTestsCount = testResults.filter((r) => r.passed).length;
+  const totalBossHp = lesson.tests?.length ?? 0;
+  const remainingBossHp = Math.max(0, totalBossHp - passedTestsCount);
+  const bossDialogue = lesson.boss
+    ? remainingBossHp === 0
+      ? lesson.boss.defeatLine
+      : passedTestsCount > 0
+        ? lesson.boss.hitLine
+        : lesson.boss.taunt
+    : null;
   const needsOnboardingAfterReward = lesson.id === 'w0-l1' && !onboardingCompleted;
 
   return (
     <div className="bg-background flex min-h-screen flex-col">
-      {/* Unified Top Bar with real XP, Level, Streak, Coins & Sound */}
+      {/* D-09 Lesson Top Bar: Back pill + centered green progress bar + 3 floating stat pills */}
       <GameTopBar
-        leftSlot={
-          <div className="flex items-center gap-3">
-            <Link
-              href={onboardingCompleted ? '/map' : '/'}
-              aria-label={tHeader('exitLabel')}
-              className="border-border bg-background text-foreground hover:bg-surface-muted inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[12px] border transition-colors"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </Link>
-
-            <div className="hidden flex-col sm:flex">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-primary-ink text-xs font-bold">
-                  {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
-                </span>
-                <span className="text-muted-foreground font-mono text-[11px] font-bold">
-                  {progressPercent}%
-                </span>
-              </div>
-              <div
-                role="progressbar"
-                aria-label={tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
-                aria-valuenow={progressPercent}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                className="bg-surface-muted mt-1 h-3 w-36 overflow-hidden rounded-full lg:w-48"
-              >
-                <div
-                  className="bg-success h-full rounded-full transition-all duration-300"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-            </div>
-          </div>
-        }
-        rightExtra={
-          <div className="relative hidden items-center xl:inline-flex">
-            <label htmlFor="lesson-switcher" className="sr-only">
-              {tHeader('switchLessonLabel')}
-            </label>
-            <select
-              id="lesson-switcher"
-              value={lesson.id}
-              onChange={(e) => router.push(`/lesson/${e.target.value}`)}
-              className="border-border bg-background text-foreground hover:border-primary/40 min-h-[44px] w-[224px] cursor-pointer appearance-none truncate rounded-[12px] border-2 py-2 pr-10 pl-3.5 text-xs font-semibold transition-colors"
-            >
-              {allLessons.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.world}.{item.order} {item.title} ({item.type})
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              aria-hidden="true"
-              className="text-muted-foreground pointer-events-none absolute right-3.5 h-4 w-4 shrink-0"
-            />
-          </div>
-        }
+        variant="lesson"
+        backHref={onboardingCompleted ? '/map' : '/'}
+        backLabel={tHeader('exitLabel')}
+        lessonProgressPercent={progressPercent}
+        lessonProgressLabel={tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
       />
 
       <BadgeToast />
@@ -565,191 +519,290 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
         </div>
       </div>
 
-      {/* Main Content */}
-      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pt-4 pb-28 sm:px-6">
-        {/* Prominent Top Mission Banner (visible across Desktop & all Mobile tabs) */}
+      {/* Main Content — exact D-09 mockup 02 structure */}
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 pt-2 pb-28 sm:px-6 lg:pb-10">
+        {/* Centered Top Mission / Boss Battle Card (matches docs/mockups/02-frontend-boss-lesson.jpg) */}
         <section
           aria-labelledby="lesson-mission-title"
-          data-testid="mission-banner"
-          className="border-primary/40 bg-surface rounded-[var(--radius-card)] border-2 p-4 shadow-sm sm:p-5"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant={lesson.type === 'boss' ? 'warning' : 'primary'}>
-                {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
-              </Badge>
-              <h1
-                id="lesson-mission-title"
-                className="text-foreground text-lg leading-snug font-bold tracking-tight sm:text-xl"
-              >
-                {lesson.title}
-              </h1>
-              {isReviewMode && (
-                <Badge variant="success" data-testid="review-mode-badge">
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{tMission('reviewModeBadge')}</span>
-                </Badge>
-              )}
-            </div>
-
-            <span className="text-muted-foreground inline-flex items-center gap-1 text-xs font-medium">
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{tMission('estimatedTime', { minutes: lesson.estimatedMinutes })}</span>
-            </span>
-          </div>
-
-          <div className="bg-primary-soft/60 border-primary/25 mt-3 flex items-start gap-3 rounded-[12px] border px-4 py-3">
-            <div
-              aria-hidden="true"
-              className="bg-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-white shadow-xs"
-            >
-              <Target className="h-5 w-5" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-primary-ink text-xs font-bold">{tMission('taskTitle')}</p>
-              <p className="text-foreground mt-0.5 text-base leading-snug font-bold sm:text-lg">
-                {lesson.instructions}
-              </p>
-            </div>
-          </div>
-
-          {lesson.tests && lesson.tests.length > 0 && (
-            <ul
-              aria-label={tMission('checklistTitle')}
-              className="mt-3 flex flex-wrap items-center gap-2"
-            >
-              {lesson.tests.map((testCase, idx) => {
-                const result = testResults[idx];
-                const passed = result?.passed === true;
-                return (
-                  <li
-                    key={testCase.name}
-                    className={cn(
-                      'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold',
-                      passed
-                        ? 'border-success bg-success-soft text-success-ink'
-                        : 'border-border bg-background text-foreground',
-                    )}
-                  >
-                    {passed ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    ) : (
-                      <Circle
-                        className="text-muted-foreground h-3.5 w-3.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span>{testCase.name}</span>
-                  </li>
-                );
-              })}
-            </ul>
+          data-testid={lesson.type === 'boss' ? 'boss-battle-header' : 'mission-banner'}
+          className={cn(
+            'border-border/80 bg-surface mx-auto w-full max-w-3xl overflow-hidden rounded-[20px] border shadow-sm',
+            hasPreview && mobileTab === 'preview' && 'hidden lg:block',
           )}
-        </section>
-
-        {/* Boss Battle HP Bar (when lesson is a Boss) */}
-        {lesson.type === 'boss' && (
-          <BossBattleHeader
-            lesson={lesson}
-            totalHp={lesson.tests?.length ?? 0}
-            passedCount={passedTestsCount}
-          />
-        )}
-
-        <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Column 1: Supporting Story, Analogy, Optional Widget, Compact Hints */}
-          <section
-            className={cn('space-y-4 lg:col-span-3', mobileTab !== 'mission' && 'hidden lg:block')}
-          >
-            <div className="border-border bg-surface space-y-3 rounded-[var(--radius-card)] border-2 p-4 shadow-sm">
-              {/* NPC Story Bubble */}
-              <div className="bg-background flex items-start gap-2.5 rounded-[12px] p-3">
-                <div
-                  aria-hidden="true"
-                  className="bg-primary-soft text-primary-ink flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                >
-                  <Bot className="h-4 w-4" />
+        >
+          {/* Purple Header Bar */}
+          <div className="bg-primary flex flex-col gap-3 px-5 py-3 text-white sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-3">
+              <div
+                aria-hidden="true"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-white/15 p-1"
+              >
+                {lesson.type === 'boss' ? (
+                  <PixelBossBug className="h-9 w-9" />
+                ) : (
+                  <NongBitMascot className="h-9 w-9" mood="happy" />
+                )}
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h1
+                    id="lesson-mission-title"
+                    className="truncate text-base leading-snug font-extrabold tracking-tight text-white sm:text-lg"
+                  >
+                    {lesson.title}
+                  </h1>
+                  {isReviewMode && (
+                    <span
+                      data-testid="review-mode-badge"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#4B3CC4] px-2.5 py-0.5 text-[11px] font-bold text-white"
+                    >
+                      <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                      <span>{tMission('reviewModeBadge')}</span>
+                    </span>
+                  )}
                 </div>
-                <div className="space-y-1">
-                  <p className="text-primary-ink text-xs font-bold">{npcName}</p>
+              </div>
+            </div>
+
+            {lesson.type === 'boss' && totalBossHp > 0 ? (
+              <div className="flex shrink-0 items-center gap-2.5">
+                <div
+                  role="progressbar"
+                  aria-label={`${remainingBossHp}/${totalBossHp} HP`}
+                  aria-valuenow={remainingBossHp}
+                  aria-valuemin={0}
+                  aria-valuemax={totalBossHp}
+                  className="flex items-center gap-1 rounded-full bg-white/20 p-1"
+                >
+                  {Array.from({ length: totalBossHp }).map((_, idx) => (
+                    <span
+                      key={idx}
+                      aria-hidden="true"
+                      className={cn(
+                        'h-3 w-6 rounded-full transition-colors duration-300 sm:w-7',
+                        idx < remainingBossHp ? 'bg-[#00D2A0]' : 'bg-white/25',
+                      )}
+                    />
+                  ))}
+                </div>
+                <span className="font-mono text-xs font-extrabold whitespace-nowrap text-white sm:text-sm">
+                  {remainingBossHp}/{totalBossHp} HP
+                </span>
+              </div>
+            ) : (
+              <div className="flex shrink-0 items-center gap-2 text-xs font-bold text-white">
+                <span className="rounded-full bg-[#4B3CC4] px-2.5 py-1">
+                  {tHeader('worldLesson', { world: lesson.world, order: lesson.order })}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{tMission('estimatedTime', { minutes: lesson.estimatedMinutes })}</span>
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Crisp White Body: Instruction + 2-Column Clean Checklist + Optional Story Disclosure */}
+          <div className="px-5 py-4">
+            <p className="text-foreground text-sm leading-snug font-bold sm:text-base">
+              {lesson.instructions}
+            </p>
+
+            {bossDialogue && (
+              <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+                &ldquo;{bossDialogue}&rdquo;
+              </p>
+            )}
+
+            {lesson.tests && lesson.tests.length > 0 && (
+              <ul
+                aria-label={tMission('checklistTitle')}
+                className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2"
+              >
+                {lesson.tests.map((testCase, idx) => {
+                  const result = testResults[idx];
+                  const passed = result?.passed === true;
+                  return (
+                    <li
+                      key={testCase.name}
+                      className="text-foreground flex items-center gap-2.5 text-sm font-semibold"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+                          passed
+                            ? 'border-[#00A884] bg-[#00A884] text-white'
+                            : 'border-border bg-surface text-transparent',
+                        )}
+                      >
+                        <Check className="h-3.5 w-3.5 stroke-[3]" />
+                      </span>
+                      <span className="leading-snug">{testCase.name}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            {/* Progressive Disclosure for NPC Story & Analogy */}
+            <div className="mt-3 flex items-center justify-between gap-2 border-t border-dashed pt-2.5">
+              <button
+                type="button"
+                onClick={() => setStoryOpen((prev) => !prev)}
+                aria-expanded={storyOpen}
+                className="text-primary-ink hover:bg-primary-soft/60 inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[10px] px-2.5 text-xs font-bold transition-colors"
+              >
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {storyOpen ? tMission('storyToggleClose') : tMission('storyToggleOpen')}
+                </span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn('h-3.5 w-3.5 transition-transform', storyOpen && 'rotate-180')}
+                />
+              </button>
+
+              <Badge variant="neutral" className="hidden sm:inline-flex">
+                {npcName}
+              </Badge>
+            </div>
+
+            {storyOpen && (
+              <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="bg-background rounded-[12px] p-3 text-xs leading-relaxed">
+                  <p className="text-primary-ink font-bold">{npcName}</p>
                   {lesson.story.lines.map((line, idx) => (
-                    <p key={idx} className="text-foreground text-sm leading-relaxed">
+                    <p key={idx} className="text-foreground mt-1">
                       {line}
                     </p>
                   ))}
                 </div>
+
+                <div className="border-primary/20 bg-primary-soft/40 rounded-[12px] border p-3 text-xs leading-relaxed">
+                  <p className="text-primary-ink flex items-center gap-1 font-bold">
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{tMission('analogyTitle')}</span>
+                  </p>
+                  <p className="text-foreground mt-1">{lesson.analogy}</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Main 50/50 Workspace (D-09 mockup 02: Left = Editor + Nong Bit Hint; Right = Preview) */}
+        {hasPreview ? (
+          <div className="grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12">
+            {/* Left 6 cols: Challenge/Code Editor + Warm Yellow Nong Bit Hint Card */}
+            <section
+              className={cn(
+                'flex flex-col gap-4 lg:col-span-6',
+                mobileTab === 'preview' && 'hidden lg:flex',
+              )}
+            >
+              <div className={cn(mobileTab === 'mission' && 'hidden lg:block')}>
+                {lesson.type === 'code' && (
+                  <CodeChallenge
+                    lesson={lesson}
+                    files={files}
+                    activeFile={activeFile}
+                    onActiveFileChange={setActiveFile}
+                    onCodeChange={handleCodeChange}
+                    highlightLine={highlightedLine}
+                  />
+                )}
+
+                {lesson.type === 'bughunt' && (
+                  <BugHuntChallenge
+                    lesson={lesson}
+                    files={files}
+                    activeFile={activeFile}
+                    onActiveFileChange={setActiveFile}
+                    onCodeChange={handleCodeChange}
+                    highlightLine={highlightedLine}
+                  />
+                )}
+
+                {lesson.type === 'boss' && (
+                  <CodeChallenge
+                    lesson={lesson}
+                    files={files}
+                    activeFile={activeFile}
+                    onActiveFileChange={setActiveFile}
+                    onCodeChange={handleCodeChange}
+                    highlightLine={highlightedLine}
+                  />
+                )}
+
+                {lesson.type === 'blocks' && (
+                  <BlocksChallenge
+                    lesson={lesson}
+                    order={blocksOrder}
+                    onOrderChange={(nextOrder) => {
+                      setBlocksOrder(nextOrder);
+                      setSavedIndicator(false);
+                      setLastInteractionAt(Date.now());
+                    }}
+                  />
+                )}
+
+                {lesson.type === 'fill' && (
+                  <FillChallenge
+                    lesson={lesson}
+                    answers={fillAnswers}
+                    onAnswerChange={(blankId, value) => {
+                      setFillAnswers((prev) => ({ ...prev, [blankId]: value }));
+                      setSavedIndicator(false);
+                      setLastInteractionAt(Date.now());
+                    }}
+                  />
+                )}
               </div>
 
-              {/* Analogy Callout */}
-              <div className="border-primary/20 bg-primary-soft/45 rounded-[12px] border p-3 text-sm">
-                <p className="text-primary-ink flex items-center gap-1.5 text-xs font-bold">
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{tMission('analogyTitle')}</span>
-                </p>
-                <p className="text-foreground mt-1 text-sm leading-relaxed">{lesson.analogy}</p>
+              {/* Nong Bit Hint Card directly under Editor (matches D-09 mockup 02) */}
+              <div ref={hintSectionRef}>
+                <HintPanel
+                  lesson={lesson}
+                  unlockedLevel={hintLevel}
+                  coins={coins}
+                  isLessonCleared={isLessonCleared}
+                  currentLearnerCode={currentLearnerCodeForDiff}
+                  solutionCode={solutionCode}
+                  canApplySolution={isCodeType}
+                  onUnlockHint={handleUnlockHint}
+                  onApplySolution={handleApplySolution}
+                />
               </div>
-            </div>
+            </section>
 
-            {/* Optional Widget Slot (D-04) */}
+            {/* Right 6 cols: Browser-Framed Preview + Progressive Disclosure Console */}
+            <section
+              className={cn(
+                'flex flex-col gap-4 lg:col-span-6',
+                mobileTab !== 'preview' && 'hidden lg:flex',
+              )}
+            >
+              <div className="min-h-[360px] flex-1">
+                <PreviewPane
+                  files={previewFiles}
+                  tests={isCodeType ? lesson.tests : undefined}
+                  testRunNonce={testRunNonce}
+                  onConsoleClear={handleConsoleClear}
+                  onConsoleEntry={handleConsoleEntry}
+                  onRuntimeError={handleRuntimeError}
+                  onTestResults={handleCodeTestResults}
+                />
+              </div>
+
+              <ConsolePane entries={consoleEntries} visible={showConsole} />
+            </section>
+          </div>
+        ) : (
+          /* Non-preview lessons (Quiz / Predict): Centered clean stack matching D-09 */
+          <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4">
             {lesson.widget === 'page-inspector' && lesson.widgetData && (
               <PageInspectorWidget data={lesson.widgetData} />
-            )}
-
-            {/* 3-Level Hint Panel (D-03, D-06, FX-08) */}
-            <div ref={hintSectionRef}>
-              <HintPanel
-                lesson={lesson}
-                unlockedLevel={hintLevel}
-                coins={coins}
-                isLessonCleared={isLessonCleared}
-                currentLearnerCode={currentLearnerCodeForDiff}
-                solutionCode={solutionCode}
-                canApplySolution={isCodeType}
-                onUnlockHint={handleUnlockHint}
-                onApplySolution={handleApplySolution}
-              />
-            </div>
-          </section>
-
-          {/* Column 2: Interactive Challenge / Code Editor */}
-          <section
-            className={cn(
-              'space-y-4',
-              hasPreview ? 'lg:col-span-5' : 'lg:col-span-9',
-              mobileTab !== 'code' && 'hidden lg:block',
-            )}
-          >
-            {lesson.type === 'code' && (
-              <CodeChallenge
-                lesson={lesson}
-                files={files}
-                activeFile={activeFile}
-                onActiveFileChange={setActiveFile}
-                onCodeChange={handleCodeChange}
-                highlightLine={highlightedLine}
-              />
-            )}
-
-            {lesson.type === 'bughunt' && (
-              <BugHuntChallenge
-                lesson={lesson}
-                files={files}
-                activeFile={activeFile}
-                onActiveFileChange={setActiveFile}
-                onCodeChange={handleCodeChange}
-                highlightLine={highlightedLine}
-              />
-            )}
-
-            {lesson.type === 'boss' && (
-              <CodeChallenge
-                lesson={lesson}
-                files={files}
-                activeFile={activeFile}
-                onActiveFileChange={setActiveFile}
-                onCodeChange={handleCodeChange}
-                highlightLine={highlightedLine}
-              />
             )}
 
             {lesson.type === 'quiz' && (
@@ -758,30 +811,6 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                 selectedOptionId={selectedOptionId}
                 onSelect={(id) => {
                   setSelectedOptionId(id);
-                  setSavedIndicator(false);
-                  setLastInteractionAt(Date.now());
-                }}
-              />
-            )}
-
-            {lesson.type === 'blocks' && (
-              <BlocksChallenge
-                lesson={lesson}
-                order={blocksOrder}
-                onOrderChange={(nextOrder) => {
-                  setBlocksOrder(nextOrder);
-                  setSavedIndicator(false);
-                  setLastInteractionAt(Date.now());
-                }}
-              />
-            )}
-
-            {lesson.type === 'fill' && (
-              <FillChallenge
-                lesson={lesson}
-                answers={fillAnswers}
-                onAnswerChange={(blankId, value) => {
-                  setFillAnswers((prev) => ({ ...prev, [blankId]: value }));
                   setSavedIndicator(false);
                   setLastInteractionAt(Date.now());
                 }}
@@ -799,75 +828,77 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                 }}
               />
             )}
-          </section>
 
-          {/* Column 3: Live Sandboxed Preview + Progressive Disclosure Console */}
-          {hasPreview && (
-            <section
-              className={cn(
-                'flex flex-col gap-4 lg:col-span-4',
-                mobileTab !== 'preview' && 'hidden lg:flex',
-              )}
-            >
-              <div className="min-h-[300px] flex-1">
-                <PreviewPane
-                  files={previewFiles}
-                  tests={isCodeType ? lesson.tests : undefined}
-                  testRunNonce={testRunNonce}
-                  onConsoleClear={handleConsoleClear}
-                  onConsoleEntry={handleConsoleEntry}
-                  onRuntimeError={handleRuntimeError}
-                  onTestResults={handleCodeTestResults}
-                />
-              </div>
+            <div ref={hintSectionRef}>
+              <HintPanel
+                lesson={lesson}
+                unlockedLevel={hintLevel}
+                coins={coins}
+                isLessonCleared={isLessonCleared}
+                currentLearnerCode={currentLearnerCodeForDiff}
+                solutionCode={solutionCode}
+                canApplySolution={isCodeType}
+                onUnlockHint={handleUnlockHint}
+                onApplySolution={handleApplySolution}
+              />
+            </div>
+          </div>
+        )}
 
-              <ConsolePane entries={consoleEntries} visible={showConsole} />
-            </section>
+        {/* Single Action Row: sticky bottom on mobile (< lg), right-aligned inline under Preview on desktop (D-09 mockup 02) */}
+        <footer
+          className={cn(
+            'border-border bg-surface/95 fixed inset-x-0 bottom-0 z-30 border-t px-4 py-3 backdrop-blur lg:static lg:inset-auto lg:z-auto lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none',
+            !hasPreview && 'lg:mx-auto lg:w-full lg:max-w-3xl',
           )}
-        </div>
-      </main>
+        >
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 lg:justify-end">
+            <div className="flex items-center gap-2">
+              {savedIndicator && (
+                <span className="text-muted-foreground hidden items-center gap-1.5 text-xs font-medium sm:inline-flex">
+                  <Save className="text-success-ink h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{tActions('saved')}</span>
+                </span>
+              )}
 
-      {/* Bottom Action Bar */}
-      <footer className="border-border bg-surface/95 fixed inset-x-0 bottom-0 z-30 border-t backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Button variant="secondary" size="default" onClick={handleReset}>
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>{tActions('reset')}</span>
-            </Button>
+              {isLessonCleared && (
+                <Button
+                  variant="secondary"
+                  size="default"
+                  onClick={handleRevealReviewSolution}
+                  data-testid="review-solution-btn"
+                  className="rounded-[14px] shadow-xs"
+                >
+                  <Eye className="text-primary-ink h-4 w-4" aria-hidden="true" />
+                  <span>{tActions('showSolution')}</span>
+                </Button>
+              )}
 
-            {isLessonCleared && (
               <Button
                 variant="secondary"
                 size="default"
-                onClick={handleRevealReviewSolution}
-                data-testid="review-solution-btn"
+                onClick={handleReset}
+                className="rounded-[14px] px-5 shadow-xs"
               >
-                <Eye className="text-primary-ink h-4 w-4" aria-hidden="true" />
-                <span>{tActions('showSolution')}</span>
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <span>{tActions('reset')}</span>
               </Button>
-            )}
+            </div>
 
-            {savedIndicator && (
-              <span className="text-muted-foreground hidden items-center gap-1.5 text-xs font-medium sm:inline-flex">
-                <Save className="text-success-ink h-3.5 w-3.5" aria-hidden="true" />
-                <span>{tActions('saved')}</span>
-              </span>
-            )}
+            <Button
+              variant="game3d"
+              size="lg"
+              disabled={isChecking}
+              onClick={handleCheckAnswer}
+              data-testid="check-answer-btn"
+              className="rounded-[14px] px-7"
+            >
+              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+              <span>{isChecking ? tActions('checking') : tActions('check')}</span>
+            </Button>
           </div>
-
-          <Button
-            variant="game3d"
-            size="lg"
-            disabled={isChecking}
-            onClick={handleCheckAnswer}
-            data-testid="check-answer-btn"
-          >
-            <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-            <span>{isChecking ? tActions('checking') : tActions('check')}</span>
-          </Button>
-        </div>
-      </footer>
+        </footer>
+      </main>
 
       {/* Struggle Detection Prompt (FX-19) */}
       <StrugglePrompt
