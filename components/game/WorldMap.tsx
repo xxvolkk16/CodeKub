@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { Check, ChevronUp, Crown, Lock, Play, Sparkles, Star } from 'lucide-react';
+import { Check, Crown, Lock, Play, Sparkles, Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { BadgeToast } from '@/components/game/BadgeToast';
 import { GameTopBar } from '@/components/game/GameTopBar';
@@ -67,14 +67,8 @@ export function WorldMap({ lessons }: WorldMapProps) {
   const timezone = useGameStore((s) => s.timezone);
 
   const [reviewOpen, setReviewOpen] = useState(false);
-  const [expandedOverrides, setExpandedOverrides] = useState<Record<number, boolean>>({});
-
-  const toggleWorld = (worldNum: number, currentlyExpanded: boolean) => {
-    setExpandedOverrides((prev) => ({
-      ...prev,
-      [worldNum]: !currentlyExpanded,
-    }));
-  };
+  // Single-select world override: null always defaults to the latest active world
+  const [selectedWorldOverride, setSelectedWorldOverride] = useState<number | null>(null);
 
   const now = useMemo(() => new Date(), []);
   const avatar = getAvatarById(avatarId);
@@ -103,7 +97,10 @@ export function WorldMap({ lessons }: WorldMapProps) {
   }, [lessons, lessonProgress]);
 
   const currentLesson = useMemo(
-    () => lessons.find((l) => lessonStatuses.get(l.id)?.state === 'current') ?? lessons[0],
+    () =>
+      lessons.find((l) => lessonStatuses.get(l.id)?.state === 'current') ??
+      lessons[lessons.length - 1] ??
+      lessons[0],
     [lessons, lessonStatuses],
   );
 
@@ -122,16 +119,31 @@ export function WorldMap({ lessons }: WorldMapProps) {
     return grouped;
   }, [lessons]);
 
-  const activeWorldNum = currentLesson?.world ?? 0;
-  const activeWorldMeta = getWorldMeta(activeWorldNum);
-  const activeWorldLessons = lessonsByWorld.get(activeWorldNum) ?? [];
-  const activeWorldCompleted = activeWorldLessons.filter(
+  // Default selected world is ALWAYS the latest active world (or latest playable world if all done)
+  const latestActiveWorldNum = currentLesson?.world ?? 0;
+  const selectedWorldNum = selectedWorldOverride ?? latestActiveWorldNum;
+  const selectedWorldMeta = getWorldMeta(selectedWorldNum);
+  const selectedWorldLessons = useMemo(
+    () => lessonsByWorld.get(selectedWorldNum) ?? [],
+    [lessonsByWorld, selectedWorldNum],
+  );
+  const selectedWorldHasLessons = selectedWorldLessons.length > 0;
+  const selectedWorldCompleted = selectedWorldLessons.filter(
     (l) => lessonStatuses.get(l.id)?.state === 'completed',
   ).length;
-  const activeWorldPercent =
-    activeWorldLessons.length > 0
-      ? Math.round((activeWorldCompleted / activeWorldLessons.length) * 100)
-      : 0;
+  const selectedWorldPercent = selectedWorldHasLessons
+    ? Math.round((selectedWorldCompleted / selectedWorldLessons.length) * 100)
+    : 0;
+
+  // Primary CTA inside Hero Card targets the current unlocked lesson in the selected world (or first lesson for review)
+  const selectedWorldPrimaryLesson = useMemo(() => {
+    if (!selectedWorldHasLessons) return null;
+    return (
+      selectedWorldLessons.find((l) => lessonStatuses.get(l.id)?.state === 'current') ??
+      selectedWorldLessons[0] ??
+      null
+    );
+  }, [lessonStatuses, selectedWorldHasLessons, selectedWorldLessons]);
 
   const welcomeBack = useMemo(
     () => shouldShowWelcomeBack(streak.lastActiveDate, now, timezone),
@@ -176,7 +188,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
     const isCompleted = hasLessons && completedCount === worldLessons.length;
     const isActive =
       hasLessons && worldLessons.some((l) => lessonStatuses.get(l.id)?.state === 'current');
-    const isExpanded = expandedOverrides[worldNum] ?? (hasLessons && !isCompleted);
+    const isSelected = selectedWorldNum === worldNum;
 
     return {
       worldLessons,
@@ -184,14 +196,13 @@ export function WorldMap({ lessons }: WorldMapProps) {
       completedCount,
       isCompleted,
       isActive,
-      isExpanded,
+      isSelected,
     };
   };
 
   const renderWorldNode = (worldNum: number) => {
     const meta = getWorldMeta(worldNum);
-    const { hasLessons, isCompleted, isActive, isExpanded } = getWorldState(worldNum);
-    const panelId = `world-lessons-${worldNum}`;
+    const { hasLessons, isCompleted, isActive, isSelected } = getWorldState(worldNum);
 
     return (
       <div
@@ -202,25 +213,26 @@ export function WorldMap({ lessons }: WorldMapProps) {
         )}
       >
         {/* Floating 3 gold stars above completed worlds (D-09 mockup 01) */}
-        <div className="mb-1 flex h-5 items-center justify-center gap-0.5" aria-hidden="true">
+        <div className="mb-0.5 flex h-4 items-center justify-center gap-0.5" aria-hidden="true">
           {isCompleted && (
             <>
-              <Star className="h-4 w-4 -translate-y-0.5 fill-[#FDCB6E] text-[#D99100]" />
-              <Star className="h-4.5 w-4.5 -translate-y-1.5 fill-[#FDCB6E] text-[#D99100]" />
-              <Star className="h-4 w-4 -translate-y-0.5 fill-[#FDCB6E] text-[#D99100]" />
+              <Star className="h-3.5 w-3.5 -translate-y-0.5 fill-[#FDCB6E] text-[#D99100]" />
+              <Star className="h-4 w-4 -translate-y-1 fill-[#FDCB6E] text-[#D99100]" />
+              <Star className="h-3.5 w-3.5 -translate-y-0.5 fill-[#FDCB6E] text-[#D99100]" />
             </>
           )}
         </div>
 
         <button
           type="button"
-          onClick={() => toggleWorld(worldNum, isExpanded)}
-          aria-expanded={isExpanded}
-          aria-controls={panelId}
+          onClick={() => setSelectedWorldOverride(worldNum)}
+          aria-pressed={isSelected}
+          aria-expanded={isSelected}
+          aria-controls="selected-world-panel"
           aria-label={`${meta.nameTh} — ${t('worldNodeOpenHint')}`}
           data-testid={`world-toggle-${worldNum}`}
           className={cn(
-            'group relative flex h-16 w-16 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:outline-none',
+            'group relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:outline-none',
             worldNum === 8 || worldNum === 7
               ? 'bg-transparent'
               : isCompleted
@@ -230,108 +242,70 @@ export function WorldMap({ lessons }: WorldMapProps) {
                   : hasLessons
                     ? 'bg-primary/80 text-white shadow-sm ring-4 ring-white'
                     : 'bg-[#6F768E] text-white shadow-sm ring-4 ring-white/80',
-            isExpanded && worldNum !== 7 && worldNum !== 8 && 'ring-primary ring-offset-2',
+            isSelected && 'ring-primary ring-4 ring-offset-2',
           )}
         >
           {worldNum === 8 ? (
-            <PixelCastleRocket className="h-16 w-16 drop-shadow-sm" />
+            <PixelCastleRocket className="h-14 w-14 drop-shadow-sm" />
           ) : worldNum === 7 ? (
-            <PixelShieldCrown className="h-16 w-16 drop-shadow-sm" />
+            <PixelShieldCrown className="h-14 w-14 drop-shadow-sm" />
           ) : isCompleted ? (
-            <Check className="h-8 w-8 stroke-[3]" aria-hidden="true" />
+            <Check className="h-7 w-7 stroke-[3]" aria-hidden="true" />
           ) : isActive ? (
-            <Play className="ml-0.5 h-7 w-7 fill-current" aria-hidden="true" />
+            <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
           ) : hasLessons ? (
-            <span className="text-2xl" aria-hidden="true">
+            <span className="text-xl" aria-hidden="true">
               {meta.emoji}
             </span>
           ) : (
-            <Lock className="h-6 w-6" aria-hidden="true" />
+            <Lock className="h-5 w-5" aria-hidden="true" />
           )}
         </button>
 
-        <span className="text-foreground mt-2 text-xs leading-tight font-bold">
+        <span
+          className={cn(
+            'mt-1.5 text-[11px] leading-tight font-bold',
+            isSelected ? 'text-primary-ink' : 'text-foreground',
+          )}
+        >
           โลก {worldNum}:
         </span>
-        <span className="text-foreground text-xs leading-tight font-semibold">
+        <span
+          className={cn(
+            'text-[11px] leading-tight font-semibold',
+            isSelected ? 'text-primary-ink' : 'text-foreground',
+          )}
+        >
           {meta.shortTitleTh}
         </span>
       </div>
     );
   };
 
-  const openWorlds = WORLD_METADATA.filter((meta) => getWorldState(meta.world).isExpanded);
-
   return (
     <div className="bg-background flex min-h-screen flex-col">
       <GameTopBar variant="map" />
       <BadgeToast />
 
-      <main className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:items-start lg:py-8">
-        {/* LEFT COLUMN (8 cols): Hero World Card + Illustrated Winding Map + Expandable Lessons */}
-        <div className="space-y-6 lg:col-span-8">
-          {/* Hero Current-World Card (matches docs/mockups/01-world-map-complete.jpg) */}
-          <section className="border-border/80 bg-surface relative overflow-hidden rounded-[20px] border p-6 shadow-sm">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-              <div className="min-w-0 flex-1 space-y-2">
-                <h1 className="text-foreground text-2xl font-extrabold tracking-tight sm:text-3xl">
-                  {activeWorldMeta.nameTh}
-                </h1>
-                <p className="text-muted-foreground text-sm sm:text-base">
-                  {activeWorldMeta.subtitleTh}
-                </p>
-
-                {currentLesson && (
-                  <div className="pt-2">
-                    <Link
-                      href={`/lesson/${currentLesson.id}`}
-                      data-testid="map-continue-cta"
-                      className={cn(
-                        buttonVariants({ variant: 'game3d', size: 'lg' }),
-                        'w-full sm:w-auto',
-                      )}
-                    >
-                      <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-                      <span>
-                        {allCompleted
-                          ? t('allDoneCta')
-                          : t('continueCta', {
-                              world: currentLesson.world,
-                              order: currentLesson.order,
-                              title: currentLesson.title,
-                            })}
-                      </span>
-                    </Link>
-                  </div>
-                )}
-              </div>
-
-              {/* Right pixel server/shop art with overlapping emerald completion badge */}
-              <div className="relative hidden shrink-0 self-end sm:block">
-                <PixelWorldHeroArt world={activeWorldNum} className="h-28 w-32" />
-                <span className="absolute right-0 bottom-1 rounded-[10px] bg-[#007E62] px-3 py-1 text-xs font-bold text-white shadow-sm">
-                  {t('worldPercentComplete', { percent: activeWorldPercent })}
-                </span>
-              </div>
-            </div>
-          </section>
-
+      <main className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-5 px-4 py-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:py-5">
+        {/* LEFT COLUMN (8 cols): Integrated Selected-World Hero + Inline Sub-Lessons + Compact 9-World Winding Map */}
+        <div className="space-y-4 lg:col-span-8">
           {/* Welcome-back Banner when away >= 3 days (FX-04) */}
           {welcomeBack.show && (
             <section
               data-testid="welcome-back-banner"
-              className="border-warning bg-warning-soft flex flex-col justify-between gap-4 rounded-[20px] border-2 p-5 sm:flex-row sm:items-center"
+              className="border-warning bg-warning-soft flex flex-col justify-between gap-3 rounded-[20px] border-2 px-5 py-3.5 sm:flex-row sm:items-center"
             >
-              <div className="space-y-1">
-                <h2 className="text-warning-ink text-base font-bold">{t('welcomeBackTitle')}</h2>
-                <p className="text-foreground text-sm">
+              <div className="space-y-0.5">
+                <h2 className="text-warning-ink text-sm font-bold">{t('welcomeBackTitle')}</h2>
+                <p className="text-foreground text-xs">
                   {t('welcomeBackMessage', { days: welcomeBack.daysAway })}
                 </p>
               </div>
               {welcomeBackItems.length > 0 && (
                 <Button
                   variant="secondary"
-                  size="default"
+                  size="sm"
                   onClick={() => setReviewOpen(true)}
                   className="shrink-0"
                 >
@@ -342,14 +316,213 @@ export function WorldMap({ lessons }: WorldMapProps) {
             </section>
           )}
 
-          {/* Illustrated Winding S-Curve Pixel Town Map (World 0 – World 8) */}
+          {/* Integrated Selected-World Hero Card with Inline Sub-Lessons (Approach 1: 1 world selected, zero scroll!) */}
+          <section
+            id="selected-world-panel"
+            data-testid="selected-world-panel"
+            className="border-border/80 bg-surface overflow-hidden rounded-[20px] border shadow-sm"
+          >
+            {/* Top Hero Row */}
+            <div className="flex flex-col justify-between gap-4 px-5 pt-4 pb-3.5 sm:flex-row sm:items-center">
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h1 className="text-foreground text-xl font-extrabold tracking-tight sm:text-2xl">
+                    {selectedWorldMeta.nameTh}
+                  </h1>
+                  {selectedWorldHasLessons ? (
+                    <Badge
+                      variant={
+                        selectedWorldCompleted === selectedWorldLessons.length
+                          ? 'success'
+                          : 'neutral'
+                      }
+                    >
+                      {t('worldProgress', {
+                        completed: selectedWorldCompleted,
+                        total: selectedWorldLessons.length,
+                      })}
+                    </Badge>
+                  ) : (
+                    <Badge variant="neutral">
+                      {t('comingSoonBadge', { phase: selectedWorldMeta.phaseLabelTh })}
+                    </Badge>
+                  )}
+                </div>
+
+                <p className="text-muted-foreground text-xs sm:text-sm">
+                  {selectedWorldMeta.subtitleTh}
+                </p>
+
+                {selectedWorldPrimaryLesson && (
+                  <div className="pt-1">
+                    <Link
+                      href={`/lesson/${selectedWorldPrimaryLesson.id}`}
+                      data-testid="map-continue-cta"
+                      className={cn(
+                        buttonVariants({ variant: 'game3d', size: 'default' }),
+                        'w-full sm:w-auto',
+                      )}
+                    >
+                      <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                      <span>
+                        {allCompleted && selectedWorldNum === latestActiveWorldNum
+                          ? t('allDoneCta')
+                          : t('continueCta', {
+                              world: selectedWorldPrimaryLesson.world,
+                              order: selectedWorldPrimaryLesson.order,
+                              title: selectedWorldPrimaryLesson.title,
+                            })}
+                      </span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {/* Right pixel art + emerald completion pill */}
+              <div className="relative hidden shrink-0 self-end sm:block">
+                <PixelWorldHeroArt world={selectedWorldNum} className="h-22 w-26" />
+                <span className="absolute right-0 bottom-0.5 rounded-[8px] bg-[#007E62] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
+                  {t('worldPercentComplete', { percent: selectedWorldPercent })}
+                </span>
+              </div>
+            </div>
+
+            {/* Compact Inline Sub-Lessons Strip inside the Hero Card (no scrolling needed!) */}
+            <div className="border-border/70 bg-background/60 border-t px-4 py-3 sm:px-5">
+              {selectedWorldHasLessons ? (
+                <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {selectedWorldLessons.map((lesson) => {
+                    const info = lessonStatuses.get(lesson.id) ?? {
+                      state: 'locked' as const,
+                      stars: 0 as const,
+                    };
+                    const isLocked = info.state === 'locked';
+                    const isCurrent = info.state === 'current';
+                    const isDone = info.state === 'completed';
+                    const isBoss = lesson.type === 'boss';
+
+                    const tileInner = (
+                      <div className="flex w-full items-center gap-2.5">
+                        <div
+                          aria-hidden="true"
+                          className={cn(
+                            'flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold',
+                            isDone && 'border-[#00A884] bg-[#00A884] text-white',
+                            isCurrent &&
+                              'border-primary bg-primary ring-primary/20 text-white ring-2',
+                            isLocked && 'border-border bg-surface-muted text-muted-foreground',
+                            isBoss && !isLocked && 'bg-primary border-[#FDCB6E] text-white',
+                          )}
+                        >
+                          {isLocked ? (
+                            <Lock className="h-3.5 w-3.5" />
+                          ) : isBoss ? (
+                            <Crown className="h-4 w-4" />
+                          ) : isDone ? (
+                            <Check className="h-4 w-4 stroke-[3]" />
+                          ) : (
+                            <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                          )}
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-primary-ink font-mono text-[11px] font-bold">
+                              {lesson.world}.{lesson.order}
+                              {isBoss ? ' • Boss' : ''}
+                            </span>
+                            <span
+                              className={cn(
+                                'text-[10px] font-bold',
+                                isDone
+                                  ? 'text-success-ink'
+                                  : isCurrent
+                                    ? 'text-primary-ink'
+                                    : 'text-muted-foreground',
+                              )}
+                            >
+                              {isDone
+                                ? t('statusCompleted')
+                                : isCurrent
+                                  ? t('statusCurrent')
+                                  : t('statusLocked')}
+                            </span>
+                          </div>
+                          <p className="text-foreground truncate text-xs font-bold">
+                            {lesson.title}
+                          </p>
+                          {isDone && (
+                            <div className="mt-0.5 flex items-center gap-0.5">
+                              <span className="sr-only">
+                                {t('starsLabel', { stars: info.stars })}
+                              </span>
+                              {[1, 2, 3].map((starNum) => (
+                                <Star
+                                  key={starNum}
+                                  aria-hidden="true"
+                                  className={cn(
+                                    'h-3 w-3',
+                                    starNum <= info.stars
+                                      ? 'fill-[#FDCB6E] text-[#D99100]'
+                                      : 'text-border',
+                                  )}
+                                />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    );
+
+                    return (
+                      <li key={lesson.id}>
+                        {isLocked ? (
+                          <div
+                            aria-disabled="true"
+                            data-testid={`map-node-${lesson.id}`}
+                            className="border-border bg-surface-muted/50 flex min-h-[54px] items-center rounded-[12px] border border-dashed px-3 py-2"
+                          >
+                            {tileInner}
+                          </div>
+                        ) : (
+                          <Link
+                            href={`/lesson/${lesson.id}`}
+                            data-testid={`map-node-${lesson.id}`}
+                            className={cn(
+                              'flex min-h-[54px] items-center rounded-[12px] border-2 px-3 py-2 transition-colors',
+                              isCurrent
+                                ? 'border-primary bg-primary-soft/50 hover:bg-primary-soft'
+                                : 'border-border bg-surface hover:border-primary/50 hover:bg-surface-muted/40',
+                            )}
+                          >
+                            {tileInner}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <div className="py-1 text-xs sm:text-sm">
+                  <p className="text-foreground font-bold">{t('comingSoonTitle')}</p>
+                  <p className="text-muted-foreground mt-0.5 leading-relaxed">
+                    {t('comingSoonDesc', {
+                      world: selectedWorldMeta.nameTh,
+                      phase: selectedWorldMeta.phaseLabelTh,
+                    })}
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Compact Illustrated Winding S-Curve Pixel Town Map (World 0 – World 8) */}
           <section
             aria-label={t('worldPathAria')}
-            className="relative overflow-hidden rounded-[24px] px-2 py-4 sm:px-4 sm:py-6"
+            className="relative overflow-hidden rounded-[22px] px-2 py-2 sm:px-3 sm:py-3"
           >
-            {/* Decorative pixel hills & winding S-curve sand road on sm+ */}
             <svg
-              viewBox="0 0 800 320"
+              viewBox="0 0 800 260"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
@@ -357,244 +530,57 @@ export function WorldMap({ lessons }: WorldMapProps) {
               className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block"
             >
               {/* Soft pastel hills */}
-              <path d="M10 110 L85 45 L165 110 Z" fill="#F2DEC6" fillOpacity="0.65" />
-              <path d="M580 120 L650 65 L720 120 Z" fill="#E8D8EE" fillOpacity="0.55" />
+              <path d="M10 92 L85 35 L165 92 Z" fill="#F2DEC6" fillOpacity="0.65" />
+              <path d="M580 100 L650 50 L720 100 Z" fill="#E8D8EE" fillOpacity="0.55" />
 
               {/* Winding S-curve sand road connecting 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 */}
               <path
-                d="M 80 90 L 240 90 C 285 90, 285 230, 240 230 L 400 230 C 440 230, 360 90, 400 90 L 560 90 C 605 90, 520 230, 560 230 L 720 230 C 760 230, 760 90, 720 90"
+                d="M 80 72 L 240 72 C 285 72, 285 188, 240 188 L 400 188 C 440 188, 360 72, 400 72 L 560 72 C 605 72, 520 188, 560 188 L 720 188 C 760 188, 760 72, 720 72"
                 stroke="#EFE1C8"
-                strokeWidth="26"
+                strokeWidth="24"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
 
               {/* Tiny pixel trees */}
               <g>
-                <rect x="40" y="218" width="12" height="16" fill="#2EAE7A" />
-                <rect x="44" y="234" width="4" height="8" fill="#8C6239" />
-                <rect x="74" y="206" width="10" height="14" fill="#3CC28A" />
-                <rect x="77" y="220" width="4" height="7" fill="#8C6239" />
-                <rect x="305" y="40" width="10" height="14" fill="#2EAE7A" />
-                <rect x="308" y="54" width="4" height="6" fill="#8C6239" />
-                <rect x="752" y="135" width="10" height="14" fill="#2EAE7A" />
-                <rect x="755" y="149" width="4" height="6" fill="#8C6239" />
+                <rect x="42" y="176" width="12" height="15" fill="#2EAE7A" />
+                <rect x="46" y="191" width="4" height="7" fill="#8C6239" />
+                <rect x="74" y="166" width="10" height="13" fill="#3CC28A" />
+                <rect x="77" y="179" width="4" height="6" fill="#8C6239" />
+                <rect x="305" y="28" width="10" height="13" fill="#2EAE7A" />
+                <rect x="308" y="41" width="4" height="6" fill="#8C6239" />
+                <rect x="752" y="110" width="10" height="13" fill="#2EAE7A" />
+                <rect x="755" y="123" width="4" height="6" fill="#8C6239" />
               </g>
             </svg>
 
             {/* Single DOM 9-World Grid: 3x3 on mobile (< sm), 5x2 S-curve on sm+ */}
-            <div className="relative grid grid-cols-3 gap-x-2 gap-y-6 sm:grid-cols-5 sm:grid-rows-2 sm:gap-y-8">
+            <div className="relative grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-5 sm:grid-rows-2 sm:gap-y-5">
               {WORLD_METADATA.map((meta) => renderWorldNode(meta.world))}
             </div>
           </section>
-
-          {/* Expandable Sub-Lesson Panels for Open Worlds */}
-          {openWorlds.length > 0 && (
-            <div className="space-y-4">
-              {openWorlds.map((meta) => {
-                const { worldLessons, hasLessons, completedCount, isCompleted } = getWorldState(
-                  meta.world,
-                );
-                const panelId = `world-lessons-${meta.world}`;
-
-                return (
-                  <section
-                    key={meta.world}
-                    id={panelId}
-                    className="border-border/80 bg-surface overflow-hidden rounded-[20px] border shadow-sm"
-                  >
-                    <div className="border-border/80 bg-surface-muted/50 flex items-center justify-between gap-3 border-b px-5 py-3.5">
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <span className="text-xl" aria-hidden="true">
-                          {meta.emoji}
-                        </span>
-                        <h2 className="text-foreground truncate text-base font-bold">
-                          {meta.nameTh}
-                        </h2>
-                      </div>
-
-                      <div className="flex shrink-0 items-center gap-2">
-                        {hasLessons ? (
-                          <Badge variant={isCompleted ? 'success' : 'neutral'}>
-                            {t('worldProgress', {
-                              completed: completedCount,
-                              total: worldLessons.length,
-                            })}
-                          </Badge>
-                        ) : (
-                          <Badge variant="neutral">
-                            {t('comingSoonBadge', { phase: meta.phaseLabelTh })}
-                          </Badge>
-                        )}
-
-                        <button
-                          type="button"
-                          onClick={() => toggleWorld(meta.world, true)}
-                          aria-label={t('closeDrawer')}
-                          className="text-muted-foreground hover:bg-surface-muted inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full transition-colors"
-                        >
-                          <ChevronUp className="h-5 w-5" aria-hidden="true" />
-                        </button>
-                      </div>
-                    </div>
-
-                    {hasLessons ? (
-                      <ol className="space-y-3 p-4 sm:p-5">
-                        {worldLessons.map((lesson, idx) => {
-                          const info = lessonStatuses.get(lesson.id) ?? {
-                            state: 'locked' as const,
-                            stars: 0 as const,
-                          };
-                          const isLocked = info.state === 'locked';
-                          const isCurrent = info.state === 'current';
-                          const isDone = info.state === 'completed';
-                          const isBoss = lesson.type === 'boss';
-
-                          const rowInner = (
-                            <div className="flex w-full items-center gap-3.5">
-                              <div
-                                aria-hidden="true"
-                                className={cn(
-                                  'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 font-bold shadow-xs',
-                                  isDone && 'border-[#00A884] bg-[#00A884] text-white',
-                                  isCurrent &&
-                                    'border-primary bg-primary ring-primary/20 text-white ring-4',
-                                  isLocked &&
-                                    'border-border bg-surface-muted text-muted-foreground',
-                                  isBoss && !isLocked && 'bg-primary border-[#FDCB6E] text-white',
-                                )}
-                              >
-                                {isLocked ? (
-                                  <Lock className="h-4 w-4" />
-                                ) : isBoss ? (
-                                  <Crown className="h-5 w-5" />
-                                ) : isDone ? (
-                                  <Check className="h-5 w-5 stroke-[3]" />
-                                ) : (
-                                  <Play className="ml-0.5 h-4 w-4 fill-current" />
-                                )}
-                              </div>
-
-                              <div className="min-w-0 flex-1">
-                                <div className="flex flex-wrap items-center gap-2">
-                                  <span className="text-primary-ink font-mono text-xs font-bold">
-                                    {lesson.world}.{lesson.order}
-                                  </span>
-                                  {isBoss && (
-                                    <Badge variant="warning">
-                                      <Crown className="h-3 w-3" aria-hidden="true" />
-                                      <span>{t('bossBadge')}</span>
-                                    </Badge>
-                                  )}
-                                  <Badge
-                                    variant={isDone ? 'success' : isCurrent ? 'primary' : 'neutral'}
-                                  >
-                                    {isDone
-                                      ? t('statusCompleted')
-                                      : isCurrent
-                                        ? t('statusCurrent')
-                                        : t('statusLocked')}
-                                  </Badge>
-                                </div>
-                                <p className="text-foreground mt-0.5 text-sm font-bold sm:text-base">
-                                  {lesson.title}
-                                </p>
-                              </div>
-
-                              {isDone && (
-                                <div className="flex shrink-0 items-center gap-0.5">
-                                  <span className="sr-only">
-                                    {t('starsLabel', { stars: info.stars })}
-                                  </span>
-                                  {[1, 2, 3].map((starNum) => (
-                                    <Star
-                                      key={starNum}
-                                      aria-hidden="true"
-                                      className={cn(
-                                        'h-4 w-4',
-                                        starNum <= info.stars
-                                          ? 'fill-[#FDCB6E] text-[#D99100]'
-                                          : 'text-border',
-                                      )}
-                                    />
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          );
-
-                          return (
-                            <li key={lesson.id} className="relative">
-                              {idx < worldLessons.length - 1 && (
-                                <div
-                                  aria-hidden="true"
-                                  className="bg-border pointer-events-none absolute top-full left-[35px] z-0 h-3 w-1 -translate-x-1/2"
-                                />
-                              )}
-
-                              {isLocked ? (
-                                <div
-                                  aria-disabled="true"
-                                  data-testid={`map-node-${lesson.id}`}
-                                  className="border-border bg-surface-muted/45 relative z-10 flex min-h-[68px] items-center rounded-[14px] border-2 border-dashed px-3.5 py-2.5"
-                                >
-                                  {rowInner}
-                                </div>
-                              ) : (
-                                <Link
-                                  href={`/lesson/${lesson.id}`}
-                                  data-testid={`map-node-${lesson.id}`}
-                                  className={cn(
-                                    'relative z-10 flex min-h-[68px] items-center rounded-[14px] border-2 px-3.5 py-2.5 transition-colors',
-                                    isCurrent
-                                      ? 'border-primary bg-primary-soft/45 hover:bg-primary-soft/75'
-                                      : 'border-border bg-background hover:border-primary/40 hover:bg-surface-muted/50',
-                                  )}
-                                >
-                                  {rowInner}
-                                </Link>
-                              )}
-                            </li>
-                          );
-                        })}
-                      </ol>
-                    ) : (
-                      <div className="p-5 text-sm">
-                        <p className="text-foreground font-bold">{t('comingSoonTitle')}</p>
-                        <p className="text-muted-foreground mt-1 leading-relaxed">
-                          {t('comingSoonDesc', {
-                            world: meta.nameTh,
-                            phase: meta.phaseLabelTh,
-                          })}
-                        </p>
-                      </div>
-                    )}
-                  </section>
-                );
-              })}
-            </div>
-          )}
         </div>
 
         {/* RIGHT SIDEBAR (4 cols): Weekly League + Colorful Ribbon Badges + Nong Bit Bubble (D-09 mockup 01) */}
-        <aside className="space-y-5 lg:sticky lg:top-20 lg:col-span-4">
+        <aside className="space-y-4 lg:sticky lg:top-20 lg:col-span-4">
           {/* Card 1: Weekly League */}
-          <section className="border-border/80 bg-surface rounded-[20px] border p-5 shadow-sm">
-            <div className="mb-3 flex items-center justify-between gap-2">
+          <section className="border-border/80 bg-surface rounded-[20px] border p-4 shadow-sm">
+            <div className="mb-2.5 flex items-center justify-between gap-2">
               <h2 className="text-foreground text-base font-extrabold">{t('leagueTitle')}</h2>
               <Badge variant="neutral">{t('leaguePracticeTag')}</Badge>
             </div>
 
-            <ol className="space-y-1.5">
+            <ol className="space-y-1">
               {leagueRows.map((entry, idx) => (
                 <li
                   key={entry.id}
                   className={cn(
-                    'flex items-center justify-between gap-3 rounded-[12px] px-3 py-2 text-sm',
+                    'flex items-center justify-between gap-2.5 rounded-[10px] px-2.5 py-1.5 text-sm',
                     entry.isUser ? 'bg-primary-soft/70 font-bold' : idx === 0 && 'bg-background',
                   )}
                 >
-                  <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="flex min-w-0 items-center gap-2">
                     <span className="text-foreground w-4 font-mono text-xs font-bold">
                       {idx + 1}
                     </span>
@@ -604,7 +590,9 @@ export function WorldMap({ lessons }: WorldMapProps) {
                     >
                       {entry.emoji}
                     </span>
-                    <span className="text-foreground truncate font-semibold">{entry.name}</span>
+                    <span className="text-foreground truncate text-xs font-semibold sm:text-sm">
+                      {entry.name}
+                    </span>
                   </div>
                   <span className="text-foreground shrink-0 font-mono text-xs font-bold">
                     {entry.xp.toLocaleString()} XP
@@ -615,15 +603,15 @@ export function WorldMap({ lessons }: WorldMapProps) {
           </section>
 
           {/* Card 2: Earned Badges (Colorful Pixel Ribbons Grid) */}
-          <section className="border-border/80 bg-surface rounded-[20px] border p-5 shadow-sm">
-            <h2 className="text-foreground mb-3 text-base font-extrabold">
+          <section className="border-border/80 bg-surface rounded-[20px] border p-4 shadow-sm">
+            <h2 className="text-foreground mb-2.5 text-base font-extrabold">
               {t('badgesSectionTitle', {
                 earned: earnedBadges.length,
                 total: BADGE_DEFINITIONS.length,
               })}
             </h2>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2">
               {BADGE_DEFINITIONS.map((badge, index) => {
                 const unlocked = earnedSet.has(badge.id);
                 return (
@@ -633,10 +621,15 @@ export function WorldMap({ lessons }: WorldMapProps) {
                     title={`${badge.nameTh} — ${badge.descriptionTh}`}
                     className="flex flex-col items-center text-center"
                   >
-                    <PixelBadgeRibbon index={index} icon={badge.icon} unlocked={unlocked} />
+                    <PixelBadgeRibbon
+                      index={index}
+                      icon={badge.icon}
+                      unlocked={unlocked}
+                      className="h-14 w-12"
+                    />
                     <p
                       className={cn(
-                        'mt-1 text-[11px] leading-tight font-bold',
+                        'mt-0.5 text-[11px] leading-tight font-bold',
                         unlocked ? 'text-foreground' : 'text-muted-foreground',
                       )}
                     >
@@ -648,14 +641,14 @@ export function WorldMap({ lessons }: WorldMapProps) {
             </div>
           </section>
 
-          {/* Card 3: Nong Bit Speech Bubble Helper (bottom-right of D-09 mockup 01) */}
+          {/* Card 3: Nong Bit Speech Bubble Helper */}
           <section className="flex items-center gap-3">
             <NongBitMascot
-              className="h-12 w-12 shrink-0 drop-shadow-xs"
+              className="h-11 w-11 shrink-0 drop-shadow-xs"
               mood={allCompleted ? 'celebrate' : 'happy'}
             />
-            <div className="border-border/80 bg-surface min-w-0 flex-1 rounded-[18px] border px-4 py-3 shadow-sm">
-              <p className="text-foreground text-sm leading-snug font-bold">
+            <div className="border-border/80 bg-surface min-w-0 flex-1 rounded-[16px] border px-3.5 py-2.5 shadow-sm">
+              <p className="text-foreground text-xs leading-snug font-bold sm:text-sm">
                 {allCompleted || !currentLesson
                   ? t('mascotHelperAllDone')
                   : t('mascotHelperNext', {

@@ -51,11 +51,16 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     await expect(page.getByTestId('topbar-coins')).toContainText('25');
     await expect(page.getByTestId('map-node-w0-l1')).toContainText('ผ่านแล้ว');
 
-    // 7. World section header toggles sub-lessons open/closed cleanly
-    await page.getByTestId('world-toggle-0').click();
+    // 7. Single-select world switching: selecting World 1 shows World 1 lessons & hides World 0 lessons, then switching back to World 0 restores them
+    await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByTestId('world-toggle-1').click();
+    await expect(page.getByTestId('world-toggle-1')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.getByTestId('map-node-w0-l1')).toHaveCount(0);
+    await expect(page.getByTestId('map-node-w1-l1')).toBeVisible();
     await page.getByTestId('world-toggle-0').click();
     await expect(page.getByTestId('map-node-w0-l1')).toBeVisible();
+    await expect(page.getByTestId('map-node-w1-l1')).toHaveCount(0);
 
     // 8. WCAG 2.2 AA check on /map
     const axeResults = await new AxeBuilder({ page })
@@ -113,10 +118,10 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     await expect(page.getByTestId('reward-modal')).toContainText('ปราบ Boss สำเร็จ');
   });
 
-  test('collapses cleared world section by default on /map while keeping incomplete worlds open', async ({
+  test('defaults to latest active world (single-select) and fits sub-lessons + 9-world map above the fold on 1280x720', async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.setViewportSize({ width: 1280, height: 720 });
     await page.addInitScript(() => {
       localStorage.setItem(
         'codequest-guest-game-v1',
@@ -148,17 +153,26 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
 
     await page.goto('/map');
 
-    // Cleared World 0 defaults to collapsed
-    await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-expanded', 'false');
+    // Cleared World 0 is NOT selected by default; latest active World 1 IS selected
+    await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByTestId('world-toggle-1')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('map-node-w0-l1')).toHaveCount(0);
-
-    // Incomplete World 1 stays expanded by default
-    await expect(page.getByTestId('world-toggle-1')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByTestId('map-node-w1-l1')).toBeVisible();
+    await expect(page.getByTestId('map-node-w1-l5')).toBeVisible();
 
-    // User can still click World 0 header to expand and review sub-lessons
+    // Both the inline sub-lessons AND the bottom row of the 9-world map fit within 720px without scrolling
+    const subLessonBox = await page.getByTestId('map-node-w1-l5').boundingBox();
+    const bottomWorldBox = await page.getByTestId('world-toggle-7').boundingBox();
+    expect(subLessonBox).not.toBeNull();
+    expect(bottomWorldBox).not.toBeNull();
+    expect(subLessonBox!.y + subLessonBox!.height).toBeLessThanOrEqual(720);
+    expect(bottomWorldBox!.y + bottomWorldBox!.height).toBeLessThanOrEqual(720);
+
+    // Selecting World 0 switches ONLY World 0 into the Hero Card and hides World 1 sub-lessons
     await page.getByTestId('world-toggle-0').click();
-    await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('world-toggle-1')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.getByTestId('map-node-w0-l1')).toBeVisible();
+    await expect(page.getByTestId('map-node-w1-l1')).toHaveCount(0);
   });
 });
