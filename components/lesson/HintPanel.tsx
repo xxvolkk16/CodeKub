@@ -61,18 +61,22 @@ export function HintPanel({
       aria-label={t('title')}
       className="border-border bg-surface space-y-3 rounded-[var(--radius-card)] border-2 p-4"
     >
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-foreground flex items-center gap-2 text-sm font-bold">
-          <Lightbulb className="text-warning-ink h-4 w-4" aria-hidden="true" />
-          <span>{t('title')}</span>
-        </h2>
-        <Badge variant="warning">
-          <Coins className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{coins}</span>
-        </Badge>
-      </div>
+      {unlockedLevel > 0 && (
+        <>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-foreground flex items-center gap-2 text-sm font-bold">
+              <Lightbulb className="text-warning-ink h-4 w-4" aria-hidden="true" />
+              <span>{t('title')}</span>
+            </h2>
+            <Badge variant="warning">
+              <Coins className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{coins}</span>
+            </Badge>
+          </div>
 
-      <p className="text-muted-foreground text-xs leading-relaxed">{t('encouragement')}</p>
+          <p className="text-muted-foreground text-xs leading-relaxed">{t('encouragement')}</p>
+        </>
+      )}
 
       {unlockedLevel >= 1 && (
         <div className="border-warning bg-warning-soft text-warning-ink rounded-[12px] border p-3 text-sm">
