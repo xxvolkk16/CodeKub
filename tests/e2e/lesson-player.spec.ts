@@ -1,0 +1,129 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+test.describe('Lesson Engine (Phase 1)', () => {
+  test('plays w0-l1 (code): retry feedback → 3-level diff hint → apply solution → pass & WCAG 2.2 AA', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/lesson/w0-l1');
+
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('แก้ป้ายร้านแรกของคุณ');
+    await expect(page.getByTestId('codemirror-editor')).toBeVisible();
+
+    // Starter code should fail check and show warm-yellow retry feedback
+    await page.getByTestId('check-answer-btn').click();
+    const feedback = page.getByTestId('feedback-sheet');
+    await expect(feedback).toBeVisible();
+    await expect(feedback).toContainText('ร้านขนมป้าแดง');
+
+    // Dismiss feedback and unlock all 3 hint levels (Nudge → Pointer → Solution diff)
+    await feedback.getByRole('button', { name: 'ปิดแถบผลลัพธ์' }).click();
+    await page.getByRole('button', { name: /คำใบ้ที่ 1/ }).click();
+    await page.getByRole('button', { name: /คำใบ้ที่ 2/ }).click();
+    await page.getByRole('button', { name: /ดูเฉลยแบบเทียบจุดต่าง/ }).click();
+
+    await expect(page.getByTestId('solution-diff')).toBeVisible();
+    await expect(page.getByTestId('solution-diff')).toContainText('ร้านขนมป้าแดง');
+
+    // Apply solution and check answer → should pass
+    await page.getByRole('button', { name: /ลองนำโค้ดเฉลยไปใส่ในตัวแก้ไข/ }).click();
+    await page.getByTestId('check-answer-btn').click();
+    await expect(feedback).toBeVisible();
+    await expect(feedback).toContainText('เยี่ยมมาก');
+    await expect(feedback.locator('a[href="/lesson/w0-l2"]')).toBeVisible();
+
+    const axeResults = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    const blocking = axeResults.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious',
+    );
+    expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
+  });
+
+  test('plays w0-l2 (quiz + page-inspector widget) and w1-l1 (blocks via keyboard buttons)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // w0-l2: quiz + page-inspector widget + non-code Level 3 hint without diff (D-06)
+    await page.goto('/lesson/w0-l2');
+    await expect(page.getByText('ตาวิเศษส่องโค้ดเบื้องหลัง')).toBeVisible();
+    await page.getByRole('button', { name: /สั่งขนมเลย/ }).click();
+    await expect(page.locator('code', { hasText: '<button>สั่งขนมเลย</button>' })).toBeVisible();
+
+    await page.getByRole('button', { name: /คำใบ้ที่ 1/ }).click();
+    await page.getByRole('button', { name: /คำใบ้ที่ 2/ }).click();
+    await page.getByRole('button', { name: /ดูคำตอบที่ถูกต้อง/ }).click();
+    await expect(page.getByTestId('solution-answer')).toBeVisible();
+    await expect(page.getByTestId('solution-diff')).toHaveCount(0);
+
+    await page.getByRole('radio', { name: /ป้ายชื่อร้าน เมนู และปุ่มกดที่ลูกค้ามองเห็นบนหน้าจอ/ }).click();
+    await page.getByTestId('check-answer-btn').click();
+    await expect(page.getByTestId('feedback-sheet')).toContainText('เยี่ยมมาก');
+
+    // w1-l1: blocks reordered with accessible Up/Down buttons (WCAG 2.2 AA)
+    await page.goto('/lesson/w1-l1');
+    // Initial order: close-h1 (0), text-shop (1), open-h1 (2)
+    // Move open-h1 up twice to index 0, then move close-h1 down once to index 2
+    await page.getByRole('button', { name: 'เลื่อนบล็อก <h1> ขึ้น' }).click();
+    await page.getByRole('button', { name: 'เลื่อนบล็อก <h1> ขึ้น' }).click();
+    await page.getByRole('button', { name: 'เลื่อนบล็อก </h1> ลง' }).click();
+
+    await page.getByTestId('check-answer-btn').click();
+    await expect(page.getByTestId('feedback-sheet')).toContainText('เยี่ยมมาก');
+  });
+
+  test('plays w1-l2 (fill), w1-l3 (bughunt), and w1-l4 (predict)', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // w1-l2: fill
+    await page.goto('/lesson/w1-l2');
+    await page.getByLabel(/ช่องว่างที่ 1/).fill('p');
+    await page.getByLabel(/ช่องว่างที่ 2/).fill('p');
+    await page.getByTestId('check-answer-btn').click();
+    await expect(page.getByTestId('feedback-sheet')).toContainText('เยี่ยมมาก');
+
+    // w1-l3: bughunt (starter triggers Thai HTML unclosed tag hint)
+    await page.goto('/lesson/w1-l3');
+    await page.getByTestId('check-answer-btn').click();
+    await expect(page.getByTestId('feedback-sheet')).toContainText('</h1>');
+
+    // w1-l4: predict
+    await page.goto('/lesson/w1-l4');
+    await page.getByRole('radio', { name: 'เมนูขนมวันนี้' }).click();
+    await page.getByTestId('check-answer-btn').click();
+    await expect(page.getByTestId('feedback-sheet')).toContainText('เยี่ยมมาก');
+  });
+
+  test('renders mobile 375px lesson player with tabs, symbol bar, no overflow, and passes WCAG 2.2 AA', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/lesson/w0-l1');
+
+    // Mobile tab switching
+    await expect(page.getByRole('tab', { name: 'โค้ด' })).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('button', { name: 'แทรกสัญลักษณ์ <' })).toBeVisible();
+
+    await page.getByRole('tab', { name: 'ภารกิจ' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    await page.getByRole('tab', { name: 'ผลลัพธ์' }).click();
+    await expect(page.locator('iframe[sandbox="allow-scripts"]')).toBeVisible();
+
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(hasOverflow).toBe(false);
+
+    const axeResults = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    const blocking = axeResults.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious',
+    );
+    expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
+  });
+});

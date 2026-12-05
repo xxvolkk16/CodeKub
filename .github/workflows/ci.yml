@@ -45,11 +45,14 @@ jobs:
       - name: Run unit tests (Vitest)
         run: pnpm test
 
-      - name: Build Next.js production bundle
-        run: pnpm build
-
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
+
+      - name: Validate lesson content in Chromium (Content CI)
+        run: pnpm content:validate
+
+      - name: Build Next.js production bundle
+        run: pnpm build
 
       - name: Run E2E and WCAG 2.2 AA tests (Playwright)
         run: pnpm test:e2e
