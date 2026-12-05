@@ -6,8 +6,7 @@ export interface NongBitMascotProps {
 }
 
 /**
- * Pixel-art purple robot mascot ("น้องบิต") following D-09 Vision Mockups.
- * Rendered as a crisp inline SVG with zero external network/image overhead.
+ * Pixel-art purple robot mascot ("น้องบิต") matching D-09 Vision Mockups.
  */
 export function NongBitMascot({ className, mood = 'happy' }: NongBitMascotProps) {
   return (
@@ -122,5 +121,200 @@ export function PixelBossBug({ className }: PixelBossBugProps) {
       <rect x="11" y="29" width="4" height="3" fill="#2D2A3E" />
       <rect x="21" y="29" width="4" height="3" fill="#2D2A3E" />
     </svg>
+  );
+}
+
+/**
+ * Pixel-art world hero illustration (Shop / Code Rack) matching docs/mockups/01-world-map-complete.jpg.
+ */
+export function PixelWorldHeroArt({ world, className }: { world: number; className?: string }) {
+  const tag = world === 0 ? 'WEB' : world === 1 ? 'HTML' : world === 2 ? 'CSS' : 'CODE';
+  return (
+    <svg
+      viewBox="0 0 112 96"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      shapeRendering="crispEdges"
+      className={cn('h-24 w-28 shrink-0', className)}
+    >
+      {/* Outer pixel chassis */}
+      <rect x="6" y="4" width="100" height="88" rx="6" fill="#46425E" />
+      <rect x="10" y="8" width="92" height="80" rx="4" fill="#6F6B8E" />
+
+      {/* Top screen header */}
+      <rect x="14" y="12" width="68" height="22" rx="2" fill="#322E4A" />
+      <text
+        x="22"
+        y="27"
+        fill="#E5E1FF"
+        fontSize="12"
+        fontWeight="700"
+        fontFamily="ui-monospace, monospace"
+      >
+        {tag}
+      </text>
+
+      {/* Side status vents */}
+      <rect x="86" y="12" width="12" height="6" rx="1" fill="#46425E" />
+      <rect x="86" y="22" width="12" height="28" rx="1" fill="#524D6E" />
+      <rect x="89" y="26" width="6" height="3" fill="#A29BFE" />
+      <rect x="89" y="32" width="6" height="3" fill="#7DF0D4" />
+
+      {/* Rack slot 1 */}
+      <rect x="14" y="38" width="68" height="14" rx="2" fill="#46425E" />
+      <rect x="19" y="43" width="6" height="4" fill="#7DF0D4" />
+      <rect x="29" y="43" width="6" height="4" fill="#FDCB6E" />
+      <rect x="44" y="44" width="32" height="2" fill="#8B86A8" />
+
+      {/* Rack slot 2 */}
+      <rect x="14" y="56" width="68" height="14" rx="2" fill="#46425E" />
+      <rect x="19" y="61" width="6" height="4" fill="#A29BFE" />
+      <rect x="29" y="61" width="6" height="4" fill="#7DF0D4" />
+      <rect x="44" y="62" width="32" height="2" fill="#8B86A8" />
+
+      {/* Rack slot 3 */}
+      <rect x="14" y="74" width="68" height="10" rx="2" fill="#322E4A" />
+      <rect x="19" y="78" width="6" height="3" fill="#00D2A0" />
+      <rect x="29" y="78" width="6" height="3" fill="#00D2A0" />
+      <rect x="44" y="78" width="32" height="2" fill="#6F6B8E" />
+    </svg>
+  );
+}
+
+/**
+ * Pixel Castle + Rockets node art for World 8 (Deploy Live Shop) matching D-09 mockup 01.
+ */
+export function PixelCastleRocket({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      shapeRendering="crispEdges"
+      className={cn('h-16 w-16 shrink-0', className)}
+    >
+      {/* Golden crown */}
+      <rect x="24" y="4" width="3" height="5" fill="#FDCB6E" />
+      <rect x="30.5" y="2" width="3" height="7" fill="#FDCB6E" />
+      <rect x="37" y="4" width="3" height="5" fill="#FDCB6E" />
+      <rect x="24" y="8" width="16" height="4" fill="#FDCB6E" />
+
+      {/* Left & right mini rockets */}
+      <rect x="10" y="20" width="6" height="12" rx="2" fill="#FF7675" />
+      <rect x="11" y="16" width="4" height="4" fill="#6C5CE7" />
+      <rect x="48" y="20" width="6" height="12" rx="2" fill="#74B9FF" />
+      <rect x="49" y="16" width="4" height="4" fill="#FF7675" />
+
+      {/* Castle towers & walls */}
+      <rect x="14" y="28" width="36" height="28" rx="3" fill="#7D859E" />
+      <rect x="18" y="22" width="8" height="8" fill="#9DA5BD" />
+      <rect x="28" y="18" width="8" height="12" fill="#9DA5BD" />
+      <rect x="38" y="22" width="8" height="8" fill="#9DA5BD" />
+
+      {/* Castle gate */}
+      <rect x="26" y="40" width="12" height="16" rx="5" fill="#464B63" />
+      <rect x="20" y="34" width="4" height="5" fill="#FDCB6E" />
+      <rect x="40" y="34" width="4" height="5" fill="#FDCB6E" />
+    </svg>
+  );
+}
+
+/**
+ * Pixel Shield + Crown node art for World 7 (Auth & Security) matching D-09 mockup 01.
+ */
+export function PixelShieldCrown({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      shapeRendering="crispEdges"
+      className={cn('h-16 w-16 shrink-0', className)}
+    >
+      {/* Circle base */}
+      <circle cx="32" cy="34" r="24" fill="#6F768E" stroke="#4D536B" strokeWidth="4" />
+      {/* Shield */}
+      <path
+        d="M32 20L44 24V34C44 41 38.5 46.5 32 49C25.5 46.5 20 41 20 34V24L32 20Z"
+        fill="#A4ACC4"
+        stroke="#464B63"
+        strokeWidth="2.5"
+      />
+      <path d="M32 22V47C26.5 44.8 22 40 22 34V25.5L32 22Z" fill="#C4CBE0" />
+      {/* Tilted golden crown on top-right */}
+      <g transform="translate(36 4) rotate(16)">
+        <rect x="2" y="3" width="3" height="5" fill="#FDCB6E" />
+        <rect x="7" y="1" width="3" height="7" fill="#FDCB6E" />
+        <rect x="12" y="3" width="3" height="5" fill="#FDCB6E" />
+        <rect x="2" y="7" width="13" height="4" fill="#FDCB6E" />
+      </g>
+    </svg>
+  );
+}
+
+const RIBBON_PALETTES = [
+  { body: '#6C5CE7', top: '#8B7DF2', tail: '#E84393', accent: '#7DF0D4' },
+  { body: '#F9CA24', top: '#FFE066', tail: '#E17055', accent: '#FFFFFF' },
+  { body: '#00B894', top: '#2ED8B6', tail: '#00876A', accent: '#FFF9F0' },
+  { body: '#48A9FE', top: '#74B9FF', tail: '#2E86DE', accent: '#FDCB6E' },
+  { body: '#9B59B6', top: '#BE7AE0', tail: '#6C5CE7', accent: '#7DF0D4' },
+  { body: '#E17055', top: '#FF9F43', tail: '#D63031', accent: '#FFF9F0' },
+  { body: '#00CEC9', top: '#55EFC4', tail: '#0984E3', accent: '#FFF9F0' },
+] as const;
+
+/**
+ * Colorful pixel award ribbon matching the Earned Badges grid in docs/mockups/01-world-map-complete.jpg.
+ */
+export function PixelBadgeRibbon({
+  index,
+  icon,
+  unlocked,
+  className,
+}: {
+  index: number;
+  icon: string;
+  unlocked: boolean;
+  className?: string;
+}) {
+  const palette = RIBBON_PALETTES[index % RIBBON_PALETTES.length]!;
+  const body = unlocked ? palette.body : '#B7B2C9';
+  const top = unlocked ? palette.top : '#D1CDDF';
+  const tail = unlocked ? palette.tail : '#9B96B0';
+
+  return (
+    <div className={cn('relative inline-flex h-16 w-14 items-center justify-center', className)}>
+      <svg
+        viewBox="0 0 56 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className="h-full w-full drop-shadow-xs"
+      >
+        {/* Ribbon tails */}
+        <path d="M16 42L12 61L24 55L28 60L28 42H16Z" fill={tail} />
+        <path d="M40 42L44 61L32 55L28 60L28 42H40Z" fill={tail} />
+        {/* Hexagon / shield medal body */}
+        <path
+          d="M28 4L48 14V36L28 48L8 36V14L28 4Z"
+          fill={body}
+          stroke="#2D2A3E"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path d="M28 8L44 16V34L28 44L12 34V16L28 8Z" fill={top} fillOpacity="0.45" />
+      </svg>
+      <span
+        aria-hidden="true"
+        className={cn(
+          'absolute top-[11px] text-xl leading-none',
+          !unlocked && 'opacity-65 grayscale',
+        )}
+      >
+        {icon}
+      </span>
+    </div>
   );
 }

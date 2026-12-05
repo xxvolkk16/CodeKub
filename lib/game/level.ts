@@ -44,44 +44,104 @@ export function getAvatarById(avatarId: string): AvatarOption {
 export interface WorldMeta {
   world: number;
   slug: string;
+  shortTitleTh: string;
   nameTh: string;
   subtitleTh: string;
   npcNameTh: string;
   emoji: string;
+  phaseLabelTh: string;
 }
 
 export const WORLD_METADATA: readonly WorldMeta[] = [
   {
     world: 0,
     slug: 'w0-intro',
-    nameTh: 'โลก 0 • ท่าเรือ',
+    shortTitleTh: 'ปฐมนิเทศ',
+    nameTh: 'โลก 0: ปฐมนิเทศ',
     subtitleTh: 'ก้าวแรกสู่อินเทอร์เน็ตและโค้ดบรรทัดแรก',
     npcNameTh: 'กัปตันเน็ต',
     emoji: '⚓',
+    phaseLabelTh: 'พร้อมเล่น',
   },
   {
     world: 1,
     slug: 'w1-html',
-    nameTh: 'โลก 1 • ถนนป้ายร้าน (HTML)',
+    shortTitleTh: 'HTML',
+    nameTh: 'โลก 1: ถนนป้ายร้าน (HTML)',
     subtitleTh: 'สร้างโครงสร้างและป้ายหน้าร้านขนมป้าแดง',
     npcNameTh: 'ป้าขนม',
     emoji: '🧁',
+    phaseLabelTh: 'พร้อมเล่น',
   },
   {
     world: 2,
     slug: 'w2-css',
-    nameTh: 'โลก 2 • ย่านแฟชั่น (CSS)',
+    shortTitleTh: 'CSS',
+    nameTh: 'โลก 2: ย่านแฟชั่น (CSS)',
     subtitleTh: 'ตกแต่งสีสันและจัดวางหน้าร้านให้สวยงาม',
     npcNameTh: 'ดีไซเนอร์มิว',
     emoji: '🎨',
+    phaseLabelTh: 'Phase 4',
   },
   {
     world: 3,
     slug: 'w3-js',
-    nameTh: 'โลก 3 • โรงงานกลไก (JavaScript)',
+    shortTitleTh: 'JavaScript',
+    nameTh: 'โลก 3: โรงงานกลไก (JS)',
     subtitleTh: 'ใส่ปุ่มกดและกลไกให้หน้าร้านโต้ตอบได้จริง',
     npcNameTh: 'วิศวกรจ๊อบ',
     emoji: '⚙️',
+    phaseLabelTh: 'Phase 4',
+  },
+  {
+    world: 4,
+    slug: 'w4-react',
+    shortTitleTh: 'React',
+    nameTh: 'โลก 4: สตูดิโอคอมโพเนนต์ (React)',
+    subtitleTh: 'ประกอบชิ้นส่วนหน้าร้านให้จัดการง่ายและเร็วขึ้น',
+    npcNameTh: 'พี่พลอย',
+    emoji: '⚛️',
+    phaseLabelTh: 'Phase 7',
+  },
+  {
+    world: 5,
+    slug: 'w5-backend',
+    shortTitleTh: 'Backend API',
+    nameTh: 'โลก 5: ครัวหลังร้าน (API)',
+    subtitleTh: 'สร้างเส้นทางรับออเดอร์และตอบกลับ JSON',
+    npcNameTh: 'เชฟโนด',
+    emoji: '🍳',
+    phaseLabelTh: 'Phase 5',
+  },
+  {
+    world: 6,
+    slug: 'w6-sql',
+    shortTitleTh: 'SQL Database',
+    nameTh: 'โลก 6: ตู้เก็บข้อมูล (SQL)',
+    subtitleTh: 'ฝึกเขียน SELECT, INSERT และเชื่อมตารางข้อมูลจริง',
+    npcNameTh: 'บรรณารักษ์คิว',
+    emoji: '🗄️',
+    phaseLabelTh: 'Phase 5',
+  },
+  {
+    world: 7,
+    slug: 'w7-auth',
+    shortTitleTh: 'Auth & Security',
+    nameTh: 'โลก 7: ป้อมความปลอดภัย',
+    subtitleTh: 'สร้างระบบล็อกอินและปกป้องข้อมูลลูกค้า',
+    npcNameTh: 'สารวัตรชิลด์',
+    emoji: '🛡️',
+    phaseLabelTh: 'Phase 7',
+  },
+  {
+    world: 8,
+    slug: 'w8-deploy',
+    shortTitleTh: 'Deploy ร้านจริง',
+    nameTh: 'โลก 8: เปิดร้านออนไลน์จริง',
+    subtitleTh: 'ปล่อยจรวดนำเว็บร้านค้าของคุณขึ้นออนไลน์ให้เพื่อนเข้าดูได้',
+    npcNameTh: 'กัปตันเน็ต',
+    emoji: '🚀',
+    phaseLabelTh: 'Phase 7',
   },
 ] as const;
 
@@ -90,10 +150,12 @@ export function getWorldMeta(world: number): WorldMeta {
     WORLD_METADATA.find((item) => item.world === world) ?? {
       world,
       slug: `w${world}`,
+      shortTitleTh: `โลก ${world}`,
       nameTh: `โลก ${world}`,
       subtitleTh: 'การผจญภัยในเมืองพิกเซล',
       npcNameTh: 'น้องบิต',
       emoji: '🗺️',
+      phaseLabelTh: 'เร็ว ๆ นี้',
     }
   );
 }
