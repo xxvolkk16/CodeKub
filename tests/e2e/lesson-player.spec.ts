@@ -31,7 +31,7 @@ test.describe('Lesson Engine (Phase 1)', () => {
     await page.getByTestId('check-answer-btn').click();
     await expect(feedback).toBeVisible();
     await expect(feedback).toContainText('เยี่ยมมาก');
-    await expect(feedback.locator('a[href="/lesson/w0-l2"]')).toBeVisible();
+    await expect(feedback.getByTestId('feedback-open-reward')).toBeVisible();
 
     const axeResults = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
