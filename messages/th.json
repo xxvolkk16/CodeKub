@@ -233,6 +233,8 @@
   "game": {
     "topBar": {
       "mapLink": "แผนที่เมือง",
+      "homeLink": "หน้าแรก",
+      "backToHomeAria": "กลับหน้าแรก CodeQuest",
       "streakTitle": "สตรีครายวัน",
       "streakDays": "{count} วัน",
       "streakFreezeCount": "Streak Freeze คงเหลือ {count}/{max} อัน",

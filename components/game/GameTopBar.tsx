@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Coins, Compass, Flame, Shield, Volume2, VolumeX, X } from 'lucide-react';
+import { Coins, Compass, Flame, Home, Shield, Volume2, VolumeX, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,7 @@ export interface GameTopBarProps {
 
 export function GameTopBar({ leftSlot, rightExtra }: GameTopBarProps) {
   const t = useTranslations('game.topBar');
+  const tBrand = useTranslations('brand');
   const xp = useGameStore((s) => s.xp);
   const coins = useGameStore((s) => s.coins);
   const streak = useGameStore((s) => s.streak);
@@ -38,18 +39,30 @@ export function GameTopBar({ leftSlot, rightExtra }: GameTopBarProps) {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
         <div className="flex min-w-0 items-center gap-2.5">
           {leftSlot ?? (
-            <Link
-              href="/map"
-              className="text-foreground hover:bg-surface-muted inline-flex min-h-[44px] items-center gap-2 rounded-[12px] px-2 font-bold"
-            >
-              <span
-                aria-hidden="true"
-                className="bg-primary flex h-9 w-9 items-center justify-center rounded-[10px] text-white"
+            <div className="flex items-center gap-2">
+              <Link
+                href="/"
+                aria-label={t('backToHomeAria')}
+                className="text-foreground hover:bg-surface-muted inline-flex min-h-[44px] items-center gap-2 rounded-[12px] px-2 font-bold transition-colors"
               >
-                <Compass className="h-5 w-5" />
-              </span>
-              <span className="hidden text-base font-bold sm:inline">{t('mapLink')}</span>
-            </Link>
+                <span
+                  aria-hidden="true"
+                  className="bg-primary flex h-9 w-9 items-center justify-center rounded-[10px] text-white"
+                >
+                  <Compass className="h-5 w-5" />
+                </span>
+                <span className="hidden text-base font-bold sm:inline">{tBrand('name')}</span>
+              </Link>
+
+              <Link
+                href="/"
+                data-testid="map-home-link"
+                className="border-border bg-background text-foreground hover:bg-surface-muted inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] border px-3 text-sm font-semibold transition-colors"
+              >
+                <Home className="h-4 w-4" aria-hidden="true" />
+                <span>{t('homeLink')}</span>
+              </Link>
+            </div>
           )}
         </div>
 

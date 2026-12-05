@@ -59,6 +59,10 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
       (v) => v.impact === 'critical' || v.impact === 'serious',
     );
     expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
+
+    // 8. Can navigate back to Home (/) from /map cleanly
+    await page.getByTestId('map-home-link').click();
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test('runs World 1 Boss Battle (w1-l5): reduces Boss HP on partial pass and defeats Boss on full pass', async ({
