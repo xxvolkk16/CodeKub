@@ -21,8 +21,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.9
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -36,8 +34,14 @@ jobs:
       - name: Run Prettier format check
         run: pnpm format:check
 
+      - name: Build lesson content JSON
+        run: pnpm content:build
+
       - name: Run ESLint
         run: pnpm lint
+
+      - name: Generate Next.js types
+        run: pnpm exec next typegen
 
       - name: Run TypeScript typecheck
         run: pnpm typecheck
