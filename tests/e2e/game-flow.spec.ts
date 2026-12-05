@@ -124,7 +124,7 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.addInitScript(() => {
       localStorage.setItem(
-        'codequest-guest-game-v1',
+        'codekub-guest-game-v1',
         JSON.stringify({
           state: {
             xp: 40,

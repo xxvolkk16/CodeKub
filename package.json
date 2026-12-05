@@ -1,8 +1,8 @@
 {
-  "name": "codequest",
+  "name": "codekub",
   "version": "0.1.0",
   "private": true,
-  "description": "CodeQuest — เว็บเกมสอนเขียนโค้ด Frontend และ Backend สำหรับผู้เริ่มต้น",
+  "description": "CodeKub — เว็บเกมสอนเขียนโค้ด Frontend และ Backend สำหรับผู้เริ่มต้น",
   "packageManager": "pnpm@9.15.9",
   "engines": {
     "node": ">=20.15.0"

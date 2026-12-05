@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "CodeQuest — ผจญภัยในโลกโค้ด สร้างเว็บแรกของคุณใน 5 นาที",
+    "title": "CodeKub — ผจญภัยในโลกโค้ด สร้างเว็บแรกของคุณใน 5 นาที",
     "description": "เกมผจญภัยสอนเขียนโค้ดทั้ง Frontend และ Backend สำหรับผู้เริ่มต้น ไม่มีพื้นฐานก็สร้างเว็บร้านค้าของตัวเองได้จริง"
   },
   "a11y": {
@@ -9,7 +9,7 @@
     "primaryCtaHint": "เริ่มด่านแรกทันทีโดยไม่ต้องสมัครสมาชิก"
   },
   "brand": {
-    "name": "CodeQuest",
+    "name": "CodeKub",
     "tagline": "ผจญภัยในโลกโค้ด"
   },
   "nav": {
@@ -108,7 +108,7 @@
     },
     "footer": {
       "note": "ออกแบบเพื่อผู้เริ่มต้นทุกคน • เล่นได้วันละ 10 นาที",
-      "copyright": "© 2026 CodeQuest"
+      "copyright": "© 2026 CodeKub"
     }
   },
   "lesson": {
@@ -239,7 +239,7 @@
     "topBar": {
       "mapLink": "แผนที่เมือง",
       "homeLink": "หน้าแรก",
-      "backToHomeAria": "กลับหน้าแรก CodeQuest",
+      "backToHomeAria": "กลับหน้าแรก CodeKub",
       "streakTitle": "สตรีครายวัน",
       "streakDays": "{count} วัน",
       "streakFreezeCount": "Streak Freeze คงเหลือ {count}/{max} อัน",

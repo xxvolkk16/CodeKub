@@ -458,7 +458,7 @@ export const useGameStore = create<GameStoreState>()(
       resetGuestProgress: () => set({ ...createInitialState(), hasHydrated: true }),
     }),
     {
-      name: 'codequest-guest-game-v1',
+      name: 'codekub-guest-game-v1',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         xp: state.xp,

@@ -61,7 +61,7 @@ const highlightedLineField = StateField.define<DecorationSet>({
   provide: (field) => EditorView.decorations.from(field),
 });
 
-const codeQuestHighlight = HighlightStyle.define([
+const codeKubHighlight = HighlightStyle.define([
   { tag: tags.tagName, color: '#A89BFF', fontWeight: '600' },
   { tag: tags.angleBracket, color: '#C8C2DE' },
   { tag: tags.attributeName, color: '#FDCB6E' },
@@ -174,7 +174,7 @@ const CodeEditorInner = forwardRef<CodeEditorHandle, CodeEditorInnerProps>(funct
         history(),
         closeBrackets(),
         autocompletion(),
-        syntaxHighlighting(codeQuestHighlight),
+        syntaxHighlighting(codeKubHighlight),
         highlightedLineField,
         keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap]),
         languageCompartment.of(getLanguageExtension(language)),

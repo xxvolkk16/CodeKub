@@ -1,4 +1,4 @@
-# CodeQuest — ผจญภัยในโลกโค้ด
+# CodeKub — ผจญภัยในโลกโค้ด
 
 เว็บแอปสอนเขียนโค้ดทั้ง **Frontend** และ **Backend** ในรูปแบบเกมภาษาไทยสำหรับผู้เริ่มต้นที่ไม่มีพื้นฐานสายเทคนิค เป้าหมายปลายทางคือให้ผู้เรียนสร้าง **"เว็บร้านค้าของตัวเอง"** ที่มีหน้าร้าน, API, ฐานข้อมูล และเปิดใช้งานจริงได้
 
@@ -23,11 +23,11 @@
 
 > ภาพด้านล่างเป็น **Design Reference (Concept Mockup)** เป้าหมายเมื่อพัฒนาครบทุก Phase 0–7 (ปัจจุบันพัฒนาเสร็จถึง Phase 2 และกำลังพัฒนาต่อตามแผนด้านบน)
 
-|                        แผนที่ผจญภัยครบ 8 โลก (World 0–8)                         |                           หน้าด่าน Frontend & Boss Battle                            |
-| :---------------------------------------------------------------------------: | :--------------------------------------------------------------------------------: |
-|  ![CodeQuest 8-World Adventure Map](docs/mockups/01-world-map-complete.jpg)   | ![CodeQuest Frontend Boss Battle Lesson](docs/mockups/02-frontend-boss-lesson.jpg) |
-|                    **ห้องแล็บ Backend API & SQL (โลก 5–6)**                     |                  **หน้า Portfolio & เว็บร้านค้าที่ Deploy จริง (โลก 8)**                  |
-| ![CodeQuest Backend API and SQL Lab](docs/mockups/03-backend-api-sql-lab.jpg) | ![CodeQuest Deployed Shop Portfolio](docs/mockups/04-deployed-shop-portfolio.jpg)  |
+|                       แผนที่ผจญภัยครบ 8 โลก (World 0–8)                        |                          หน้าด่าน Frontend & Boss Battle                           |
+| :-------------------------------------------------------------------------: | :------------------------------------------------------------------------------: |
+|  ![CodeKub 8-World Adventure Map](docs/mockups/01-world-map-complete.jpg)   | ![CodeKub Frontend Boss Battle Lesson](docs/mockups/02-frontend-boss-lesson.jpg) |
+|                   **ห้องแล็บ Backend API & SQL (โลก 5–6)**                    |                 **หน้า Portfolio & เว็บร้านค้าที่ Deploy จริง (โลก 8)**                 |
+| ![CodeKub Backend API and SQL Lab](docs/mockups/03-backend-api-sql-lab.jpg) | ![CodeKub Deployed Shop Portfolio](docs/mockups/04-deployed-shop-portfolio.jpg)  |
 
 ## Tech Stack
 

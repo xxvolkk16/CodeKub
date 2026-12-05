@@ -1,6 +1,6 @@
 export const AUTOSAVE_DEBOUNCE_MS = 2_000;
-const DRAFT_KEY_PREFIX = 'codequest:draft:';
-const LAST_LESSON_KEY = 'codequest:last-lesson';
+const DRAFT_KEY_PREFIX = 'codekub:draft:';
+const LAST_LESSON_KEY = 'codekub:last-lesson';
 
 export interface LessonDraft {
   files?: Record<string, string>;

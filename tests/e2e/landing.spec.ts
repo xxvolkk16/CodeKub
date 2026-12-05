@@ -51,7 +51,7 @@ test.describe('Landing page (Phase 0)', () => {
 
     await page.locator('main a[href="/lesson/w0-l1"]').first().click();
     await expect(page).toHaveURL(/\/lesson\/w0-l1$/);
-    await expect(page).toHaveTitle(/CodeQuest/);
+    await expect(page).toHaveTitle(/CodeKub/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('แก้ป้ายร้านแรกของคุณ');
 
     const axeResults = await new AxeBuilder({ page })
