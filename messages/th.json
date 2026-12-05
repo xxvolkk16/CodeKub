@@ -229,5 +229,113 @@
       "goFirstLesson": "ไปด่าน 0.1 แก้ป้ายร้านแรก",
       "backHome": "กลับหน้าแรก"
     }
+  },
+  "game": {
+    "topBar": {
+      "mapLink": "แผนที่เมือง",
+      "streakTitle": "สตรีครายวัน",
+      "streakDays": "{count} วัน",
+      "streakFreezeCount": "Streak Freeze คงเหลือ {count}/{max} อัน",
+      "buyFreeze": "ซื้อ Streak Freeze (50 เหรียญ)",
+      "freezeMaxed": "ถือครบ 2 อันแล้ว (สูงสุด)",
+      "freezeNeedCoins": "สะสมอีก {needed} เหรียญเพื่อซื้อ Streak Freeze",
+      "streakEncouragement": "ไม่เป็นไรถ้าพักไป เริ่มใหม่วันนี้ได้เลย 💪",
+      "coinsUnit": "{count} เหรียญ",
+      "levelLabel": "เลเวล {level} • {rank}",
+      "xpProgress": "{current} / {next} XP",
+      "muteSound": "ปิดเสียงเอฟเฟกต์",
+      "unmuteSound": "เปิดเสียงเอฟเฟกต์",
+      "closePopover": "ปิดหน้าต่างสตรีค"
+    },
+    "map": {
+      "title": "แผนที่เมืองพิกเซล",
+      "subtitle": "เลือกด่านเพื่อช่วยซ่อมร้านค้าทีละย่าน และปราบเจ้าบั๊กมอนสเตอร์",
+      "continueCta": "เล่นต่อ: ด่าน {world}.{order} {title}",
+      "allDoneCta": "เยี่ยมมาก! ลองทบทวนด่านที่ผ่านมาหรือสู้ Boss อีกครั้ง",
+      "statusLocked": "ยังไม่ปลดล็อก",
+      "statusCurrent": "ด่านปัจจุบัน",
+      "statusCompleted": "ผ่านแล้ว",
+      "bossBadge": "Boss Battle",
+      "starsLabel": "ได้ {stars} จาก 3 ดาว",
+      "badgesSectionTitle": "เหรียญตราที่สะสมได้ ({earned}/{total})",
+      "welcomeBackTitle": "ยินดีต้อนรับกลับมาเมืองพิกเซล! 👋",
+      "welcomeBackMessage": "หายไป {days} วันไม่เป็นไรเลย น้องบิตเตรียมทบทวนสั้น ๆ 2 นาทีให้พร้อมลุยต่อแบบสบาย ๆ",
+      "welcomeBackCta": "ทบทวน 2 นาที",
+      "reviewCardTitle": "ฝึกความจำ (Spaced Repetition)",
+      "reviewCardDesc": "มี {count} แนวคิดถึงเวลาทบทวนสั้น ๆ เพื่อช่วยให้จำแม่นขึ้น",
+      "reviewCardEmpty": "ยอดเยี่ยม! ตอนนี้ยังไม่มีแนวคิดค้างทบทวน",
+      "reviewCardCta": "เริ่มฝึกความจำ (+10 XP)"
+    },
+    "reward": {
+      "title": "ผ่านภารกิจแล้ว! 🎉",
+      "bossTitle": "ปราบ Boss สำเร็จ! 🏆",
+      "alreadyCompletedNote": "คุณผ่านด่านนี้ไปแล้ว (รับ XP รอบแรกไปแล้ว)",
+      "xpEarned": "+{xp} XP",
+      "coinsEarned": "+{coins} เหรียญ",
+      "baseXpLabel": "ผ่านด่าน",
+      "noHintBonusLabel": "โบนัสไม่ใช้คำใบ้",
+      "firstTryBonusLabel": "โบนัสผ่านครั้งแรก",
+      "milestoneBonusLabel": "โบนัสสตรีคครบ {days} วัน",
+      "levelUpBanner": "อัปเลเวลแล้ว! ตอนนี้คุณอยู่เลเวล {level} ({rank})",
+      "newBadgesTitle": "ปลดล็อกเหรียญตราใหม่!",
+      "difficultyTitle": "ด่านนี้เป็นยังไงบ้าง?",
+      "difficultyEasy": "ง่ายไป",
+      "difficultyJustRight": "พอดีเลย",
+      "difficultyHard": "ยากไปหน่อย",
+      "difficultyThanks": "ขอบคุณสำหรับความคิดเห็น! น้องบิตนำไปช่วยปรับปรุงด่านต่อไป",
+      "reportButton": "รายงานปัญหาด่านนี้",
+      "reportPlaceholder": "บอกสั้น ๆ ว่าเจอปัญหาตรงไหน (เช่น ข้อความไม่ชัด หรือตรวจคำตอบไม่ผ่าน)",
+      "reportSubmit": "ส่งรายงาน",
+      "reportSubmitted": "รับรายงานแล้ว ขอบคุณที่ช่วยดูแลเมืองพิกเซลนะ!",
+      "continueToOnboarding": "ตั้งค่าตัวละครและเป้าหมาย",
+      "continueToMap": "ไปแผนที่เมืองพิกเซล",
+      "continueNextLesson": "ไปด่านต่อไป"
+    },
+    "onboarding": {
+      "badge": "ปรับประสบการณ์ให้เหมาะกับคุณ",
+      "title": "ยินดีต้อนรับช่างสร้างเว็บคนใหม่!",
+      "subtitle": "ตอบสั้น ๆ 3 ข้อ + เลือกตัวละครคู่ใจ (หรือกดข้ามไปแผนที่ได้ทันที)",
+      "skipButton": "ข้ามไปแผนที่เลย",
+      "q1Label": "1. เป้าหมายหลักของคุณคืออะไร?",
+      "goalShop": "อยากสร้างเว็บร้านค้าของตัวเอง",
+      "goalCareer": "อยากปูพื้นฐานเปลี่ยนสายงาน",
+      "goalHobby": "อยากลองเรียนสนุก ๆ เพิ่มทักษะใหม่",
+      "q2Label": "2. สะดวกเรียนวันละกี่นาที?",
+      "min5": "5 นาที/วัน",
+      "min10": "10 นาที/วัน (แนะนำ)",
+      "min15": "15+ นาที/วัน",
+      "q3Label": "3. เคยเขียนโค้ดมาก่อนไหม?",
+      "expNone": "ไม่เคยเลย เริ่มจากศูนย์",
+      "expLittle": "เคยลองนิดหน่อย",
+      "expSome": "พอรู้พื้นฐานบ้าง",
+      "avatarLabel": "4. เลือกตัวละครของคุณ",
+      "finishButton": "เข้าสู่แผนที่เมืองพิกเซล"
+    },
+    "boss": {
+      "hpLabel": "พลังชีวิต Boss: {remaining}/{total} HP",
+      "attackHit": "โจมตีสำเร็จ! Boss เหลือ {remaining} HP",
+      "defeated": "Boss หมดพลังแล้ว!"
+    },
+    "struggle": {
+      "title": "น้องบิตแวะมาให้กำลังใจ 🤖",
+      "message": "ติดตรงไหนหรือเปล่า? ขอคำใบ้ได้เสมอนะ นักพัฒนาตัวจริงก็ดูตัวช่วยเหมือนกัน!",
+      "openHint": "เปิดคำใบ้จากน้องบิต",
+      "dismiss": "ขอลองเองต่อก่อน"
+    },
+    "review": {
+      "title": "ทบทวนความจำ 2 นาที",
+      "subtitle": "ทวนแนวคิดสั้น ๆ จากด่านที่เคยเจอ เพื่อจำได้แม่นขึ้น",
+      "progress": "ข้อ {current} / {total}",
+      "questionPrompt": "จากด่าน \"{title}\" — คำอธิบายใดตรงกับแนวคิดนี้มากที่สุด?",
+      "correctFeedback": "จำได้แม่นมาก! +10 XP และ +5 เหรียญ 🎉",
+      "retryFeedback": "ไม่เป็นไรเลย! น้องบิตจดไว้ให้ทวนอีกครั้งในวันพรุ่งนี้นะ 💡",
+      "nextButton": "ข้อต่อไป",
+      "finishButton": "กลับแผนที่เมือง",
+      "closeButton": "ปิดหน้าต่างทบทวน"
+    },
+    "badgeToast": {
+      "unlocked": "ปลดล็อกเหรียญตราใหม่!",
+      "close": "ปิดแจ้งเตือนเหรียญตรา"
+    }
   }
 }
