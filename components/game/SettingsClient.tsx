@@ -162,115 +162,109 @@ export function SettingsClient() {
     <div className="bg-background flex min-h-screen flex-col">
       <GameTopBar variant="map" />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-5 px-4 py-6 sm:px-6 lg:py-8">
-        {/* Top Hero Profile Banner Card (D-09 Pixel Town cohesive style) */}
-        <section className="border-border/80 bg-surface overflow-hidden rounded-[24px] border-2 shadow-sm">
-          {/* Adventure Purple Header Strip */}
-          <div className="bg-gradient-to-r from-[#6C5CE7] via-[#5B4AD1] to-[#4837BA] px-5 py-4 text-white sm:px-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h1 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                  {t('title')}
-                </h1>
-                <p className="mt-0.5 text-xs text-[#EFEAFF] sm:text-sm">{t('subtitle')}</p>
-              </div>
-              <Link
-                href="/map"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#3B2E9F] px-4 text-sm font-bold text-white transition-colors hover:bg-[#31258A]"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                <span>{t('backToMap')}</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Crisp White Profile Summary Strip */}
-          <div className="flex flex-col justify-between gap-4 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
-            <div className="flex items-center gap-4">
+      <main className="mx-auto w-full max-w-6xl flex-1 space-y-3.5 px-4 pt-3.5 pb-24 sm:px-6">
+        {/* Compact Single-Row Profile Hero Bar (keeps entire Settings above the fold on 1280x720!) */}
+        <section className="overflow-hidden rounded-[20px] bg-gradient-to-r from-[#6C5CE7] via-[#5B4AD1] to-[#4837BA] px-4 py-3 text-white shadow-sm sm:px-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            {/* Left: Avatar + Name + Cloud Badge + Level */}
+            <div className="flex min-w-0 items-center gap-3">
               <div
                 aria-hidden="true"
-                className="bg-primary-soft ring-primary/25 flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-3xl shadow-xs ring-4"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#3B2E9F] text-2xl shadow-inner ring-2 ring-[#FDCB6E]/70"
               >
                 {activeAvatar.emoji}
               </div>
-              <div className="min-w-0 space-y-1">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-foreground truncate text-lg font-extrabold">
-                    {displayName.trim() || authUser?.displayName || t('guestDisplayName')}
-                  </p>
+                  <h1 className="truncate text-lg leading-tight font-extrabold text-white">
+                    {t('title')}
+                  </h1>
                   {authUser ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#007E62] px-2.5 py-0.5 text-[11px] font-bold text-white">
                       <Cloud className="h-3 w-3" aria-hidden="true" />
                       <span>{t('cloudSyncedBadge')}</span>
                     </span>
                   ) : (
-                    <span className="bg-surface-muted text-foreground inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold">
-                      <span>{t('guestModeBadge')}</span>
+                    <span className="inline-flex items-center rounded-full bg-[#3B2E9F] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                      {t('guestModeBadge')}
                     </span>
                   )}
                 </div>
-
-                <p className="text-muted-foreground text-xs font-semibold">
-                  {tTopBar('levelLabel', { level: progress.level, rank: rank.titleTh })}
-                </p>
-
-                <div className="flex items-center gap-2">
-                  <div className="bg-primary-soft h-2 w-32 overflow-hidden rounded-full">
-                    <div
-                      className="bg-primary h-full rounded-full transition-all duration-300"
-                      style={{ width: `${Math.max(8, progress.percent)}%` }}
-                    />
-                  </div>
-                  <span className="text-muted-foreground font-mono text-[11px] font-bold">
-                    {progress.percent}%
+                <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#EFEAFF]">
+                  <span className="font-bold text-white">
+                    {displayName.trim() || authUser?.displayName || t('guestDisplayName')}
+                  </span>
+                  <span aria-hidden="true">•</span>
+                  <span>
+                    {tTopBar('levelLabel', { level: progress.level, rank: rank.titleTh })}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* 4 Quick Stat Mini-Pills */}
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
-              <div className="bg-background border-border inline-flex items-center gap-1.5 rounded-[12px] border px-3 py-2 text-xs font-bold">
-                <Trophy className="text-primary-ink h-4 w-4" aria-hidden="true" />
-                <span>{t('statXp', { xp })}</span>
+            {/* Right: Compact Stats + Back to Map + Sign Out */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="hidden items-center gap-1.5 xl:flex">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#3B2E9F] px-2.5 py-1 text-xs font-bold text-white">
+                  <Trophy className="h-3.5 w-3.5 text-[#FDCB6E]" aria-hidden="true" />
+                  <span>{t('statXp', { xp })}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#3B2E9F] px-2.5 py-1 text-xs font-bold text-white">
+                  <Coins className="h-3.5 w-3.5 text-[#FDCB6E]" aria-hidden="true" />
+                  <span>{t('statCoins', { coins })}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#3B2E9F] px-2.5 py-1 text-xs font-bold text-white">
+                  <Flame className="h-3.5 w-3.5 text-[#FF9F43]" aria-hidden="true" />
+                  <span>{t('statStreak', { days: streak.current })}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#3B2E9F] px-2.5 py-1 text-xs font-bold text-white">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#55EFC4]" aria-hidden="true" />
+                  <span>{t('statLessons', { count: completedLessonsCount })}</span>
+                </span>
               </div>
-              <div className="bg-background border-border inline-flex items-center gap-1.5 rounded-[12px] border px-3 py-2 text-xs font-bold">
-                <Coins className="h-4 w-4 text-[#B87A00]" aria-hidden="true" />
-                <span>{t('statCoins', { coins })}</span>
-              </div>
-              <div className="bg-background border-border inline-flex items-center gap-1.5 rounded-[12px] border px-3 py-2 text-xs font-bold">
-                <Flame className="h-4 w-4 fill-[#FF9F43] text-[#E17055]" aria-hidden="true" />
-                <span>{t('statStreak', { days: streak.current })}</span>
-              </div>
-              <div className="bg-background border-border inline-flex items-center gap-1.5 rounded-[12px] border px-3 py-2 text-xs font-bold">
-                <CheckCircle2 className="text-success-ink h-4 w-4" aria-hidden="true" />
-                <span>{t('statLessons', { count: completedLessonsCount })}</span>
-              </div>
+
+              <Link
+                href="/map"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#3B2E9F] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#31258A] sm:text-sm"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>{t('backToMap')}</span>
+              </Link>
+
+              {authUser && (
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  data-testid="settings-signout-btn"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full bg-[#3B2E9F] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#2F2483] sm:text-sm"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  <span>{t('signOutButton')}</span>
+                </button>
+              )}
             </div>
           </div>
         </section>
 
-        {/* Guest Upgrade Invite Banner */}
+        {/* Compact Guest Upgrade Strip */}
         {!authUser && (
           <section
             data-testid="settings-guest-banner"
-            className="border-primary/30 bg-primary-soft/60 flex flex-col justify-between gap-4 rounded-[20px] border-2 p-5 sm:flex-row sm:items-center"
+            className="border-primary/30 bg-primary-soft/60 flex flex-col justify-between gap-3 rounded-[16px] border-2 px-4 py-3 sm:flex-row sm:items-center"
           >
-            <div className="flex items-start gap-3.5">
-              <NongBitMascot className="h-12 w-12 shrink-0" mood="happy" />
-              <div className="space-y-1">
-                <h2 className="text-primary-ink text-base font-extrabold">{t('guestCardTitle')}</h2>
-                <p className="text-foreground text-xs leading-relaxed sm:text-sm">
-                  {t('guestCardDesc')}
-                </p>
+            <div className="flex items-center gap-3">
+              <NongBitMascot className="h-10 w-10 shrink-0" mood="happy" />
+              <div className="min-w-0">
+                <h2 className="text-primary-ink text-sm font-extrabold">{t('guestCardTitle')}</h2>
+                <p className="text-foreground text-xs leading-snug">{t('guestCardDesc')}</p>
               </div>
             </div>
             <Link
               href="/login"
               data-testid="settings-login-link"
               className={cn(
-                buttonVariants({ variant: 'game3d', size: 'default' }),
-                'shrink-0 rounded-[14px]',
+                buttonVariants({ variant: 'game3d', size: 'sm' }),
+                'shrink-0 rounded-[12px]',
               )}
             >
               <Cloud className="h-4 w-4" aria-hidden="true" />
@@ -279,18 +273,22 @@ export function SettingsClient() {
           </section>
         )}
 
-        {/* Main 2-Column Settings Grid */}
-        <form onSubmit={handleSave} className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Balanced Compact 2-Column Settings Grid (zero scrolling needed on 1280x720!) */}
+        <form
+          id="settings-form"
+          onSubmit={handleSave}
+          className="grid grid-cols-1 gap-3.5 lg:grid-cols-12 lg:items-start"
+        >
           {/* LEFT COLUMN (7 cols): Profile + Avatar + Learning Goal (FX-03) */}
-          <div className="space-y-5 lg:col-span-7">
-            {/* Profile & Avatar Card */}
-            <section className="border-border/80 bg-surface space-y-5 rounded-[22px] border-2 p-5 shadow-xs sm:p-6">
-              <div className="flex items-start gap-3">
-                <span className="bg-primary-soft text-primary-ink flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]">
-                  <User className="h-5 w-5" aria-hidden="true" />
+          <div className="space-y-3.5 lg:col-span-7">
+            {/* Card 1: Profile & Avatar */}
+            <section className="border-border/80 bg-surface space-y-3 rounded-[20px] border-2 p-4 shadow-xs">
+              <div className="flex items-center gap-2.5">
+                <span className="bg-primary-soft text-primary-ink flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px]">
+                  <User className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-foreground text-base font-extrabold">
+                  <h2 className="text-foreground text-sm font-extrabold sm:text-base">
                     {t('profileSectionTitle')}
                   </h2>
                   <p className="text-muted-foreground text-xs">{t('profileSectionDesc')}</p>
@@ -298,11 +296,11 @@ export function SettingsClient() {
               </div>
 
               {authUser && (
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="settings-display-name"
-                      className="text-foreground mb-1.5 block text-xs font-bold"
+                      className="text-foreground mb-1 block text-xs font-bold"
                     >
                       {t('displayNameLabel')}
                     </label>
@@ -313,17 +311,17 @@ export function SettingsClient() {
                       onChange={(e) => setDisplayName(e.target.value)}
                       placeholder={t('displayNamePlaceholder')}
                       data-testid="settings-display-name-input"
-                      className="border-border bg-background text-foreground focus:border-primary focus:bg-surface min-h-[46px] w-full rounded-[12px] border-2 px-3.5 text-sm font-medium transition-colors focus:outline-none"
+                      className="border-border bg-background text-foreground focus:border-primary focus:bg-surface min-h-[44px] w-full rounded-[12px] border-2 px-3 text-sm font-medium transition-colors focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <span className="text-foreground mb-1.5 block text-xs font-bold">
+                    <span className="text-foreground mb-1 block text-xs font-bold">
                       {t('emailLabel')}
                     </span>
                     <div
                       data-testid="settings-email-value"
-                      className="border-border bg-surface-muted/70 text-muted-foreground flex min-h-[46px] items-center gap-2 rounded-[12px] border-2 px-3.5 text-sm"
+                      className="border-border bg-surface-muted/70 text-muted-foreground flex min-h-[44px] items-center gap-2 rounded-[12px] border-2 px-3 text-sm"
                     >
                       <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span className="truncate">{authUser.email}</span>
@@ -332,9 +330,9 @@ export function SettingsClient() {
                 </div>
               )}
 
-              <div className="space-y-2.5">
+              <div className="space-y-1.5">
                 <p className="text-foreground text-xs font-bold">{t('avatarLabel')}</p>
-                <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
                   {AVATAR_OPTIONS.map((av) => {
                     const selected = avatarId === av.id;
                     return (
@@ -344,21 +342,21 @@ export function SettingsClient() {
                         aria-pressed={selected}
                         onClick={() => setAvatarId(av.id)}
                         className={cn(
-                          'relative flex min-h-[82px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[16px] border-2 p-2.5 text-center transition-all hover:-translate-y-0.5',
+                          'relative flex min-h-[58px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[14px] border-2 px-2 py-1.5 text-center transition-all hover:-translate-y-0.5',
                           selected
-                            ? 'border-primary bg-primary-soft text-primary-ink shadow-sm'
+                            ? 'border-primary bg-primary-soft text-primary-ink shadow-xs'
                             : 'border-border bg-background text-foreground hover:border-primary/40',
                         )}
                       >
                         {selected && (
                           <span
                             aria-hidden="true"
-                            className="bg-primary absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded-full text-white"
+                            className="bg-primary absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full text-white"
                           >
-                            <Check className="h-3 w-3 stroke-[3]" />
+                            <Check className="h-2.5 w-2.5 stroke-[3]" />
                           </span>
                         )}
-                        <span aria-hidden="true" className="text-3xl">
+                        <span aria-hidden="true" className="text-2xl leading-none">
                           {av.emoji}
                         </span>
                         <span className="text-[11px] leading-tight font-bold">{av.labelTh}</span>
@@ -369,23 +367,26 @@ export function SettingsClient() {
               </div>
             </section>
 
-            {/* Learning Goal & Daily Rhythm Card (FX-03) */}
-            <section className="border-border/80 bg-surface space-y-5 rounded-[22px] border-2 p-5 shadow-xs sm:p-6">
-              <div className="flex items-start gap-3">
-                <span className="bg-primary-soft text-primary-ink flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]">
-                  <Target className="h-5 w-5" aria-hidden="true" />
+            {/* Card 2: Learning Goal & Daily Rhythm (FX-03) */}
+            <section
+              data-testid="settings-goal-section"
+              className="border-border/80 bg-surface space-y-3 rounded-[20px] border-2 p-4 shadow-xs"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="bg-primary-soft text-primary-ink flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px]">
+                  <Target className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-foreground text-base font-extrabold">
+                  <h2 className="text-foreground text-sm font-extrabold sm:text-base">
                     {t('goalSectionTitle')}
                   </h2>
                   <p className="text-muted-foreground text-xs">{t('goalSectionDesc')}</p>
                 </div>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-1.5">
                 <p className="text-foreground text-xs font-bold">{t('goalLabel')}</p>
-                <div className="grid gap-2.5 sm:grid-cols-3">
+                <div className="grid gap-2 sm:grid-cols-3">
                   {goalOptions.map((opt) => {
                     const Icon = opt.icon;
                     const selected = goal === opt.id;
@@ -396,42 +397,30 @@ export function SettingsClient() {
                         aria-pressed={selected}
                         onClick={() => setGoal(opt.id)}
                         className={cn(
-                          'relative flex min-h-[84px] cursor-pointer flex-col items-start justify-between gap-2 rounded-[16px] border-2 p-3.5 text-left transition-all hover:-translate-y-0.5',
+                          'flex min-h-[54px] cursor-pointer items-center gap-2.5 rounded-[14px] border-2 px-3 py-2 text-left transition-colors',
                           selected
                             ? 'border-primary bg-primary-soft text-primary-ink shadow-xs'
                             : 'border-border bg-background text-foreground hover:border-primary/40',
                         )}
                       >
-                        <div className="flex w-full items-center justify-between">
-                          <span
-                            className={cn(
-                              'flex h-8 w-8 items-center justify-center rounded-[10px]',
-                              selected ? 'bg-primary text-white' : 'bg-surface text-primary-ink',
-                            )}
-                          >
-                            <Icon className="h-4 w-4" aria-hidden="true" />
-                          </span>
-                          {selected && (
-                            <span
-                              aria-hidden="true"
-                              className="bg-primary flex h-5 w-5 items-center justify-center rounded-full text-white"
-                            >
-                              <Check className="h-3 w-3 stroke-[3]" />
-                            </span>
+                        <span
+                          className={cn(
+                            'flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px]',
+                            selected ? 'bg-primary text-white' : 'bg-surface text-primary-ink',
                           )}
-                        </div>
-                        <span className="text-xs leading-snug font-bold sm:text-sm">
-                          {opt.label}
+                        >
+                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
+                        <span className="text-xs leading-snug font-bold">{opt.label}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="space-y-1.5">
                 <p className="text-foreground text-xs font-bold">{t('dailyMinutesLabel')}</p>
-                <div className="bg-background border-border grid grid-cols-3 gap-2 rounded-[16px] border p-1.5">
+                <div className="bg-background border-border grid grid-cols-3 gap-1.5 rounded-[14px] border p-1">
                   {(
                     [
                       { value: 5, label: tOnboarding('min5') },
@@ -447,9 +436,9 @@ export function SettingsClient() {
                         aria-pressed={selected}
                         onClick={() => setDailyMinutes(opt.value)}
                         className={cn(
-                          'min-h-[44px] cursor-pointer rounded-[12px] px-2.5 py-2 text-center text-xs font-bold transition-all sm:text-sm',
+                          'min-h-[44px] cursor-pointer rounded-[10px] px-2 py-1.5 text-center text-xs font-bold transition-all sm:text-sm',
                           selected
-                            ? 'bg-primary text-white shadow-sm'
+                            ? 'bg-primary text-white shadow-xs'
                             : 'text-foreground hover:bg-surface',
                         )}
                       >
@@ -462,29 +451,29 @@ export function SettingsClient() {
             </section>
           </div>
 
-          {/* RIGHT COLUMN (5 cols): Notifications (FX-25) + Privacy (NX-26) + Save */}
-          <div className="space-y-5 lg:col-span-5">
-            {/* Notification Preferences Card (FX-25) */}
-            <section className="border-border/80 bg-surface space-y-4 rounded-[22px] border-2 p-5 shadow-xs sm:p-6">
-              <div className="flex items-start gap-3">
-                <span className="bg-warning-soft text-warning-ink flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]">
-                  <Bell className="h-5 w-5" aria-hidden="true" />
+          {/* RIGHT COLUMN (5 cols): Notifications (FX-25) + Privacy (NX-26) */}
+          <div className="space-y-3.5 lg:col-span-5">
+            {/* Card 3: Notification Preferences (FX-25) */}
+            <section className="border-border/80 bg-surface space-y-3 rounded-[20px] border-2 p-4 shadow-xs">
+              <div className="flex items-center gap-2.5">
+                <span className="bg-warning-soft text-warning-ink flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px]">
+                  <Bell className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-foreground text-base font-extrabold">
+                  <h2 className="text-foreground text-sm font-extrabold sm:text-base">
                     {t('notificationsSectionTitle')}
                   </h2>
                   <p className="text-muted-foreground text-xs">{t('notificationsHelper')}</p>
                 </div>
               </div>
 
-              {/* Accessible Toggle Switch (native checkbox styled as modern pill switch) */}
-              <label className="border-border bg-background flex min-h-[56px] cursor-pointer items-center justify-between gap-3 rounded-[16px] border-2 px-4 py-3">
+              {/* Accessible Toggle Switch */}
+              <label className="border-border bg-background flex min-h-[50px] cursor-pointer items-center justify-between gap-3 rounded-[14px] border-2 px-3.5 py-2">
                 <div className="min-w-0">
-                  <span className="text-foreground block text-sm font-bold">
+                  <span className="text-foreground block text-xs font-bold sm:text-sm">
                     {t('notificationsEnabled')}
                   </span>
-                  <span className="text-muted-foreground mt-0.5 block text-xs">
+                  <span className="text-muted-foreground block text-[11px]">
                     {t('notificationsEnabledDesc')}
                   </span>
                 </div>
@@ -508,7 +497,7 @@ export function SettingsClient() {
               </label>
 
               {/* Channel Pill Selector */}
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <span className="text-foreground block text-xs font-bold">{t('channelLabel')}</span>
                 <div className="grid grid-cols-3 gap-2">
                   {channelOptions.map((ch) => {
@@ -536,11 +525,11 @@ export function SettingsClient() {
               </div>
 
               {/* Time + Max Per Day */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div>
                   <label
                     htmlFor="settings-notif-time"
-                    className="text-foreground mb-1.5 flex items-center gap-1 text-xs font-bold"
+                    className="text-foreground mb-1 flex items-center gap-1 text-xs font-bold"
                   >
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t('timeLabel')}</span>
@@ -557,7 +546,7 @@ export function SettingsClient() {
                 <div>
                   <label
                     htmlFor="settings-notif-max"
-                    className="text-foreground mb-1.5 block text-xs font-bold"
+                    className="text-foreground mb-1 block text-xs font-bold"
                   >
                     {t('maxPerDayLabel')}
                   </label>
@@ -567,7 +556,7 @@ export function SettingsClient() {
                     onChange={(e) =>
                       setNotif((prev) => ({ ...prev, maxPerDay: Number(e.target.value) }))
                     }
-                    className="border-border bg-background text-foreground focus:border-primary min-h-[44px] w-full rounded-[12px] border-2 px-3 text-sm font-semibold focus:outline-none"
+                    className="border-border bg-background text-foreground focus:border-primary min-h-[44px] w-full rounded-[12px] border-2 px-2.5 text-xs font-semibold focus:outline-none sm:text-sm"
                   >
                     {[1, 2, 3].map((count) => (
                       <option key={count} value={count}>
@@ -579,23 +568,26 @@ export function SettingsClient() {
               </div>
             </section>
 
-            {/* Privacy & Leaderboard Opt-Out Card (NX-26) */}
-            <section className="border-border/80 bg-surface space-y-3.5 rounded-[22px] border-2 p-5 shadow-xs sm:p-6">
-              <div className="flex items-start gap-3">
-                <span className="bg-success-soft text-success-ink flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]">
-                  <Shield className="h-5 w-5" aria-hidden="true" />
+            {/* Card 4: Privacy & Leaderboard Opt-Out (NX-26) */}
+            <section
+              data-testid="settings-privacy-section"
+              className="border-border/80 bg-surface space-y-2.5 rounded-[20px] border-2 p-4 shadow-xs"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="bg-success-soft text-success-ink flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px]">
+                  <Shield className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <h2 className="text-foreground self-center text-base font-extrabold">
+                <h2 className="text-foreground text-sm font-extrabold sm:text-base">
                   {t('privacySectionTitle')}
                 </h2>
               </div>
 
-              <label className="border-border bg-background flex min-h-[60px] cursor-pointer items-center justify-between gap-3 rounded-[16px] border-2 px-4 py-3">
+              <label className="border-border bg-background flex min-h-[54px] cursor-pointer items-center justify-between gap-3 rounded-[14px] border-2 px-3.5 py-2.5">
                 <div className="min-w-0">
-                  <span className="text-foreground block text-sm font-bold">
+                  <span className="text-foreground block text-xs font-bold sm:text-sm">
                     {t('leaderboardOptOutLabel')}
                   </span>
-                  <span className="text-muted-foreground mt-0.5 block text-xs leading-relaxed">
+                  <span className="text-muted-foreground block text-[11px] leading-snug">
                     {t('leaderboardOptOutDesc')}
                   </span>
                 </div>
@@ -609,7 +601,7 @@ export function SettingsClient() {
                   />
                   <span
                     aria-hidden="true"
-                    className="bg-border peer-focus-visible:ring-primary peer-checked:bg-primary h-7 w-12 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
+                    className="bg-border peer-checked:bg-primary peer-focus-visible:ring-primary h-7 w-12 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
                   />
                   <span
                     aria-hidden="true"
@@ -618,60 +610,44 @@ export function SettingsClient() {
                 </span>
               </label>
             </section>
-
-            {/* Save Action Card */}
-            <div className="space-y-3">
-              {statusMessage && (
-                <div
-                  role="status"
-                  data-testid="settings-save-status"
-                  className="border-success/40 bg-success-soft text-success-ink flex items-center gap-2.5 rounded-[14px] border-2 px-4 py-3 text-sm font-bold"
-                >
-                  <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <span>
-                    {statusMessage === 'saved' ? t('savedMessage') : t('saveRetryMessage')}
-                  </span>
-                </div>
-              )}
-
-              <Button
-                type="submit"
-                variant="game3d"
-                size="lg"
-                disabled={saving}
-                data-testid="settings-save-btn"
-                className="w-full rounded-[16px]"
-              >
-                <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-                <span>{saving ? t('savingButton') : t('saveButton')}</span>
-              </Button>
-            </div>
-
-            {/* Session Sign Out Card */}
-            {authUser && (
-              <section className="border-border/80 bg-surface flex flex-wrap items-center justify-between gap-3 rounded-[20px] border-2 p-4 sm:px-5">
-                <div className="min-w-0">
-                  <h2 className="text-foreground text-sm font-extrabold">
-                    {t('accountActionsTitle')}
-                  </h2>
-                  <p className="text-muted-foreground text-xs">{t('accountActionsDesc')}</p>
-                </div>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="default"
-                  onClick={handleSignOut}
-                  data-testid="settings-signout-btn"
-                  className="rounded-[12px]"
-                >
-                  <LogOut className="h-4 w-4" aria-hidden="true" />
-                  <span>{t('signOutButton')}</span>
-                </Button>
-              </section>
-            )}
           </div>
         </form>
       </main>
+
+      {/* Always-Visible Sticky Bottom Save Bar (matches LessonPlayer ergonomics!) */}
+      <footer className="border-border/80 bg-surface/95 fixed inset-x-0 bottom-0 z-30 border-t px-4 py-2.5 shadow-sm backdrop-blur sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            {statusMessage ? (
+              <div
+                role="status"
+                data-testid="settings-save-status"
+                className="text-success-ink inline-flex items-center gap-2 text-xs font-bold sm:text-sm"
+              >
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="truncate">
+                  {statusMessage === 'saved' ? t('savedMessage') : t('saveRetryMessage')}
+                </span>
+              </div>
+            ) : (
+              <p className="text-muted-foreground hidden text-xs sm:block">{t('subtitle')}</p>
+            )}
+          </div>
+
+          <Button
+            type="submit"
+            form="settings-form"
+            variant="game3d"
+            size="default"
+            disabled={saving}
+            data-testid="settings-save-btn"
+            className="shrink-0 rounded-[14px] px-6"
+          >
+            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <span>{saving ? t('savingButton') : t('saveButton')}</span>
+          </Button>
+        </div>
+      </footer>
     </div>
   );
 }

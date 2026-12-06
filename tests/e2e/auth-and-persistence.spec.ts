@@ -74,10 +74,30 @@ test.describe('Phase 3: Auth, Guest Merge, Persistence & Settings', () => {
     expect(duplicateJson.reward.xp).toBe(0);
     expect(duplicateJson.reward.coins).toBe(0);
 
-    // 6. Visit /settings, check WCAG 2.2 AA, update FX-25 + NX-26, save & verify persistence after reload
+    // 6. Visit /settings, verify all key sections fit above the fold on 1280x720 without scrolling, check WCAG 2.2 AA, save & reload
+    await page.setViewportSize({ width: 1280, height: 720 });
     await page.getByTestId('topbar-account-link').click();
     await expect(page).toHaveURL(/\/settings$/);
     await expect(page.getByTestId('settings-email-value')).toContainText(uniqueEmail);
+
+    const viewportFit = await page.evaluate(() => {
+      const ids = [
+        'settings-goal-section',
+        'settings-privacy-section',
+        'settings-signout-btn',
+        'settings-save-btn',
+      ];
+      return ids.map((id) => {
+        const el = document.querySelector(`[data-testid="${id}"]`);
+        const rect = el?.getBoundingClientRect();
+        return { id, bottom: rect?.bottom ?? 9999, vh: window.innerHeight };
+      });
+    });
+    for (const item of viewportFit) {
+      expect(item.bottom, `${item.id} should fit within 720px viewport`).toBeLessThanOrEqual(
+        item.vh,
+      );
+    }
 
     const settingsAxe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
