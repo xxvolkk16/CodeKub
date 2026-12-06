@@ -62,8 +62,8 @@ export function FeedbackSheet({
       )}
     >
       <div className="mx-auto max-w-6xl space-y-3.5 px-4 py-4 sm:px-6 sm:py-5">
-        {/* Top Header Row: Pass/Retry Title + Reward Badge + Primary Action Button */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        {/* Top Row: Status Title + Reward Badge (+ Close X on retry) */}
+        <div className="flex items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
             {isPassed ? (
               <CheckCircle2 className="text-success-ink h-7 w-7 shrink-0" aria-hidden="true" />
@@ -87,57 +87,14 @@ export function FeedbackSheet({
             )}
           </div>
 
-          <div className="flex w-full shrink-0 flex-wrap items-center gap-2.5 sm:w-auto">
-            {isPassed ? (
-              onContinueAfterPass ? (
-                <Button
-                  variant="game3d"
-                  size="lg"
-                  onClick={onContinueAfterPass}
-                  data-testid="feedback-open-reward"
-                  className="w-full sm:w-auto"
-                >
-                  <span>{t('nextLesson')}</span>
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </Button>
-              ) : nextLesson ? (
-                <Link
-                  href={`/lesson/${nextLesson.id}`}
-                  className={cn(
-                    buttonVariants({ variant: 'game3d', size: 'lg' }),
-                    'w-full sm:w-auto',
-                  )}
-                >
-                  <span>{t('nextLesson')}</span>
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </Link>
-              ) : (
-                <Link
-                  href="/map"
-                  className={cn(
-                    buttonVariants({ variant: 'game3d', size: 'lg' }),
-                    'w-full sm:w-auto',
-                  )}
-                >
-                  <span>{t('backToHome')}</span>
-                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </Link>
-              )
-            ) : (
-              <>
-                <Button variant="secondary" size="default" onClick={onRequestHint}>
-                  <Lightbulb className="text-warning-ink h-4 w-4" aria-hidden="true" />
-                  <span>{t('askHint')}</span>
-                </Button>
-                <Button variant="ghost" size="icon" onClick={onDismiss} aria-label={t('close')}>
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </Button>
-              </>
-            )}
-          </div>
+          {!isPassed && (
+            <Button variant="ghost" size="icon" onClick={onDismiss} aria-label={t('close')}>
+              <X className="h-5 w-5" aria-hidden="true" />
+            </Button>
+          )}
         </div>
 
-        {/* Body: 2 Prominent High-Contrast Takeaway Cards when Passed, or Friendly Retry Guide */}
+        {/* Middle Body: 2 Prominent Takeaway Cards (Passed) or Friendly Retry Message */}
         {isPassed ? (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {/* Card 1: What you learned today (Recap) */}
@@ -204,6 +161,51 @@ export function FeedbackSheet({
             )}
           </div>
         )}
+
+        {/* Bottom Action Row: Natural Z-pattern placement at bottom-right */}
+        <div className="flex items-center justify-end gap-2.5 pt-0.5">
+          {isPassed ? (
+            onContinueAfterPass ? (
+              <Button
+                variant="game3d"
+                size="lg"
+                onClick={onContinueAfterPass}
+                data-testid="feedback-open-reward"
+                className="w-full sm:w-auto sm:min-w-[200px]"
+              >
+                <span>{t('nextLesson')}</span>
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Button>
+            ) : nextLesson ? (
+              <Link
+                href={`/lesson/${nextLesson.id}`}
+                className={cn(
+                  buttonVariants({ variant: 'game3d', size: 'lg' }),
+                  'w-full sm:w-auto sm:min-w-[200px]',
+                )}
+              >
+                <span>{t('nextLesson')}</span>
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            ) : (
+              <Link
+                href="/map"
+                className={cn(
+                  buttonVariants({ variant: 'game3d', size: 'lg' }),
+                  'w-full sm:w-auto sm:min-w-[200px]',
+                )}
+              >
+                <span>{t('backToHome')}</span>
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            )
+          ) : (
+            <Button variant="secondary" size="default" onClick={onRequestHint}>
+              <Lightbulb className="text-warning-ink h-4 w-4" aria-hidden="true" />
+              <span>{t('askHint')}</span>
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   );
