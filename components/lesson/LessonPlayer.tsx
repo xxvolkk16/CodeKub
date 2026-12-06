@@ -505,7 +505,8 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   };
 
   const handleUnlockHint = (level: 1 | 2 | 3, cost: number) => {
-    if (!spendCoins(cost)) return;
+    const effectiveCost = isLessonCleared ? 0 : cost;
+    if (!spendCoins(effectiveCost)) return;
     setHintLevel(level);
     setStruggleOpen(false);
     setLastInteractionAt(Date.now());

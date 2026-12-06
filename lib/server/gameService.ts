@@ -439,7 +439,7 @@ export async function unlockHintOnServer(
   const refId = `${lessonId}:L${level}`;
   const alreadyCharged = await repo.hasXPEvent(userId, 'hint_spend', refId);
   const alreadyUnlocked = alreadyCharged || (progress?.hintsUsed ?? 0) >= level;
-  const cost = alreadyUnlocked || (level === 3 && isAlreadyCompleted) ? 0 : HINT_COSTS[level];
+  const cost = alreadyUnlocked || isAlreadyCompleted ? 0 : HINT_COSTS[level];
 
   if (cost > 0 && snapshot.user.coins < cost) {
     return {

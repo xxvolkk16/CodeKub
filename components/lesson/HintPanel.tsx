@@ -281,7 +281,19 @@ export function HintPanel({
             </Button>
           )}
 
-          {unlockedLevel === 1 && (
+          {unlockedLevel === 1 && isLessonCleared && (
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => onUnlockHint(2, 0)}
+              className="w-full justify-start"
+            >
+              <Lightbulb className="text-warning-ink h-4 w-4" aria-hidden="true" />
+              <span>{t('level2ButtonFree')}</span>
+            </Button>
+          )}
+
+          {unlockedLevel === 1 && !isLessonCleared && (
             <Button
               variant="secondary"
               size="sm"
@@ -294,7 +306,7 @@ export function HintPanel({
             </Button>
           )}
 
-          {unlockedLevel === 2 && (
+          {unlockedLevel === 2 && !isLessonCleared && (
             <Button
               variant="secondary"
               size="sm"
@@ -307,10 +319,11 @@ export function HintPanel({
             </Button>
           )}
 
-          {((unlockedLevel === 1 && coins < HINT_COSTS[2]) ||
-            (unlockedLevel === 2 && coins < HINT_COSTS[3])) && (
-            <p className="text-muted-foreground text-xs">{t('notEnoughCoins')}</p>
-          )}
+          {!isLessonCleared &&
+            ((unlockedLevel === 1 && coins < HINT_COSTS[2]) ||
+              (unlockedLevel === 2 && coins < HINT_COSTS[3])) && (
+              <p className="text-muted-foreground text-xs">{t('notEnoughCoins')}</p>
+            )}
         </div>
       )}
     </section>

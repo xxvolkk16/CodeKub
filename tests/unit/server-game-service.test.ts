@@ -105,6 +105,20 @@ describe('Server Authority Game Service (Phase 3)', () => {
     const blocked = await unlockHintOnServer(user.id, 'w1-l1', 2, repo);
     expect(blocked.ok).toBe(false);
     expect(blocked.reason).toBe('insufficient_coins');
+
+    // On an already-completed lesson (review replay), ALL hint levels (2 & 3) MUST be 100% free (0 coins)
+    await completeLessonOnServer(user.id, 'w0-l1', { attempts: 1, hintsUsed: 0 }, { repo });
+    const afterComplete = await repo.getUserSnapshot(user.id);
+    const coinsBeforeReplay = afterComplete!.user.coins;
+
+    const replayL2 = await unlockHintOnServer(user.id, 'w0-l1', 2, repo);
+    const replayL3 = await unlockHintOnServer(user.id, 'w0-l1', 3, repo);
+    expect(replayL2.ok).toBe(true);
+    expect(replayL2.cost).toBe(0);
+    expect(replayL2.coinsRemaining).toBe(coinsBeforeReplay);
+    expect(replayL3.ok).toBe(true);
+    expect(replayL3.cost).toBe(0);
+    expect(replayL3.coinsRemaining).toBe(coinsBeforeReplay);
   });
 
   it('respects leaderboard opt-out (NX-26) and updates notification prefs (FX-25)', async () => {
