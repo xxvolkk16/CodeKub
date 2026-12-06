@@ -1,0 +1,45 @@
+id: w1-l6
+world: 1
+order: 6
+title: เน้นคำสำคัญให้น่ากิน (strong & em)
+type: code
+runtime: html
+widget: null
+estimatedMinutes: 4
+concepts: [html.text-formatting]
+story:
+  npc: auntie_kanom
+  lines:
+    - 'ป้ายโปรโมชันหน้าร้านดูเรียบไปหน่อย ลูกค้ามองผ่านราคาเด็ดกับคำว่าทำสดใหม่หมดเลย'
+    - 'ช่วยเน้นคำว่า 20 บาท ให้ตัวหนา และคำว่า ทำสดใหม่ ให้ตัวเอียงทีนะ'
+analogy: '<strong> เหมือนปากกาไฮไลต์เส้นหนาเน้นคำสำคัญ ส่วน <em> เหมือนการเอียงเสียงให้น่าสนใจ'
+instructions: 'ครอบคำว่า 20 บาท ด้วย <strong> และครอบคำว่า ทำสดใหม่ ด้วย <em> ภายในย่อหน้า <p>'
+starterCode:
+  index.html: |-
+    <p>ขนมชั้นใบเตยราคา 20 บาท ทำสดใหม่ทุกเช้า</p>
+solution:
+  index.html: |-
+    <p>ขนมชั้นใบเตยราคา <strong>20 บาท</strong> <em>ทำสดใหม่</em>ทุกเช้า</p>
+solutionExplanation:
+  - line: 1
+    text: 'ใช้ <strong>20 บาท</strong> เพื่อเน้นข้อความสำคัญให้เป็นตัวหนา และ <em>ทำสดใหม่</em> เพื่อเน้นแบบตัวเอียง'
+tests:
+  - name: เน้นคำว่า 20 บาท ด้วย <strong>
+    assert: "dom.count('strong') >= 1 && dom.text('strong').trim() === '20 บาท'"
+    failMessage: 'ลองครอบคำว่า 20 บาท ด้วยแท็ก <strong>20 บาท</strong> ดูนะ'
+  - name: เน้นคำว่า ทำสดใหม่ ด้วย <em>
+    assert: "dom.count('em') >= 1 && dom.text('em').trim() === 'ทำสดใหม่'"
+    failMessage: 'ลองครอบคำว่า ทำสดใหม่ ด้วยแท็ก <em>ทำสดใหม่</em> ดูนะ'
+hints:
+  - 'แท็ก <strong> ทำให้ข้อความหนา ส่วน <em> ทำให้ข้อความเอียง'
+  - 'แก้ภายใน <p> เป็น <strong>20 บาท</strong> และ <em>ทำสดใหม่</em>'
+snippets:
+  - label: <strong></strong>
+    code: '<strong></strong>'
+  - label: <em></em>
+    code: '<em></em>'
+recap: 'ใช้ <strong> เพื่อเน้นคำสำคัญเป็นตัวหนา และใช้ <em> เพื่อเน้นน้ำเสียงเป็นตัวเอียง'
+realWorld: 'ป้ายราคาโปรโมชันและคำเตือนสำคัญบนหน้าชำระเงินใช้ <strong> เพื่อดึงสายตาผู้ใช้ทันที'
+rewards:
+  xp: 10
+  coins: 5

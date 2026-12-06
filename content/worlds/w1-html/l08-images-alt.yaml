@@ -1,0 +1,47 @@
+id: w1-l8
+world: 1
+order: 8
+title: วางรูปขนมน่ากิน (img & alt)
+type: code
+runtime: html
+widget: null
+estimatedMinutes: 4
+concepts: [html.image, html.attributes]
+story:
+  npc: auntie_kanom
+  lines:
+    - 'ร้านขนมต้องมีรูปขนมโชว์ด้วยสิ ลูกค้าจะได้น้ำลายไหล!'
+    - 'แท็ก <img> พิเศษตรงที่ไม่ต้องมีแท็กปิด แค่ใส่ src บอกที่อยู่รูป และ alt อธิบายภาพ'
+analogy: '<img> เหมือนกรอบรูปหน้าร้าน — src คือไฟล์รูปภาพ ส่วน alt คือป้ายบรรยายเผื่อรูปโหลดช้า'
+instructions: 'เพิ่มแท็ก <img> ที่มี src="kanom.png" และ alt="ขนมชั้นใบเตย" ลงใต้หัวข้อ <h2>'
+starterCode:
+  index.html: |-
+    <h2>เมนูแนะนำวันนี้</h2>
+solution:
+  index.html: |-
+    <h2>เมนูแนะนำวันนี้</h2>
+    <img src="kanom.png" alt="ขนมชั้นใบเตย" />
+solutionExplanation:
+  - line: 2
+    text: '<img> เป็นแท็กเดี่ยวที่ไม่ต้องมีแท็กปิด โดย src บอกชื่อไฟล์รูป และ alt อธิบายภาพให้ทุกคนเข้าใจ'
+tests:
+  - name: มีแท็กรูปภาพ <img> 1 รูป
+    assert: "dom.count('img') === 1"
+    failMessage: 'ยังไม่เจอแท็ก <img> เลย ลองเพิ่ม <img src="..." alt="..." /> ใต้ <h2> นะ'
+  - name: ระบุ src เป็น kanom.png
+    assert: "dom.attr('img', 'src') === 'kanom.png'"
+    failMessage: 'ลองเช็ก attribute src ให้เป็น src="kanom.png" เป๊ะ ๆ นะ'
+  - name: มีคำอธิบายรูป alt เป็น ขนมชั้นใบเตย
+    assert: "dom.attr('img', 'alt') === 'ขนมชั้นใบเตย'"
+    failMessage: 'อย่าลืมใส่ alt="ขนมชั้นใบเตย" เพื่อช่วยอธิบายภาพให้ครบนะ'
+hints:
+  - 'แท็ก <img> ไม่ต้องมี </img> แค่ใส่ attribute src และ alt ไว้ข้างในได้เลย'
+  - 'เพิ่มบรรทัด <img src="kanom.png" alt="ขนมชั้นใบเตย" /> ใต้บรรทัด <h2>'
+snippets:
+  - label: <img src="" alt="" />
+    code: '<img src="kanom.png" alt="ขนมชั้นใบเตย" />'
+recap: '<img> ใช้แสดงรูปภาพโดยต้องมี src บอกแหล่งรูป และ alt เพื่ออธิบายภาพและช่วยเรื่อง Accessibility'
+realWorld: 'รูปสินค้าในเว็บอีคอมเมิร์ซทุกชิ้นใช้ <img> พร้อม alt เพื่อให้โปรแกรมอ่านหน้าจอและ Google เข้าใจภาพ'
+rewards:
+  xp: 10
+  coins: 5

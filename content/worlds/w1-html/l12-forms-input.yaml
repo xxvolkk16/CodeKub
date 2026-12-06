@@ -1,0 +1,56 @@
+id: w1-l12
+world: 1
+order: 12
+title: ฟอร์มจองขนมล่วงหน้า (form & input)
+type: code
+runtime: html
+widget: null
+estimatedMinutes: 5
+concepts: [html.form, html.input]
+story:
+  npc: auntie_kanom
+  lines:
+    - 'ลูกค้าอยากกรอกชื่อจองขนมล่วงหน้า จะได้ไม่ต้องต่อคิวรอ!'
+    - 'มาสร้างใบจองด้วยแท็ก <form> ที่มีช่องกรอก <input> และปุ่มส่ง <button> กันเถอะ'
+analogy: '<form> เหมือนใบสั่งจองขนม ส่วน <input> คือช่องว่างให้ลูกค้าเขียนชื่อ และ <button> คือปุ่มส่งใบจอง'
+instructions: 'เพิ่ม <input type="text" placeholder="ชื่อของคุณ" /> และปุ่ม <button>จองขนม</button> ลงใน <form>'
+starterCode:
+  index.html: |-
+    <form>
+      <label>ชื่อผู้จอง</label>
+    </form>
+solution:
+  index.html: |-
+    <form>
+      <label>ชื่อผู้จอง</label>
+      <input type="text" placeholder="ชื่อของคุณ" />
+      <button>จองขนม</button>
+    </form>
+solutionExplanation:
+  - line: 3
+    text: '<input type="text" placeholder="ชื่อของคุณ" /> สร้างช่องพิมพ์ข้อความพร้อมคำแนะนำจาง ๆ'
+  - line: 4
+    text: '<button>จองขนม</button> สร้างปุ่มสำหรับกดส่งข้อมูลในฟอร์ม'
+tests:
+  - name: มีฟอร์ม <form> 1 ชุด
+    assert: "dom.count('form') === 1"
+    failMessage: 'เก็บแท็ก <form>...</form> ครอบช่องกรอกและปุ่มกดไว้นะ'
+  - name: มีช่องกรอก <input type="text"> ในฟอร์ม
+    assert: 'dom.count(''form input[type="text"]'') === 1'
+    failMessage: 'ลองเพิ่ม <input type="text" placeholder="ชื่อของคุณ" /> ไว้ข้างใน <form> นะ'
+  - name: มีปุ่ม <button> คำว่า จองขนม
+    assert: "dom.count('form button') === 1 && dom.text('form button').trim() === 'จองขนม'"
+    failMessage: 'ลองเพิ่มปุ่ม <button>จองขนม</button> ไว้ด้านใน <form> นะ'
+hints:
+  - 'วางทั้งแท็ก <input> และ <button> ไว้ข้างในกรอบ <form>...</form>'
+  - 'เพิ่ม <input type="text" placeholder="ชื่อของคุณ" /> และ <button>จองขนม</button> ต่อจาก <label>'
+snippets:
+  - label: <input type="text" />
+    code: '<input type="text" placeholder="ชื่อของคุณ" />'
+  - label: <button>จองขนม</button>
+    code: '<button>จองขนม</button>'
+recap: 'ใช้ <form>, <label>, <input> และ <button> เพื่อสร้างช่องรับข้อมูลจากผู้ใช้บนหน้าเว็บ'
+realWorld: 'หน้าสมัครสมาชิก ช่องค้นหาสินค้า และฟอร์มกรอกที่อยู่จัดส่งทั้งหมดสร้างจากแท็กกลุ่ม <form>'
+rewards:
+  xp: 10
+  coins: 5

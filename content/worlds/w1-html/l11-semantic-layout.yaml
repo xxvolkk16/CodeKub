@@ -1,0 +1,70 @@
+id: w1-l11
+world: 1
+order: 11
+title: แบ่งโซนร้านด้วยแท็ก Semantic
+type: code
+runtime: html
+widget: null
+estimatedMinutes: 4
+concepts: [html.semantic]
+story:
+  npc: auntie_kanom
+  lines:
+    - 'ร้านขนมที่ดีต้องแบ่งโซนชัดเจน มีโซนป้ายหน้าร้าน โซนวางขนม และป้ายท้ายร้าน'
+    - 'ใน HTML เราใช้แท็กที่มีความหมายอย่าง <header>, <main> และ <footer> ช่วยจัดระเบียบ'
+analogy: 'แท็ก Semantic เหมือนป้ายแบ่งโซนในห้าง ช่วยให้ทั้งคนและระบบค้นหาเข้าใจโครงสร้างร้านทันที'
+instructions: 'จัดกลุ่มโค้ดให้หัวข้ออยู่ใน <header> เมนูอยู่ใน <main> และข้อความท้ายร้านอยู่ใน <footer>'
+starterCode:
+  index.html: |-
+    <div>
+      <h1>ร้านขนมป้าแดง</h1>
+    </div>
+    <div>
+      <p>ขนมชั้นใบเตย 20 บาท</p>
+    </div>
+    <div>
+      <p>เปิดทุกวัน 08:00 - 18:00</p>
+    </div>
+solution:
+  index.html: |-
+    <header>
+      <h1>ร้านขนมป้าแดง</h1>
+    </header>
+    <main>
+      <p>ขนมชั้นใบเตย 20 บาท</p>
+    </main>
+    <footer>
+      <p>เปิดทุกวัน 08:00 - 18:00</p>
+    </footer>
+solutionExplanation:
+  - line: 1
+    text: '<header> ใช้ครอบส่วนหัวของหน้าเว็บ เช่น ชื่อร้านและเมนูนำทาง'
+  - line: 4
+    text: '<main> ใช้ครอบเนื้อหาหลักสำคัญของหน้าเว็บนั้น'
+  - line: 7
+    text: '<footer> ใช้ครอบข้อมูลท้ายเว็บ เช่น เวลาเปิดร้านและช่องทางติดต่อ'
+tests:
+  - name: มีส่วนหัว <header> ครอบ <h1>
+    assert: "dom.count('header h1') === 1"
+    failMessage: 'ลองเปลี่ยน <div> กล่องแรกที่ครอบ <h1> เป็น <header>...</header> นะ'
+  - name: มีส่วนเนื้อหาหลัก <main>
+    assert: "dom.count('main p') === 1"
+    failMessage: 'ลองเปลี่ยน <div> กล่องกลางที่ครอบเมนูเป็น <main>...</main> นะ'
+  - name: มีส่วนท้าย <footer>
+    assert: "dom.count('footer p') === 1"
+    failMessage: 'ลองเปลี่ยน <div> กล่องล่างสุดเป็น <footer>...</footer> นะ'
+hints:
+  - 'เปลี่ยน <div> แรกเป็น <header> กล่องกลางเป็น <main> และกล่องสุดท้ายเป็น <footer>'
+  - 'อย่าลืมเปลี่ยนทั้งแท็กเปิดและแท็กปิดให้ตรงคู่กันทั้ง 3 กล่องนะ'
+snippets:
+  - label: <header></header>
+    code: '<header></header>'
+  - label: <main></main>
+    code: '<main></main>'
+  - label: <footer></footer>
+    code: '<footer></footer>'
+recap: 'แท็ก Semantic อย่าง <header>, <main>, <section> และ <footer> ช่วยสื่อความหมายโครงสร้างหน้าเว็บได้ดีกว่า <div> เปล่า'
+realWorld: 'เว็บไซต์ข่าวและเว็บมาตรฐาน WCAG ทุกแห่งใช้ <header>, <main>, <footer> เพื่อให้โปรแกรมอ่านหน้าจอนำทางได้ง่าย'
+rewards:
+  xp: 10
+  coins: 5

@@ -1,0 +1,45 @@
+id: w1-l7
+world: 1
+order: 7
+title: ทำปุ่มลิงก์พาไปหน้าร้าน (a & href)
+type: fill
+runtime: html
+widget: null
+estimatedMinutes: 3
+concepts: [html.link, html.attributes]
+story:
+  npc: auntie_kanom
+  lines:
+    - 'ลูกค้าถามหาช่องทางสั่งขนมทาง LINE ของป้าเยอะมากเลย'
+    - 'ช่วยเติมแท็กลิงก์ <a> พร้อม attribute href ให้คลิกไปที่ https://line.me ได้ทีนะ'
+analogy: 'แท็ก <a> เหมือนป้ายบอกทาง และ href คือพิกัดปลายทางที่จะพาคนคลิกไปถึง'
+instructions: 'เติมชื่อแท็กและ attribute ให้ลิงก์พาไปยัง https://line.me ได้สมบูรณ์'
+solution:
+  index.html: |-
+    <a href="https://line.me">สั่งขนมทาง LINE</a>
+solutionExplanation:
+  - line: 1
+    text: 'ใช้แท็ก <a> (anchor) คู่กับ href="ปลายทาง" เพื่อสร้างลิงก์ที่คลิกได้'
+fill:
+  template: '<{{tag}} {{attr}}="https://line.me">สั่งขนมทาง LINE</{{closeTag}}>'
+  blanks:
+    - id: tag
+      placeholder: 'ชื่อแท็กลิงก์ (1 ตัวอักษร)'
+      answer: 'a'
+      failMessage: 'แท็กลิงก์ใช้ตัวอักษรภาษาอังกฤษตัวเดียวคือ a'
+    - id: attr
+      placeholder: 'ชื่อ attribute ปลายทาง'
+      answer: 'href'
+      failMessage: 'attribute สำหรับบอกปลายทางลิงก์คือ href นะ'
+    - id: closeTag
+      placeholder: 'ชื่อแท็กปิด'
+      answer: 'a'
+      failMessage: 'แท็กปิดต้องใช้ชื่อเดียวกับแท็กเปิดคือ a'
+hints:
+  - 'แท็กลิงก์สั้นมาก ย่อมาจากคำว่า anchor จึงใช้ตัวอักษร a ตัวเดียว'
+  - 'ช่องแรกใส่ a ช่องสองใส่ href และช่องสามใส่ a'
+recap: 'แท็ก <a href="..."> ใช้สร้างลิงก์เชื่อมไปยังหน้าอื่นหรือเว็บไซต์ภายนอก'
+realWorld: 'เมนูนำทางด้านบนและปุ่มติดต่อร้านบนเว็บทุกแห่งสร้างด้วยแท็ก <a> ที่มี href'
+rewards:
+  xp: 10
+  coins: 5

@@ -1,0 +1,62 @@
+id: w1-l10
+world: 1
+order: 10
+title: จัดอันดับเมนูขายดี (ol & li)
+type: blocks
+runtime: html
+widget: null
+estimatedMinutes: 3
+concepts: [html.ordered-list]
+story:
+  npc: auntie_kanom
+  lines:
+    - 'คราวนี้ป้าอยากจัดอันดับ 1–2 ขนมขายดีประจำสัปดาห์'
+    - 'รายการที่มีลำดับเลขใช้แท็ก <ol> แทน <ul> ลองประกอบบล็อกให้เรียบร้อยนะ'
+analogy: '<ol> เหมือนป้ายอันดับ 1-2-3 ที่เบราว์เซอร์ช่วยใส่ตัวเลขนำหน้าให้อัตโนมัติ'
+instructions: 'เรียงบล็อกแท็ก <ol> และ <li> ให้กลายเป็นรายการอันดับเมนูขายดี 2 อันดับ'
+solution:
+  index.html: |-
+    <ol>
+    <li>ขนมชั้นใบเตย</li>
+    <li>ข้าวเหนียวมะม่วง</li>
+    </ol>
+solutionExplanation:
+  - line: 1
+    text: 'เริ่มกรอบรายการแบบเรียงลำดับด้วย <ol> (ordered list)'
+  - line: 2
+    text: 'วางรายการอันดับ 1 และอันดับ 2 ด้วย <li> ข้างใน'
+  - line: 4
+    text: 'ปิดกรอบรายการด้วย </ol>'
+blocks:
+  items:
+    - id: open-ol
+      code: '<ol>'
+      label: 'เปิดรายการแบบมีเลขลำดับ'
+    - id: rank-1
+      code: '<li>ขนมชั้นใบเตย</li>'
+      label: 'อันดับ 1 ขายดีสุด'
+    - id: rank-2
+      code: '<li>ข้าวเหนียวมะม่วง</li>'
+      label: 'อันดับ 2 รองลงมา'
+    - id: close-ol
+      code: '</ol>'
+      label: 'ปิดรายการลำดับ'
+  initialOrder:
+    - rank-2
+    - open-ol
+    - close-ol
+    - rank-1
+  correctOrder:
+    - open-ol
+    - rank-1
+    - rank-2
+    - close-ol
+  failMessage: 'ลองวาง <ol> ไว้บนสุด ตามด้วย <li> ขนมชั้นใบเตย, <li> ข้าวเหนียวมะม่วง และปิดด้วย </ol> นะ'
+hints:
+  - 'เริ่มด้วยแท็กเปิด <ol> และจบด้วยแท็กปิด </ol> เสมอ'
+  - 'ลำดับคือ <ol> → ขนมชั้นใบเตย → ข้าวเหนียวมะม่วง → </ol>'
+recap: 'ใช้ <ol> เมื่อต้องการรายการที่มีเลขลำดับ 1, 2, 3 อัตโนมัติ เช่น ขั้นตอนวิธีทำหรืออันดับสินค้า'
+realWorld: 'สูตรทำอาหารทีละขั้นและตารางอันดับเพลงฮิตในเว็บสตรีมมิงใช้ <ol> กับ <li>'
+rewards:
+  xp: 10
+  coins: 5

@@ -1,0 +1,74 @@
+id: w1-l13
+world: 1
+order: 13
+title: 'Boss: หน้าเว็บร้านขนมป้าแดง'
+type: boss
+runtime: html
+widget: null
+estimatedMinutes: 7
+concepts: [html.heading, html.paragraph, html.lists, html.image, html.link]
+boss:
+  name: เจ้าบั๊กไร้ป้าย
+  taunt: 'ฮ่า ๆ ร้านขนมป้าแดงไม่มีทั้งป้าย เมนู รูปภาพ และลิงก์ติดต่อ ลูกค้าไม่รู้จะสั่งยังไงหรอก!'
+  hitLine: 'โอ๊ย! หน้าเว็บร้านป้าแดงเริ่มเป็นรูปเป็นร่างแล้ว พลังของข้าลดลง!'
+  defeatLine: 'ไม่นะ! ร้านขนมป้าแดงสวยครบทุกส่วนแล้ว ข้ายอมแพ้!'
+story:
+  npc: auntie_kanom
+  lines:
+    - 'เจ้าบั๊กไร้ป้ายบุกมารื้อหน้าเว็บร้านป้าจนว่างเปล่าเลยลูก!'
+    - 'ช่วยรวมทุกอย่างที่เรียนในโลก 1 สร้างหน้าร้านให้ครบ 5 ส่วนเพื่อปราบมันนะ'
+analogy: 'หน้าเว็บสมบูรณ์เหมือนร้านค้าจริงที่มีป้ายชื่อ คำโปรย รูปขนม รายการเมนู และช่องทางติดต่อ'
+instructions: 'สร้างหน้าร้านขนมป้าแดงให้ครบ 5 รายการ: <h1>, <p>, <img>, <ul><li> และลิงก์ LINE <a>'
+starterCode:
+  index.html: |-
+    <!-- ช่วยป้าขนมสร้างหน้าเว็บร้านขนมป้าแดงตรงนี้ -->
+solution:
+  index.html: |-
+    <h1>ร้านขนมป้าแดง</h1>
+    <p>ขนมไทยทำสดใหม่ทุกเช้า</p>
+    <img src="kanom.png" alt="ขนมชั้นใบเตย" />
+    <ul>
+      <li>ขนมชั้นใบเตย 20 บาท</li>
+      <li>ข้าวเหนียวมะม่วง 45 บาท</li>
+    </ul>
+    <a href="https://line.me">สั่งทาง LINE</a>
+solutionExplanation:
+  - line: 1
+    text: 'ใส่ป้ายชื่อร้านใหญ่สุดด้วย <h1>ร้านขนมป้าแดง</h1>'
+  - line: 2
+    text: 'เพิ่มคำโปรยร้านด้วยแท็กย่อหน้า <p>'
+  - line: 3
+    text: 'วางรูปขนมด้วย <img> พร้อมระบุ src และ alt'
+  - line: 4
+    text: 'จัดรายการเมนูอย่างน้อย 2 รายการด้วย <ul> และ <li>'
+  - line: 8
+    text: 'ใส่ลิงก์สั่งซื้อทาง LINE ด้วย <a href="https://line.me">...</a>'
+tests:
+  - name: มีป้ายชื่อร้าน <h1>ร้านขนมป้าแดง</h1>
+    assert: "dom.count('h1') === 1 && dom.text('h1').trim() === 'ร้านขนมป้าแดง'"
+    failMessage: 'ลองเพิ่ม <h1>ร้านขนมป้าแดง</h1> เป็นหัวข้อใหญ่สุดของร้านนะ'
+  - name: มีคำโปรยในแท็ก <p>
+    assert: "dom.count('p') >= 1 && dom.text('p').trim().length >= 5"
+    failMessage: 'ลองเพิ่มคำโปรยแนะนำร้านในแท็ก <p>...</p> นะ'
+  - name: มีรายการเมนู <ul> ที่มีอย่างน้อย 2 <li>
+    assert: "dom.count('ul li') >= 2"
+    failMessage: 'ลองสร้างรายการเมนูด้วย <ul> ที่มี <li> อย่างน้อย 2 เมนูนะ'
+  - name: มีรูปขนม <img> ที่มีทั้ง src และ alt
+    assert: "dom.count('img') >= 1 && Boolean(dom.attr('img', 'src')) && Boolean(dom.attr('img', 'alt'))"
+    failMessage: 'ลองเพิ่มแท็ก <img src="kanom.png" alt="ขนมชั้นใบเตย" /> ให้ครบทั้ง src และ alt นะ'
+  - name: มีลิงก์ LINE <a> ที่มี href
+    assert: "dom.count('a[href]') >= 1 && dom.text('a[href]').includes('LINE')"
+    failMessage: 'ลองเพิ่มลิงก์ <a href="https://line.me">สั่งทาง LINE</a> ให้ลูกค้ากดติดต่อได้นะ'
+hints:
+  - 'ทำทีละข้อตาม Checklist ด้านบน: <h1> → <p> → <img> → <ul><li> → <a>'
+  - 'เช็กว่า <img> มีทั้ง src และ alt ส่วน <a> มี href และคำว่า LINE ด้านใน'
+snippets:
+  - label: <ul><li></li></ul>
+    code: "<ul>\n  <li>ขนมชั้นใบเตย 20 บาท</li>\n  <li>ข้าวเหนียวมะม่วง 45 บาท</li>\n</ul>"
+  - label: <a href="">LINE</a>
+    code: '<a href="https://line.me">สั่งทาง LINE</a>'
+recap: 'ยินดีด้วย! คุณสร้างหน้าเว็บ HTML ร้านขนมป้าแดงครบทุกองค์ประกอบและปราบ Boss โลก 1 สำเร็จ!'
+realWorld: 'หน้า Landing Page ของร้านอาหารหรือธุรกิจขนาดเล็กส่วนใหญ่เริ่มต้นจากโครงสร้าง HTML ทั้ง 5 ส่วนนี้'
+rewards:
+  xp: 50
+  coins: 20
