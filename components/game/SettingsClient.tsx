@@ -11,8 +11,6 @@ import {
   CheckCircle2,
   Clock,
   Cloud,
-  Coins,
-  Flame,
   LogOut,
   Mail,
   MessageCircle,
@@ -21,7 +19,6 @@ import {
   Sparkles,
   Store,
   Target,
-  Trophy,
   User,
 } from 'lucide-react';
 import { signOut } from 'next-auth/react';
@@ -44,8 +41,6 @@ export function SettingsClient() {
 
   const authUser = useGameStore((s) => s.authUser);
   const xp = useGameStore((s) => s.xp);
-  const coins = useGameStore((s) => s.coins);
-  const streak = useGameStore((s) => s.streak);
   const completedLessonsCount = useGameStore(
     (s) => Object.values(s.lessonProgress).filter((p) => p.status === 'completed').length,
   );
@@ -198,34 +193,17 @@ export function SettingsClient() {
                   <span>
                     {tTopBar('levelLabel', { level: progress.level, rank: rank.titleTh })}
                   </span>
+                  <span aria-hidden="true">•</span>
+                  <span>{t('statLessons', { count: completedLessonsCount })}</span>
                 </div>
               </div>
             </div>
 
-            {/* Right: Compact Stats + Back to Map + Sign Out */}
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="hidden items-center gap-1.5 xl:flex">
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#3B2E9F] px-2.5 py-1 text-xs font-bold text-white">
-                  <Trophy className="h-3.5 w-3.5 text-[#FDCB6E]" aria-hidden="true" />
-                  <span>{t('statXp', { xp })}</span>
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#3B2E9F] px-2.5 py-1 text-xs font-bold text-white">
-                  <Coins className="h-3.5 w-3.5 text-[#FDCB6E]" aria-hidden="true" />
-                  <span>{t('statCoins', { coins })}</span>
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#3B2E9F] px-2.5 py-1 text-xs font-bold text-white">
-                  <Flame className="h-3.5 w-3.5 text-[#FF9F43]" aria-hidden="true" />
-                  <span>{t('statStreak', { days: streak.current })}</span>
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#3B2E9F] px-2.5 py-1 text-xs font-bold text-white">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#55EFC4]" aria-hidden="true" />
-                  <span>{t('statLessons', { count: completedLessonsCount })}</span>
-                </span>
-              </div>
-
+            {/* Right: Clean Navigation & Session Actions only (no duplicate XP/Coins/Streak from TopBar) */}
+            <div className="flex items-center gap-2.5">
               <Link
                 href="/map"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#3B2E9F] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#31258A] sm:text-sm"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-white px-4 text-xs font-bold text-[#4837BA] shadow-xs transition-colors hover:bg-[#F5F3FF] sm:text-sm"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 <span>{t('backToMap')}</span>
@@ -236,7 +214,7 @@ export function SettingsClient() {
                   type="button"
                   onClick={handleSignOut}
                   data-testid="settings-signout-btn"
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full bg-[#3B2E9F] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#2F2483] sm:text-sm"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/30 bg-[#3B2E9F] px-4 text-xs font-bold text-white transition-colors hover:bg-[#2F2483] sm:text-sm"
                 >
                   <LogOut className="h-4 w-4" aria-hidden="true" />
                   <span>{t('signOutButton')}</span>
