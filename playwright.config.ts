@@ -24,5 +24,9 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
+    env: {
+      ...process.env,
+      CODEKUB_DEV_AUTH: 'true',
+    },
   },
 });
