@@ -27,10 +27,25 @@ import {
   type StreakState,
   type StreakUpdateResult,
 } from '@/lib/game/streak';
+import type { NotificationPrefs, UserSnapshot } from '@/lib/server/gameRepository';
 
 export type LearningGoal = 'build-shop' | 'career-switch' | 'fun-hobby';
 export type CodingExperience = 'none' | 'little' | 'some';
 export type DifficultyVote = 'easy' | 'just-right' | 'hard';
+export type SyncStatus = 'idle' | 'syncing' | 'offline_queued' | 'synced';
+
+export interface AuthenticatedUserSummary {
+  id: string;
+  email: string;
+  displayName: string;
+}
+
+export const CLIENT_DEFAULT_NOTIFICATION_PREFS: NotificationPrefs = {
+  enabled: false,
+  channel: 'email',
+  time: '19:00',
+  maxPerDay: 1,
+};
 
 export interface GuestProfile {
   avatarId: string;
@@ -83,6 +98,12 @@ export interface CompleteLessonOutcome {
 
 interface GameStoreState {
   hasHydrated: boolean;
+  authUser: AuthenticatedUserSummary | null;
+  mergedForUserId: string | null;
+  syncStatus: SyncStatus;
+  notificationPrefs: NotificationPrefs;
+  leaderboardOptOut: boolean;
+  signupPromptDismissed: boolean;
   xp: number;
   coins: number;
   streak: StreakState;
@@ -98,6 +119,20 @@ interface GameStoreState {
   soundEnabled: boolean;
 
   setHasHydrated: (value: boolean) => void;
+  setSyncStatus: (status: SyncStatus) => void;
+  hydrateFromServerSnapshot: (snapshot: UserSnapshot) => void;
+  clearAuthUser: () => void;
+  markMergedForUser: (userId: string) => void;
+  dismissSignupPrompt: () => void;
+  updateAccountSettingsLocal: (patch: {
+    displayName?: string;
+    avatarId?: string;
+    goal?: LearningGoal | null;
+    dailyMinutes?: number;
+    experience?: CodingExperience | null;
+    notificationPrefs?: NotificationPrefs;
+    leaderboardOptOut?: boolean;
+  }) => void;
   recordAttempt: (lessonId: string) => void;
   spendCoins: (amount: number) => boolean;
   completeLesson: (payload: CompleteLessonPayload) => CompleteLessonOutcome;
@@ -127,6 +162,12 @@ function detectBrowserTimeZone(): string {
 
 function createInitialState() {
   return {
+    authUser: null as AuthenticatedUserSummary | null,
+    mergedForUserId: null as string | null,
+    syncStatus: 'idle' as SyncStatus,
+    notificationPrefs: { ...CLIENT_DEFAULT_NOTIFICATION_PREFS },
+    leaderboardOptOut: false,
+    signupPromptDismissed: false,
     xp: 0,
     coins: STARTING_GUEST_COINS,
     streak: {
@@ -216,6 +257,107 @@ export const useGameStore = create<GameStoreState>()(
       ...createInitialState(),
 
       setHasHydrated: (value) => set({ hasHydrated: value }),
+
+      setSyncStatus: (status) => set({ syncStatus: status }),
+
+      hydrateFromServerSnapshot: (snapshot) => {
+        set((state) => {
+          const nextProgress: Record<string, LessonProgressRecord> = {};
+          for (const [lessonId, rec] of Object.entries(snapshot.progress)) {
+            nextProgress[lessonId] = {
+              status: rec.status,
+              attempts: rec.attempts,
+              hintsUsed: rec.hintsUsed,
+              stars: rec.stars,
+              completedAt: rec.completedAt,
+            };
+          }
+
+          const nextBossProjects: Record<string, BossProjectRecord> = { ...state.bossProjects };
+          for (const [lessonId, proj] of Object.entries(snapshot.projects)) {
+            const worldNum = Number(proj.worldId.replace('world-', '')) || 0;
+            nextBossProjects[lessonId] = {
+              lessonId: proj.lessonId,
+              world: worldNum,
+              title: proj.title,
+              files: proj.files,
+              updatedAt: proj.updatedAt,
+            };
+          }
+
+          const goal =
+            snapshot.user.goal === 'build-shop' ||
+            snapshot.user.goal === 'career-switch' ||
+            snapshot.user.goal === 'fun-hobby'
+              ? snapshot.user.goal
+              : null;
+
+          const experience =
+            snapshot.user.experience === 'none' ||
+            snapshot.user.experience === 'little' ||
+            snapshot.user.experience === 'some'
+              ? snapshot.user.experience
+              : null;
+
+          return {
+            authUser: {
+              id: snapshot.user.id,
+              email: snapshot.user.email,
+              displayName: snapshot.user.displayName,
+            },
+            xp: snapshot.user.xp,
+            coins: snapshot.user.coins,
+            timezone: snapshot.user.timezone || state.timezone,
+            notificationPrefs: snapshot.user.notificationPrefs,
+            leaderboardOptOut: snapshot.user.leaderboardOptOut,
+            streak: {
+              current: snapshot.streak.current,
+              longest: snapshot.streak.longest,
+              lastActiveDate: snapshot.streak.lastActiveDate,
+              freezes: snapshot.streak.freezes,
+              claimedMilestones: snapshot.streak.milestonesClaimed,
+            },
+            profile: {
+              avatarId: snapshot.user.avatar || state.profile.avatarId,
+              goal,
+              dailyMinutes: snapshot.user.dailyMinutes || 10,
+              experience,
+              onboardingCompleted: snapshot.user.onboardingCompleted,
+            },
+            lessonProgress: nextProgress,
+            earnedBadges: snapshot.earnedBadges,
+            bossProjects: nextBossProjects,
+          };
+        });
+      },
+
+      clearAuthUser: () => set({ authUser: null, syncStatus: 'idle' }),
+
+      markMergedForUser: (userId) => set({ mergedForUserId: userId }),
+
+      dismissSignupPrompt: () => set({ signupPromptDismissed: true }),
+
+      updateAccountSettingsLocal: (patch) => {
+        set((state) => ({
+          authUser:
+            state.authUser && patch.displayName
+              ? { ...state.authUser, displayName: patch.displayName }
+              : state.authUser,
+          notificationPrefs: patch.notificationPrefs ?? state.notificationPrefs,
+          leaderboardOptOut:
+            patch.leaderboardOptOut !== undefined
+              ? patch.leaderboardOptOut
+              : state.leaderboardOptOut,
+          profile: {
+            ...state.profile,
+            avatarId: patch.avatarId ?? state.profile.avatarId,
+            goal: patch.goal !== undefined ? patch.goal : state.profile.goal,
+            dailyMinutes: patch.dailyMinutes ?? state.profile.dailyMinutes,
+            experience:
+              patch.experience !== undefined ? patch.experience : state.profile.experience,
+          },
+        }));
+      },
 
       recordAttempt: (lessonId) => {
         set((state) => {
@@ -461,6 +603,10 @@ export const useGameStore = create<GameStoreState>()(
       name: 'codekub-guest-game-v1',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
+        mergedForUserId: state.mergedForUserId,
+        notificationPrefs: state.notificationPrefs,
+        leaderboardOptOut: state.leaderboardOptOut,
+        signupPromptDismissed: state.signupPromptDismissed,
         xp: state.xp,
         coins: state.coins,
         streak: state.streak,

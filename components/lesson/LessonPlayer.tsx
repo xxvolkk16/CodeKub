@@ -20,6 +20,7 @@ import { BadgeToast } from '@/components/game/BadgeToast';
 import { GameTopBar } from '@/components/game/GameTopBar';
 import { OnboardingModal } from '@/components/game/OnboardingModal';
 import { RewardModal } from '@/components/game/RewardModal';
+import { SignupPromptModal } from '@/components/game/SignupPromptModal';
 import { StrugglePrompt } from '@/components/game/StrugglePrompt';
 import { BlocksChallenge } from '@/components/lesson/BlocksChallenge';
 import { BugHuntChallenge } from '@/components/lesson/BugHuntChallenge';
@@ -49,6 +50,7 @@ import {
 } from '@/lib/lesson/autosave';
 import type { RuntimeConsoleEntry, RuntimeErrorInfo } from '@/lib/runtime/iframeRunner';
 import { useGameStore, type CompleteLessonOutcome } from '@/lib/store/gameStore';
+import { sendOrQueueSyncAction } from '@/lib/store/syncQueue';
 import {
   evaluateBlocksOrder,
   evaluateFillAnswers,
@@ -90,6 +92,14 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const tActions = useTranslations('lesson.actions');
 
   const hasHydrated = useGameStore((s) => s.hasHydrated);
+  const authUser = useGameStore((s) => s.authUser);
+  const signupPromptDismissed = useGameStore((s) => s.signupPromptDismissed);
+  const dismissSignupPrompt = useGameStore((s) => s.dismissSignupPrompt);
+  const hydrateFromServerSnapshot = useGameStore((s) => s.hydrateFromServerSnapshot);
+  const setSyncStatus = useGameStore((s) => s.setSyncStatus);
+  const completedLessonsCount = useGameStore(
+    (s) => Object.values(s.lessonProgress).filter((p) => p.status === 'completed').length,
+  );
   const coins = useGameStore((s) => s.coins);
   const soundEnabled = useGameStore((s) => s.soundEnabled);
   const onboardingCompleted = useGameStore((s) => s.profile.onboardingCompleted);
@@ -137,6 +147,8 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const [completionOutcome, setCompletionOutcome] = useState<CompleteLessonOutcome | null>(null);
   const [rewardOpen, setRewardOpen] = useState<boolean>(false);
   const [onboardingOpen, setOnboardingOpen] = useState<boolean>(false);
+  const [signupPromptOpen, setSignupPromptOpen] = useState<boolean>(false);
+  const [pendingNavHref, setPendingNavHref] = useState<string | null>(null);
   const [isReviewMode, setIsReviewMode] = useState<boolean>(false);
 
   const hydratedRef = useRef<boolean>(false);
@@ -277,7 +289,15 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   })();
 
   const finalizeLessonPass = useCallback(
-    (nextAttempts: number, passedFiles?: Record<string, string>) => {
+    (
+      nextAttempts: number,
+      passedFiles?: Record<string, string>,
+      verification?: {
+        selectedOptionId?: string;
+        blocksOrder?: string[];
+        fillAnswers?: Record<string, string>;
+      },
+    ) => {
       const outcome = completeLesson({
         lesson,
         allLessons,
@@ -290,8 +310,40 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       setStruggleOpen(false);
       playGameSound(lesson.type === 'boss' ? 'bossDefeat' : 'pass', soundEnabled);
       setFeedbackStatus('passed');
+
+      // Background authoritative sync with retry queue when authenticated (NX-05, NX-08)
+      if (useGameStore.getState().authUser) {
+        setSyncStatus('syncing');
+        void sendOrQueueSyncAction({
+          type: 'complete',
+          lessonId: lesson.id,
+          payload: {
+            attempts: nextAttempts,
+            hintsUsed: hintLevel,
+            code: passedFiles,
+            selectedOptionId: verification?.selectedOptionId,
+            blocksOrder: verification?.blocksOrder,
+            fillAnswers: verification?.fillAnswers,
+          },
+        }).then((res) => {
+          if (res.ok && res.snapshot) {
+            hydrateFromServerSnapshot(res.snapshot);
+            setSyncStatus('synced');
+          } else if (res.networkError) {
+            setSyncStatus('offline_queued');
+          }
+        });
+      }
     },
-    [completeLesson, lesson, allLessons, hintLevel, soundEnabled],
+    [
+      completeLesson,
+      lesson,
+      allLessons,
+      hintLevel,
+      soundEnabled,
+      hydrateFromServerSnapshot,
+      setSyncStatus,
+    ],
   );
 
   const registerFailure = useCallback(
@@ -364,6 +416,17 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setAttemptsInSession(nextAttempts);
     recordAttempt(lesson.id);
 
+    if (useGameStore.getState().authUser) {
+      void sendOrQueueSyncAction({
+        type: 'attempt',
+        lessonId: lesson.id,
+        payload: {
+          code: isCodeType ? files : undefined,
+          hintsUsed: hintLevel,
+        },
+      });
+    }
+
     if (isCodeType) {
       setIsChecking(true);
       setTestRunNonce((prev) => prev + 1);
@@ -375,7 +438,9 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       setTestResults(evaluated.results);
       setRetryMessage(evaluated.feedback);
       if (evaluated.passed) {
-        finalizeLessonPass(nextAttempts);
+        finalizeLessonPass(nextAttempts, undefined, {
+          selectedOptionId: selectedOptionId ?? undefined,
+        });
       } else {
         registerFailure(false);
       }
@@ -387,7 +452,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       setTestResults(evaluated.results);
       setRetryMessage(evaluated.feedback);
       if (evaluated.passed) {
-        finalizeLessonPass(nextAttempts);
+        finalizeLessonPass(nextAttempts, undefined, { blocksOrder });
       } else {
         registerFailure(false);
       }
@@ -399,7 +464,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
       setTestResults(evaluated.results);
       setRetryMessage(evaluated.feedback);
       if (evaluated.passed) {
-        finalizeLessonPass(nextAttempts);
+        finalizeLessonPass(nextAttempts, undefined, { fillAnswers });
       } else {
         registerFailure(false);
       }
@@ -427,6 +492,22 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setHintLevel(level);
     setStruggleOpen(false);
     setLastInteractionAt(Date.now());
+
+    if (useGameStore.getState().authUser) {
+      setSyncStatus('syncing');
+      void sendOrQueueSyncAction({
+        type: 'hint',
+        lessonId: lesson.id,
+        level,
+      }).then((res) => {
+        if (res.ok && res.snapshot) {
+          hydrateFromServerSnapshot(res.snapshot);
+          setSyncStatus('synced');
+        } else if (res.networkError) {
+          setSyncStatus('offline_queued');
+        }
+      });
+    }
   };
 
   const handleApplySolution = () => {
@@ -474,6 +555,17 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
         ? lesson.boss.hitLine
         : lesson.boss.taunt
     : null;
+  const handleNavigateAfterReward = (targetHref: string) => {
+    setRewardOpen(false);
+    // Gently prompt Guests to save progress after completing 3 lessons (never blocking)
+    if (!authUser && !signupPromptDismissed && completedLessonsCount >= 3) {
+      setPendingNavHref(targetHref);
+      setSignupPromptOpen(true);
+      return;
+    }
+    router.push(targetHref);
+  };
+
   const needsOnboardingAfterReward = lesson.id === 'w0-l1' && !onboardingCompleted;
 
   return (
@@ -962,17 +1054,20 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
           setRewardOpen(false);
           setOnboardingOpen(true);
         }}
-        onGoToMap={() => {
-          setRewardOpen(false);
-          router.push('/map');
-        }}
-        onGoToNextLesson={() => {
-          setRewardOpen(false);
-          if (nextLesson) {
-            router.push(`/lesson/${nextLesson.id}`);
-          } else {
-            router.push('/map');
-          }
+        onGoToMap={() => handleNavigateAfterReward('/map')}
+        onGoToNextLesson={() =>
+          handleNavigateAfterReward(nextLesson ? `/lesson/${nextLesson.id}` : '/map')
+        }
+      />
+
+      {/* Friendly Signup Prompt after 3 completed lessons as Guest */}
+      <SignupPromptModal
+        open={signupPromptOpen}
+        completedCount={completedLessonsCount}
+        onDismiss={() => {
+          dismissSignupPrompt();
+          setSignupPromptOpen(false);
+          router.push(pendingNavHref ?? '/map');
         }}
       />
 

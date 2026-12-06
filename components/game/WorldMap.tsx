@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Check, Crown, Lock, Play, Sparkles, Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { BadgeToast } from '@/components/game/BadgeToast';
@@ -24,6 +25,7 @@ import { BADGE_DEFINITIONS } from '@/lib/game/badges';
 import { getAvatarById, getWorldMeta, WORLD_METADATA } from '@/lib/game/level';
 import { getDueReviews, type ReviewItem } from '@/lib/game/spacedRepetition';
 import { shouldShowWelcomeBack } from '@/lib/game/streak';
+import type { LeaderboardRow } from '@/lib/server/gameRepository';
 import { useGameStore } from '@/lib/store/gameStore';
 import { cn } from '@/lib/utils';
 
@@ -66,11 +68,23 @@ export function WorldMap({ lessons }: WorldMapProps) {
   const t = useTranslations('game.map');
   const xp = useGameStore((s) => s.xp);
   const avatarId = useGameStore((s) => s.profile.avatarId);
+  const authUser = useGameStore((s) => s.authUser);
+  const leaderboardOptOut = useGameStore((s) => s.leaderboardOptOut);
   const lessonProgress = useGameStore((s) => s.lessonProgress);
   const earnedBadges = useGameStore((s) => s.earnedBadges);
   const reviewQueue = useGameStore((s) => s.reviewQueue);
   const streak = useGameStore((s) => s.streak);
   const timezone = useGameStore((s) => s.timezone);
+
+  const { data: leaderboardData } = useQuery<{ scope: string; rows: LeaderboardRow[] }>({
+    queryKey: ['leaderboard', 'weekly'],
+    queryFn: async () => {
+      const res = await fetch('/api/leaderboard?scope=weekly');
+      if (!res.ok) return { scope: 'weekly', rows: [] };
+      return (await res.json()) as { scope: string; rows: LeaderboardRow[] };
+    },
+    staleTime: 60_000,
+  });
 
   const [reviewOpen, setReviewOpen] = useState(false);
   // Single-select world override: null always defaults to the latest active world
@@ -177,13 +191,31 @@ export function WorldMap({ lessons }: WorldMapProps) {
 
   const earnedSet = useMemo(() => new Set(earnedBadges), [earnedBadges]);
 
+  const hasLiveLeaderboard = (leaderboardData?.rows?.length ?? 0) > 0;
+
   const leagueRows = useMemo(() => {
-    const combined: LeagueEntry[] = [
-      ...PRACTICE_LEAGUE_PEERS,
-      { id: 'you', name: t('leagueYou'), emoji: avatar.emoji, xp, isUser: true },
-    ];
+    const remoteRows = leaderboardData?.rows ?? [];
+    if (remoteRows.length > 0) {
+      const mapped: LeagueEntry[] = remoteRows.slice(0, 5).map((row) => ({
+        id: row.userId,
+        name:
+          row.userId === authUser?.id ? `${row.displayName} (${t('leagueYou')})` : row.displayName,
+        emoji: getAvatarById(row.avatar).emoji,
+        xp: row.xp,
+        isUser: row.userId === authUser?.id,
+      }));
+      if (!leaderboardOptOut && !authUser) {
+        mapped.push({ id: 'you', name: t('leagueYou'), emoji: avatar.emoji, xp, isUser: true });
+      }
+      return mapped.sort((a, b) => b.xp - a.xp).slice(0, 5);
+    }
+
+    const combined: LeagueEntry[] = [...PRACTICE_LEAGUE_PEERS];
+    if (!leaderboardOptOut) {
+      combined.push({ id: 'you', name: t('leagueYou'), emoji: avatar.emoji, xp, isUser: true });
+    }
     return combined.sort((a, b) => b.xp - a.xp);
-  }, [avatar.emoji, t, xp]);
+  }, [authUser, avatar.emoji, leaderboardData?.rows, leaderboardOptOut, t, xp]);
 
   const getWorldState = (worldNum: number) => {
     const worldLessons = lessonsByWorld.get(worldNum) ?? [];
@@ -627,8 +659,19 @@ export function WorldMap({ lessons }: WorldMapProps) {
           <section className="border-border/80 bg-surface rounded-[20px] border p-4 shadow-sm">
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <h2 className="text-foreground text-base font-extrabold">{t('leagueTitle')}</h2>
-              <Badge variant="neutral">{t('leaguePracticeTag')}</Badge>
+              <Badge variant="neutral">
+                {hasLiveLeaderboard ? t('leagueLiveTag') : t('leaguePracticeTag')}
+              </Badge>
             </div>
+
+            {leaderboardOptOut && (
+              <p
+                data-testid="leaderboard-optout-note"
+                className="bg-background text-muted-foreground mb-2 rounded-[10px] px-2.5 py-1.5 text-[11px] leading-snug"
+              >
+                {t('leagueOptedOutNote')}
+              </p>
+            )}
 
             <ol className="space-y-1">
               {leagueRows.map((entry, idx) => (

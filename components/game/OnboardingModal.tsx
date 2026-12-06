@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { AVATAR_OPTIONS } from '@/lib/game/level';
 import { useGameStore, type CodingExperience, type LearningGoal } from '@/lib/store/gameStore';
+import { sendOrQueueSyncAction } from '@/lib/store/syncQueue';
 import { cn } from '@/lib/utils';
 
 export interface OnboardingModalProps {
@@ -28,11 +29,29 @@ export function OnboardingModal({ open, onDone }: OnboardingModalProps) {
 
   const handleSave = () => {
     saveOnboarding({ goal, dailyMinutes, experience, avatarId });
+    if (useGameStore.getState().authUser) {
+      void sendOrQueueSyncAction({
+        type: 'profile',
+        payload: {
+          goal,
+          dailyMinutes,
+          experience,
+          avatar: avatarId,
+          onboardingCompleted: true,
+        },
+      });
+    }
     onDone();
   };
 
   const handleSkip = () => {
     skipOnboarding();
+    if (useGameStore.getState().authUser) {
+      void sendOrQueueSyncAction({
+        type: 'profile',
+        payload: { onboardingCompleted: true },
+      });
+    }
     onDone();
   };
 

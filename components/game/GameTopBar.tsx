@@ -2,7 +2,17 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowLeft, Coins, Flame, Shield, Volume2, VolumeX, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  CloudOff,
+  Coins,
+  Flame,
+  LogIn,
+  Shield,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { NongBitMascot } from '@/components/ui/pixel-mascot';
@@ -33,6 +43,8 @@ export function GameTopBar({
   const coins = useGameStore((s) => s.coins);
   const streak = useGameStore((s) => s.streak);
   const avatarId = useGameStore((s) => s.profile.avatarId);
+  const authUser = useGameStore((s) => s.authUser);
+  const syncStatus = useGameStore((s) => s.syncStatus);
   const soundEnabled = useGameStore((s) => s.soundEnabled);
   const toggleSound = useGameStore((s) => s.toggleSound);
   const buyStreakFreeze = useGameStore((s) => s.buyStreakFreeze);
@@ -258,14 +270,52 @@ export function GameTopBar({
             <span aria-hidden="true">{coins}</span>
           </div>
 
-          {/* Circular Avatar */}
-          <div
-            role="img"
-            aria-label={avatar.labelTh}
-            className="border-border bg-primary-soft/60 hidden h-9 w-9 items-center justify-center rounded-full border text-lg sm:flex"
-          >
-            <span aria-hidden="true">{avatar.emoji}</span>
-          </div>
+          {/* Offline queued subtle indicator */}
+          {authUser && syncStatus === 'offline_queued' && (
+            <span
+              title={t('offlineQueuedLabel')}
+              aria-label={t('offlineQueuedLabel')}
+              className="text-warning-ink hidden items-center sm:inline-flex"
+            >
+              <CloudOff className="h-4 w-4" aria-hidden="true" />
+            </span>
+          )}
+
+          {/* Account / Login / Settings link */}
+          {authUser ? (
+            <Link
+              href="/settings"
+              data-testid="topbar-account-link"
+              aria-label={t('settingsAria')}
+              className="border-border bg-primary-soft/60 hover:bg-primary-soft text-foreground inline-flex min-h-[44px] items-center gap-2 rounded-full border px-2.5 transition-colors"
+            >
+              <span aria-hidden="true" className="text-lg">
+                {avatar.emoji}
+              </span>
+              <span className="hidden max-w-[104px] truncate text-xs font-bold lg:inline">
+                {authUser.displayName}
+              </span>
+            </Link>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link
+                href="/settings"
+                data-testid="topbar-avatar-settings-link"
+                aria-label={t('settingsAria')}
+                className="border-border bg-primary-soft/60 hover:bg-primary-soft hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-full border text-lg transition-colors sm:inline-flex"
+              >
+                <span aria-hidden="true">{avatar.emoji}</span>
+              </Link>
+              <Link
+                href="/login"
+                data-testid="topbar-login-link"
+                className="border-primary/30 bg-primary-soft/70 text-primary-ink hover:bg-primary-soft inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-colors sm:text-sm"
+              >
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                <span>{t('loginButton')}</span>
+              </Link>
+            </div>
+          )}
 
           {/* Compact sound button */}
           <button
