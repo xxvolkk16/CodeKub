@@ -20,6 +20,7 @@ import {
   Store,
   Target,
   User,
+  X,
 } from 'lucide-react';
 import { signOut } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
@@ -61,6 +62,8 @@ export function SettingsClient() {
 
   const [saving, setSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState<'saved' | 'queued' | null>(null);
+  const [signOutModalOpen, setSignOutModalOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
     setDisplayName(authUser?.displayName ?? '');
@@ -135,7 +138,19 @@ export function SettingsClient() {
     setSaving(false);
   };
 
-  const handleSignOut = async () => {
+  useEffect(() => {
+    if (!signOutModalOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !signingOut) {
+        setSignOutModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [signOutModalOpen, signingOut]);
+
+  const handleConfirmSignOut = async () => {
+    setSigningOut(true);
     clearSyncQueue();
     clearAuthUser();
     await signOut({ callbackUrl: '/map' });
@@ -212,7 +227,7 @@ export function SettingsClient() {
               {authUser && (
                 <button
                   type="button"
-                  onClick={handleSignOut}
+                  onClick={() => setSignOutModalOpen(true)}
                   data-testid="settings-signout-btn"
                   className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-white/30 bg-[#3B2E9F] px-4 text-xs font-bold text-white transition-colors hover:bg-[#2F2483] sm:text-sm"
                 >
@@ -626,6 +641,77 @@ export function SettingsClient() {
           </Button>
         </div>
       </footer>
+
+      {/* Sign Out Confirmation Popup */}
+      {signOutModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="signout-modal-title"
+          data-testid="signout-confirm-modal"
+          onClick={() => {
+            if (!signingOut) setSignOutModalOpen(false);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="border-border bg-surface relative w-full max-w-md rounded-[24px] border-2 p-6 shadow-2xl"
+          >
+            <button
+              type="button"
+              disabled={signingOut}
+              onClick={() => setSignOutModalOpen(false)}
+              aria-label={t('signOutCloseAria')}
+              className="text-muted-foreground hover:bg-surface-muted absolute top-3 right-3 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full transition-colors"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <div className="flex flex-col items-center text-center">
+              <div className="bg-primary-soft ring-primary/20 flex h-16 w-16 items-center justify-center rounded-full p-2 ring-4">
+                <NongBitMascot className="h-12 w-12" mood="happy" />
+              </div>
+
+              <h2
+                id="signout-modal-title"
+                className="text-foreground mt-4 text-xl font-extrabold tracking-tight"
+              >
+                {t('signOutModalTitle')}
+              </h2>
+
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                {t('signOutModalDesc')}
+              </p>
+
+              <div className="mt-6 grid w-full grid-cols-2 gap-3">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="default"
+                  disabled={signingOut}
+                  onClick={() => setSignOutModalOpen(false)}
+                  data-testid="signout-cancel-btn"
+                  className="rounded-[14px]"
+                >
+                  {t('signOutCancel')}
+                </Button>
+
+                <button
+                  type="button"
+                  disabled={signingOut}
+                  onClick={handleConfirmSignOut}
+                  data-testid="signout-confirm-btn"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-[#B83B28] px-4 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#9E3120] disabled:opacity-60"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  <span>{signingOut ? t('signOutLoading') : t('signOutConfirm')}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -118,5 +118,18 @@ test.describe('Phase 3: Auth, Guest Merge, Persistence & Settings', () => {
     });
     await expect(page.getByTestId('settings-notif-enabled')).toBeChecked();
     await expect(page.getByTestId('settings-leaderboard-optout')).toBeChecked();
+
+    // 7. Sign out opens confirmation popup -> cancel keeps session -> confirm signs out to /map
+    await page.getByTestId('settings-signout-btn').click();
+    await expect(page.getByTestId('signout-confirm-modal')).toBeVisible();
+    await page.getByTestId('signout-cancel-btn').click();
+    await expect(page.getByTestId('signout-confirm-modal')).toBeHidden();
+    await expect(page).toHaveURL(/\/settings$/);
+
+    await page.getByTestId('settings-signout-btn').click();
+    await expect(page.getByTestId('signout-confirm-modal')).toBeVisible();
+    await page.getByTestId('signout-confirm-btn').click();
+    await expect(page).toHaveURL(/\/map$/, { timeout: 10_000 });
+    await expect(page.getByTestId('topbar-login-link')).toBeVisible({ timeout: 10_000 });
   });
 });
