@@ -17,7 +17,7 @@ describe('Guest -> Account Merge & Rate Limiting (Phase 3)', () => {
           stars: 3,
           completedAt: '2026-12-06T08:00:00Z',
         },
-        'w1-l5': {
+        'w1-l13': {
           status: 'completed' as const,
           attempts: 2,
           hintsUsed: 0,
@@ -41,8 +41,8 @@ describe('Guest -> Account Merge & Rate Limiting (Phase 3)', () => {
       },
       timezone: 'Asia/Bangkok',
       bossProjects: {
-        'w1-l5': {
-          lessonId: 'w1-l5',
+        'w1-l13': {
+          lessonId: 'w1-l13',
           world: 1,
           title: 'ร้านขนมป้าแดง',
           files: { 'index.html': '<h1>ร้านขนมป้าแดง</h1>' },
@@ -60,7 +60,9 @@ describe('Guest -> Account Merge & Rate Limiting (Phase 3)', () => {
     expect(firstMerge.snapshot.user.goal).toBe('build-shop');
     expect(firstMerge.snapshot.user.onboardingCompleted).toBe(true);
     expect(firstMerge.snapshot.streak.current).toBe(2);
-    expect(firstMerge.snapshot.projects['w1-l5']?.files['index.html']).toBe('<h1>ร้านขนมป้าแดง</h1>');
+    expect(firstMerge.snapshot.projects['w1-l13']?.files['index.html']).toBe(
+      '<h1>ร้านขนมป้าแดง</h1>',
+    );
     expect(firstMerge.snapshot.earnedBadges).toContain('first-code');
     expect(firstMerge.snapshot.earnedBadges).toContain('world-1-boss');
 

@@ -669,84 +669,3267 @@
     "id": "w1-l5",
     "world": 1,
     "order": 5,
-    "title": "Boss: เจ้าบั๊กไร้ป้าย",
-    "type": "boss",
+    "title": "ป้ายใหญ่ที่สุดในถนน (h1–h3)",
+    "type": "code",
+    "runtime": "html",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "html.heading",
+      "html.hierarchy"
+    ],
+    "story": {
+      "npc": "auntie_kanom",
+      "lines": [
+        "ป้าอยากติดทั้งป้ายชื่อร้าน หัวข้อเมนู และชื่อหมวดขนมให้เรียงลำดับชัดเจน",
+        "ช่วยใช้แท็ก <h1>, <h2> และ <h3> จัดขนาดหัวข้อให้ลูกค้าอ่านง่ายทีนะ"
+      ]
+    },
+    "analogy": "<h1> เหมือนป้ายชื่อร้านใหญ่สุด <h2> เหมือนป้ายหมวดสินค้า และ <h3> เหมือนป้ายชั้นวาง",
+    "instructions": "สร้างหัวข้อ <h1>ร้านขนมป้าแดง</h1>, <h2>เมนูแนะนำ</h2> และ <h3>ขนมไทยโบราณ</h3> ให้ครบทั้ง 3 ระดับ",
+    "starterCode": {
+      "index.html": "ร้านขนมป้าแดง\nเมนูแนะนำ\nขนมไทยโบราณ"
+    },
+    "solution": {
+      "index.html": "<h1>ร้านขนมป้าแดง</h1>\n<h2>เมนูแนะนำ</h2>\n<h3>ขนมไทยโบราณ</h3>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "<h1> คือหัวข้อใหญ่ที่สุด ใช้สำหรับชื่อร้านหลักของหน้าเว็บ"
+      },
+      {
+        "line": 2,
+        "text": "<h2> คือหัวข้อรอง ใช้แบ่งหมวดหมู่สำคัญอย่าง เมนูแนะนำ"
+      },
+      {
+        "line": 3,
+        "text": "<h3> คือหัวข้อย่อยลงมา ใช้บอกหมวดย่อยใต้ <h2>"
+      }
+    ],
+    "tests": [
+      {
+        "name": "มีหัวข้อ <h1> ร้านขนมป้าแดง",
+        "assert": "dom.count('h1') === 1 && dom.text('h1').trim() === 'ร้านขนมป้าแดง'",
+        "failMessage": "ลองครอบคำว่า ร้านขนมป้าแดง ด้วยแท็ก <h1> และ </h1> นะ"
+      },
+      {
+        "name": "มีหัวข้อรอง <h2> เมนูแนะนำ",
+        "assert": "dom.count('h2') === 1 && dom.text('h2').trim() === 'เมนูแนะนำ'",
+        "failMessage": "ลองครอบคำว่า เมนูแนะนำ ด้วยแท็ก <h2> และ </h2> นะ"
+      },
+      {
+        "name": "มีหัวข้อย่อย <h3> ขนมไทยโบราณ",
+        "assert": "dom.count('h3') === 1 && dom.text('h3').trim() === 'ขนมไทยโบราณ'",
+        "failMessage": "ลองครอบคำว่า ขนมไทยโบราณ ด้วยแท็ก <h3> และ </h3> นะ"
+      }
+    ],
+    "hints": [
+      "HTML มีแท็กหัวข้อตั้งแต่ h1 (ใหญ่สุด) ไล่ลงไปถึง h6 (เล็กสุด)",
+      "ครอบบรรทัด 1 ด้วย <h1>...</h1> บรรทัด 2 ด้วย <h2>...</h2> และบรรทัด 3 ด้วย <h3>...</h3>"
+    ],
+    "snippets": [
+      {
+        "label": "<h1></h1>",
+        "code": "<h1></h1>"
+      },
+      {
+        "label": "<h2></h2>",
+        "code": "<h2></h2>"
+      },
+      {
+        "label": "<h3></h3>",
+        "code": "<h3></h3>"
+      }
+    ],
+    "recap": "ใช้ <h1> ถึง <h6> เรียงลำดับความสำคัญของหัวข้อจากใหญ่ไปเล็กเพื่อให้หน้าเว็บอ่านง่าย",
+    "realWorld": "หน้าบทความข่าวหรือร้านค้าออนไลน์ใช้ h1 สำหรับชื่อหลัก และ h2–h3 แบ่งหัวข้อย่อยเพื่อให้ Google เข้าใจ",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w1-l6",
+    "world": 1,
+    "order": 6,
+    "title": "เน้นคำสำคัญให้น่ากิน (strong & em)",
+    "type": "code",
+    "runtime": "html",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "html.text-formatting"
+    ],
+    "story": {
+      "npc": "auntie_kanom",
+      "lines": [
+        "ป้ายโปรโมชันหน้าร้านดูเรียบไปหน่อย ลูกค้ามองผ่านราคาเด็ดกับคำว่าทำสดใหม่หมดเลย",
+        "ช่วยเน้นคำว่า 20 บาท ให้ตัวหนา และคำว่า ทำสดใหม่ ให้ตัวเอียงทีนะ"
+      ]
+    },
+    "analogy": "<strong> เหมือนปากกาไฮไลต์เส้นหนาเน้นคำสำคัญ ส่วน <em> เหมือนการเอียงเสียงให้น่าสนใจ",
+    "instructions": "ครอบคำว่า 20 บาท ด้วย <strong> และครอบคำว่า ทำสดใหม่ ด้วย <em> ภายในย่อหน้า <p>",
+    "starterCode": {
+      "index.html": "<p>ขนมชั้นใบเตยราคา 20 บาท ทำสดใหม่ทุกเช้า</p>"
+    },
+    "solution": {
+      "index.html": "<p>ขนมชั้นใบเตยราคา <strong>20 บาท</strong> <em>ทำสดใหม่</em>ทุกเช้า</p>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "ใช้ <strong>20 บาท</strong> เพื่อเน้นข้อความสำคัญให้เป็นตัวหนา และ <em>ทำสดใหม่</em> เพื่อเน้นแบบตัวเอียง"
+      }
+    ],
+    "tests": [
+      {
+        "name": "เน้นคำว่า 20 บาท ด้วย <strong>",
+        "assert": "dom.count('strong') >= 1 && dom.text('strong').trim() === '20 บาท'",
+        "failMessage": "ลองครอบคำว่า 20 บาท ด้วยแท็ก <strong>20 บาท</strong> ดูนะ"
+      },
+      {
+        "name": "เน้นคำว่า ทำสดใหม่ ด้วย <em>",
+        "assert": "dom.count('em') >= 1 && dom.text('em').trim() === 'ทำสดใหม่'",
+        "failMessage": "ลองครอบคำว่า ทำสดใหม่ ด้วยแท็ก <em>ทำสดใหม่</em> ดูนะ"
+      }
+    ],
+    "hints": [
+      "แท็ก <strong> ทำให้ข้อความหนา ส่วน <em> ทำให้ข้อความเอียง",
+      "แก้ภายใน <p> เป็น <strong>20 บาท</strong> และ <em>ทำสดใหม่</em>"
+    ],
+    "snippets": [
+      {
+        "label": "<strong></strong>",
+        "code": "<strong></strong>"
+      },
+      {
+        "label": "<em></em>",
+        "code": "<em></em>"
+      }
+    ],
+    "recap": "ใช้ <strong> เพื่อเน้นคำสำคัญเป็นตัวหนา และใช้ <em> เพื่อเน้นน้ำเสียงเป็นตัวเอียง",
+    "realWorld": "ป้ายราคาโปรโมชันและคำเตือนสำคัญบนหน้าชำระเงินใช้ <strong> เพื่อดึงสายตาผู้ใช้ทันที",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w1-l7",
+    "world": 1,
+    "order": 7,
+    "title": "ทำปุ่มลิงก์พาไปหน้าร้าน (a & href)",
+    "type": "fill",
+    "runtime": "html",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "html.link",
+      "html.attributes"
+    ],
+    "story": {
+      "npc": "auntie_kanom",
+      "lines": [
+        "ลูกค้าถามหาช่องทางสั่งขนมทาง LINE ของป้าเยอะมากเลย",
+        "ช่วยเติมแท็กลิงก์ <a> พร้อม attribute href ให้คลิกไปที่ https://line.me ได้ทีนะ"
+      ]
+    },
+    "analogy": "แท็ก <a> เหมือนป้ายบอกทาง และ href คือพิกัดปลายทางที่จะพาคนคลิกไปถึง",
+    "instructions": "เติมชื่อแท็กและ attribute ให้ลิงก์พาไปยัง https://line.me ได้สมบูรณ์",
+    "solution": {
+      "index.html": "<a href=\"https://line.me\">สั่งขนมทาง LINE</a>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "ใช้แท็ก <a> (anchor) คู่กับ href=\"ปลายทาง\" เพื่อสร้างลิงก์ที่คลิกได้"
+      }
+    ],
+    "hints": [
+      "แท็กลิงก์สั้นมาก ย่อมาจากคำว่า anchor จึงใช้ตัวอักษร a ตัวเดียว",
+      "ช่องแรกใส่ a ช่องสองใส่ href และช่องสามใส่ a"
+    ],
+    "fill": {
+      "template": "<{{tag}} {{attr}}=\"https://line.me\">สั่งขนมทาง LINE</{{closeTag}}>",
+      "blanks": [
+        {
+          "id": "tag",
+          "placeholder": "ชื่อแท็กลิงก์ (1 ตัวอักษร)",
+          "answer": "a",
+          "failMessage": "แท็กลิงก์ใช้ตัวอักษรภาษาอังกฤษตัวเดียวคือ a"
+        },
+        {
+          "id": "attr",
+          "placeholder": "ชื่อ attribute ปลายทาง",
+          "answer": "href",
+          "failMessage": "attribute สำหรับบอกปลายทางลิงก์คือ href นะ"
+        },
+        {
+          "id": "closeTag",
+          "placeholder": "ชื่อแท็กปิด",
+          "answer": "a",
+          "failMessage": "แท็กปิดต้องใช้ชื่อเดียวกับแท็กเปิดคือ a"
+        }
+      ]
+    },
+    "recap": "แท็ก <a href=\"...\"> ใช้สร้างลิงก์เชื่อมไปยังหน้าอื่นหรือเว็บไซต์ภายนอก",
+    "realWorld": "เมนูนำทางด้านบนและปุ่มติดต่อร้านบนเว็บทุกแห่งสร้างด้วยแท็ก <a> ที่มี href",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w1-l8",
+    "world": 1,
+    "order": 8,
+    "title": "วางรูปขนมน่ากิน (img & alt)",
+    "type": "code",
+    "runtime": "html",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "html.image",
+      "html.attributes"
+    ],
+    "story": {
+      "npc": "auntie_kanom",
+      "lines": [
+        "ร้านขนมต้องมีรูปขนมโชว์ด้วยสิ ลูกค้าจะได้น้ำลายไหล!",
+        "แท็ก <img> พิเศษตรงที่ไม่ต้องมีแท็กปิด แค่ใส่ src บอกที่อยู่รูป และ alt อธิบายภาพ"
+      ]
+    },
+    "analogy": "<img> เหมือนกรอบรูปหน้าร้าน — src คือไฟล์รูปภาพ ส่วน alt คือป้ายบรรยายเผื่อรูปโหลดช้า",
+    "instructions": "เพิ่มแท็ก <img> ที่มี src=\"kanom.png\" และ alt=\"ขนมชั้นใบเตย\" ลงใต้หัวข้อ <h2>",
+    "starterCode": {
+      "index.html": "<h2>เมนูแนะนำวันนี้</h2>"
+    },
+    "solution": {
+      "index.html": "<h2>เมนูแนะนำวันนี้</h2>\n<img src=\"kanom.png\" alt=\"ขนมชั้นใบเตย\" />"
+    },
+    "solutionExplanation": [
+      {
+        "line": 2,
+        "text": "<img> เป็นแท็กเดี่ยวที่ไม่ต้องมีแท็กปิด โดย src บอกชื่อไฟล์รูป และ alt อธิบายภาพให้ทุกคนเข้าใจ"
+      }
+    ],
+    "tests": [
+      {
+        "name": "มีแท็กรูปภาพ <img> 1 รูป",
+        "assert": "dom.count('img') === 1",
+        "failMessage": "ยังไม่เจอแท็ก <img> เลย ลองเพิ่ม <img src=\"...\" alt=\"...\" /> ใต้ <h2> นะ"
+      },
+      {
+        "name": "ระบุ src เป็น kanom.png",
+        "assert": "dom.attr('img', 'src') === 'kanom.png'",
+        "failMessage": "ลองเช็ก attribute src ให้เป็น src=\"kanom.png\" เป๊ะ ๆ นะ"
+      },
+      {
+        "name": "มีคำอธิบายรูป alt เป็น ขนมชั้นใบเตย",
+        "assert": "dom.attr('img', 'alt') === 'ขนมชั้นใบเตย'",
+        "failMessage": "อย่าลืมใส่ alt=\"ขนมชั้นใบเตย\" เพื่อช่วยอธิบายภาพให้ครบนะ"
+      }
+    ],
+    "hints": [
+      "แท็ก <img> ไม่ต้องมี </img> แค่ใส่ attribute src และ alt ไว้ข้างในได้เลย",
+      "เพิ่มบรรทัด <img src=\"kanom.png\" alt=\"ขนมชั้นใบเตย\" /> ใต้บรรทัด <h2>"
+    ],
+    "snippets": [
+      {
+        "label": "<img src=\"\" alt=\"\" />",
+        "code": "<img src=\"kanom.png\" alt=\"ขนมชั้นใบเตย\" />"
+      }
+    ],
+    "recap": "<img> ใช้แสดงรูปภาพโดยต้องมี src บอกแหล่งรูป และ alt เพื่ออธิบายภาพและช่วยเรื่อง Accessibility",
+    "realWorld": "รูปสินค้าในเว็บอีคอมเมิร์ซทุกชิ้นใช้ <img> พร้อม alt เพื่อให้โปรแกรมอ่านหน้าจอและ Google เข้าใจภาพ",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w1-l9",
+    "world": 1,
+    "order": 9,
+    "title": "จัดรายการเมนูขนม (ul & li)",
+    "type": "code",
+    "runtime": "html",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "html.lists"
+    ],
+    "story": {
+      "npc": "auntie_kanom",
+      "lines": [
+        "เมนูขนมป้ามีหลายอย่าง ถ้าเขียนติดกันเป็นก้อนลูกค้าอ่านลำบากแย่เลย",
+        "ช่วยจัดเป็นรายการแบบมีจุดนำหน้าด้วย <ul> และ <li> ให้ครบ 3 เมนูหน่อยนะ"
+      ]
+    },
+    "analogy": "<ul> เหมือนกระดานรายการสินค้า และ <li> แต่ละอันคือเมนู 1 บรรทัดบนกระดาน",
+    "instructions": "สร้างรายการ <ul> ที่มี <li> ครบ 3 เมนู: ขนมชั้น, ทองหยอด และ ข้าวเหนียวมะม่วง",
+    "starterCode": {
+      "index.html": "<h2>เมนูขนมวันนี้</h2>\n<ul>\n  <li>ขนมชั้น</li>\n</ul>"
+    },
+    "solution": {
+      "index.html": "<h2>เมนูขนมวันนี้</h2>\n<ul>\n  <li>ขนมชั้น</li>\n  <li>ทองหยอด</li>\n  <li>ข้าวเหนียวมะม่วง</li>\n</ul>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 2,
+        "text": "<ul> คือกรอบของรายการแบบจุด (unordered list) ที่ไม่เน้นลำดับเลข"
+      },
+      {
+        "line": 4,
+        "text": "เพิ่ม <li>ทองหยอด</li> และ <li>ข้าวเหนียวมะม่วง</li> ไว้ด้านในระหว่าง <ul> กับ </ul>"
+      }
+    ],
+    "tests": [
+      {
+        "name": "มีรายการ <ul> 1 ชุด",
+        "assert": "dom.count('ul') === 1",
+        "failMessage": "เก็บแท็กเปิด <ul> และปิด </ul> ครอบรายการเมนูทั้งหมดไว้นะ"
+      },
+      {
+        "name": "มีเมนู <li> ครบ 3 รายการ",
+        "assert": "dom.count('ul li') === 3",
+        "failMessage": "ตอนนี้ยังเห็นเมนูไม่ครบ 3 ข้อ ลองเพิ่ม <li> อีก 2 บรรทัดข้างใน <ul> นะ"
+      },
+      {
+        "name": "มีเมนู ทองหยอด และ ข้าวเหนียวมะม่วง",
+        "assert": "dom.text('ul').includes('ทองหยอด') && dom.text('ul').includes('ข้าวเหนียวมะม่วง')",
+        "failMessage": "ลองเช็กชื่อเมนูใน <li> ให้มีทั้ง ทองหยอด และ ข้าวเหนียวมะม่วง ครบนะ"
+      }
+    ],
+    "hints": [
+      "แต่ละเมนูต้องอยู่ในแท็ก <li>...</li> และวางไว้ข้างใน <ul>...</ul>",
+      "เพิ่ม <li>ทองหยอด</li> และ <li>ข้าวเหนียวมะม่วง</li> ต่อจาก <li>ขนมชั้น</li>"
+    ],
+    "snippets": [
+      {
+        "label": "<li></li>",
+        "code": "<li></li>"
+      }
+    ],
+    "recap": "ใช้ <ul> ครอบรายการแบบจุด และใช้ <li> สำหรับแต่ละข้อภายในรายการ",
+    "realWorld": "รายการคุณสมบัติสินค้าในเว็บขายของและเมนูด้านข้างของเว็บแอปส่วนใหญ่ใช้ <ul> และ <li>",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w1-l10",
+    "world": 1,
+    "order": 10,
+    "title": "จัดอันดับเมนูขายดี (ol & li)",
+    "type": "blocks",
+    "runtime": "html",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "html.ordered-list"
+    ],
+    "story": {
+      "npc": "auntie_kanom",
+      "lines": [
+        "คราวนี้ป้าอยากจัดอันดับ 1–2 ขนมขายดีประจำสัปดาห์",
+        "รายการที่มีลำดับเลขใช้แท็ก <ol> แทน <ul> ลองประกอบบล็อกให้เรียบร้อยนะ"
+      ]
+    },
+    "analogy": "<ol> เหมือนป้ายอันดับ 1-2-3 ที่เบราว์เซอร์ช่วยใส่ตัวเลขนำหน้าให้อัตโนมัติ",
+    "instructions": "เรียงบล็อกแท็ก <ol> และ <li> ให้กลายเป็นรายการอันดับเมนูขายดี 2 อันดับ",
+    "solution": {
+      "index.html": "<ol>\n<li>ขนมชั้นใบเตย</li>\n<li>ข้าวเหนียวมะม่วง</li>\n</ol>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "เริ่มกรอบรายการแบบเรียงลำดับด้วย <ol> (ordered list)"
+      },
+      {
+        "line": 2,
+        "text": "วางรายการอันดับ 1 และอันดับ 2 ด้วย <li> ข้างใน"
+      },
+      {
+        "line": 4,
+        "text": "ปิดกรอบรายการด้วย </ol>"
+      }
+    ],
+    "hints": [
+      "เริ่มด้วยแท็กเปิด <ol> และจบด้วยแท็กปิด </ol> เสมอ",
+      "ลำดับคือ <ol> → ขนมชั้นใบเตย → ข้าวเหนียวมะม่วง → </ol>"
+    ],
+    "blocks": {
+      "items": [
+        {
+          "id": "open-ol",
+          "code": "<ol>",
+          "label": "เปิดรายการแบบมีเลขลำดับ"
+        },
+        {
+          "id": "rank-1",
+          "code": "<li>ขนมชั้นใบเตย</li>",
+          "label": "อันดับ 1 ขายดีสุด"
+        },
+        {
+          "id": "rank-2",
+          "code": "<li>ข้าวเหนียวมะม่วง</li>",
+          "label": "อันดับ 2 รองลงมา"
+        },
+        {
+          "id": "close-ol",
+          "code": "</ol>",
+          "label": "ปิดรายการลำดับ"
+        }
+      ],
+      "initialOrder": [
+        "rank-2",
+        "open-ol",
+        "close-ol",
+        "rank-1"
+      ],
+      "correctOrder": [
+        "open-ol",
+        "rank-1",
+        "rank-2",
+        "close-ol"
+      ],
+      "failMessage": "ลองวาง <ol> ไว้บนสุด ตามด้วย <li> ขนมชั้นใบเตย, <li> ข้าวเหนียวมะม่วง และปิดด้วย </ol> นะ"
+    },
+    "recap": "ใช้ <ol> เมื่อต้องการรายการที่มีเลขลำดับ 1, 2, 3 อัตโนมัติ เช่น ขั้นตอนวิธีทำหรืออันดับสินค้า",
+    "realWorld": "สูตรทำอาหารทีละขั้นและตารางอันดับเพลงฮิตในเว็บสตรีมมิงใช้ <ol> กับ <li>",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w1-l11",
+    "world": 1,
+    "order": 11,
+    "title": "แบ่งโซนร้านด้วยแท็ก Semantic",
+    "type": "code",
+    "runtime": "html",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "html.semantic"
+    ],
+    "story": {
+      "npc": "auntie_kanom",
+      "lines": [
+        "ร้านขนมที่ดีต้องแบ่งโซนชัดเจน มีโซนป้ายหน้าร้าน โซนวางขนม และป้ายท้ายร้าน",
+        "ใน HTML เราใช้แท็กที่มีความหมายอย่าง <header>, <main> และ <footer> ช่วยจัดระเบียบ"
+      ]
+    },
+    "analogy": "แท็ก Semantic เหมือนป้ายแบ่งโซนในห้าง ช่วยให้ทั้งคนและระบบค้นหาเข้าใจโครงสร้างร้านทันที",
+    "instructions": "จัดกลุ่มโค้ดให้หัวข้ออยู่ใน <header> เมนูอยู่ใน <main> และข้อความท้ายร้านอยู่ใน <footer>",
+    "starterCode": {
+      "index.html": "<div>\n  <h1>ร้านขนมป้าแดง</h1>\n</div>\n<div>\n  <p>ขนมชั้นใบเตย 20 บาท</p>\n</div>\n<div>\n  <p>เปิดทุกวัน 08:00 - 18:00</p>\n</div>"
+    },
+    "solution": {
+      "index.html": "<header>\n  <h1>ร้านขนมป้าแดง</h1>\n</header>\n<main>\n  <p>ขนมชั้นใบเตย 20 บาท</p>\n</main>\n<footer>\n  <p>เปิดทุกวัน 08:00 - 18:00</p>\n</footer>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "<header> ใช้ครอบส่วนหัวของหน้าเว็บ เช่น ชื่อร้านและเมนูนำทาง"
+      },
+      {
+        "line": 4,
+        "text": "<main> ใช้ครอบเนื้อหาหลักสำคัญของหน้าเว็บนั้น"
+      },
+      {
+        "line": 7,
+        "text": "<footer> ใช้ครอบข้อมูลท้ายเว็บ เช่น เวลาเปิดร้านและช่องทางติดต่อ"
+      }
+    ],
+    "tests": [
+      {
+        "name": "มีส่วนหัว <header> ครอบ <h1>",
+        "assert": "dom.count('header h1') === 1",
+        "failMessage": "ลองเปลี่ยน <div> กล่องแรกที่ครอบ <h1> เป็น <header>...</header> นะ"
+      },
+      {
+        "name": "มีส่วนเนื้อหาหลัก <main>",
+        "assert": "dom.count('main p') === 1",
+        "failMessage": "ลองเปลี่ยน <div> กล่องกลางที่ครอบเมนูเป็น <main>...</main> นะ"
+      },
+      {
+        "name": "มีส่วนท้าย <footer>",
+        "assert": "dom.count('footer p') === 1",
+        "failMessage": "ลองเปลี่ยน <div> กล่องล่างสุดเป็น <footer>...</footer> นะ"
+      }
+    ],
+    "hints": [
+      "เปลี่ยน <div> แรกเป็น <header> กล่องกลางเป็น <main> และกล่องสุดท้ายเป็น <footer>",
+      "อย่าลืมเปลี่ยนทั้งแท็กเปิดและแท็กปิดให้ตรงคู่กันทั้ง 3 กล่องนะ"
+    ],
+    "snippets": [
+      {
+        "label": "<header></header>",
+        "code": "<header></header>"
+      },
+      {
+        "label": "<main></main>",
+        "code": "<main></main>"
+      },
+      {
+        "label": "<footer></footer>",
+        "code": "<footer></footer>"
+      }
+    ],
+    "recap": "แท็ก Semantic อย่าง <header>, <main>, <section> และ <footer> ช่วยสื่อความหมายโครงสร้างหน้าเว็บได้ดีกว่า <div> เปล่า",
+    "realWorld": "เว็บไซต์ข่าวและเว็บมาตรฐาน WCAG ทุกแห่งใช้ <header>, <main>, <footer> เพื่อให้โปรแกรมอ่านหน้าจอนำทางได้ง่าย",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w1-l12",
+    "world": 1,
+    "order": 12,
+    "title": "ฟอร์มจองขนมล่วงหน้า (form & input)",
+    "type": "code",
     "runtime": "html",
     "widget": null,
     "estimatedMinutes": 5,
     "concepts": [
+      "html.form",
+      "html.input"
+    ],
+    "story": {
+      "npc": "auntie_kanom",
+      "lines": [
+        "ลูกค้าอยากกรอกชื่อจองขนมล่วงหน้า จะได้ไม่ต้องต่อคิวรอ!",
+        "มาสร้างใบจองด้วยแท็ก <form> ที่มีช่องกรอก <input> และปุ่มส่ง <button> กันเถอะ"
+      ]
+    },
+    "analogy": "<form> เหมือนใบสั่งจองขนม ส่วน <input> คือช่องว่างให้ลูกค้าเขียนชื่อ และ <button> คือปุ่มส่งใบจอง",
+    "instructions": "เพิ่ม <input type=\"text\" placeholder=\"ชื่อของคุณ\" /> และปุ่ม <button>จองขนม</button> ลงใน <form>",
+    "starterCode": {
+      "index.html": "<form>\n  <label>ชื่อผู้จอง</label>\n</form>"
+    },
+    "solution": {
+      "index.html": "<form>\n  <label>ชื่อผู้จอง</label>\n  <input type=\"text\" placeholder=\"ชื่อของคุณ\" />\n  <button>จองขนม</button>\n</form>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 3,
+        "text": "<input type=\"text\" placeholder=\"ชื่อของคุณ\" /> สร้างช่องพิมพ์ข้อความพร้อมคำแนะนำจาง ๆ"
+      },
+      {
+        "line": 4,
+        "text": "<button>จองขนม</button> สร้างปุ่มสำหรับกดส่งข้อมูลในฟอร์ม"
+      }
+    ],
+    "tests": [
+      {
+        "name": "มีฟอร์ม <form> 1 ชุด",
+        "assert": "dom.count('form') === 1",
+        "failMessage": "เก็บแท็ก <form>...</form> ครอบช่องกรอกและปุ่มกดไว้นะ"
+      },
+      {
+        "name": "มีช่องกรอก <input type=\"text\"> ในฟอร์ม",
+        "assert": "dom.count('form input[type=\"text\"]') === 1",
+        "failMessage": "ลองเพิ่ม <input type=\"text\" placeholder=\"ชื่อของคุณ\" /> ไว้ข้างใน <form> นะ"
+      },
+      {
+        "name": "มีปุ่ม <button> คำว่า จองขนม",
+        "assert": "dom.count('form button') === 1 && dom.text('form button').trim() === 'จองขนม'",
+        "failMessage": "ลองเพิ่มปุ่ม <button>จองขนม</button> ไว้ด้านใน <form> นะ"
+      }
+    ],
+    "hints": [
+      "วางทั้งแท็ก <input> และ <button> ไว้ข้างในกรอบ <form>...</form>",
+      "เพิ่ม <input type=\"text\" placeholder=\"ชื่อของคุณ\" /> และ <button>จองขนม</button> ต่อจาก <label>"
+    ],
+    "snippets": [
+      {
+        "label": "<input type=\"text\" />",
+        "code": "<input type=\"text\" placeholder=\"ชื่อของคุณ\" />"
+      },
+      {
+        "label": "<button>จองขนม</button>",
+        "code": "<button>จองขนม</button>"
+      }
+    ],
+    "recap": "ใช้ <form>, <label>, <input> และ <button> เพื่อสร้างช่องรับข้อมูลจากผู้ใช้บนหน้าเว็บ",
+    "realWorld": "หน้าสมัครสมาชิก ช่องค้นหาสินค้า และฟอร์มกรอกที่อยู่จัดส่งทั้งหมดสร้างจากแท็กกลุ่ม <form>",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w1-l13",
+    "world": 1,
+    "order": 13,
+    "title": "Boss: หน้าเว็บร้านขนมป้าแดง",
+    "type": "boss",
+    "runtime": "html",
+    "widget": null,
+    "estimatedMinutes": 7,
+    "concepts": [
       "html.heading",
-      "html.hierarchy",
       "html.paragraph",
-      "html.closing-tag"
+      "html.lists",
+      "html.image",
+      "html.link"
     ],
     "story": {
       "npc": "auntie_kanom",
       "lines": [
         "เจ้าบั๊กไร้ป้ายบุกมารื้อหน้าเว็บร้านป้าจนว่างเปล่าเลยลูก!",
-        "ช่วยเขียนโค้ด HTML ให้ครบทั้ง 4 บรรทัดตามรายการด้านบนเพื่อปราบมันนะ"
+        "ช่วยรวมทุกอย่างที่เรียนในโลก 1 สร้างหน้าร้านให้ครบ 5 ส่วนเพื่อปราบมันนะ"
       ]
     },
-    "analogy": "หน้าเว็บเหมือนหน้าร้าน มีป้ายใหญ่ (h1) หัวข้อหมวดหมู่ (h2) และข้อความแนะนำ (p)",
-    "instructions": "เขียนแท็ก HTML ทั้ง 4 ข้อความตามรายการด้านล่างให้ครบและปิดแท็กทุกคู่",
+    "analogy": "หน้าเว็บสมบูรณ์เหมือนร้านค้าจริงที่มีป้ายชื่อ คำโปรย รูปขนม รายการเมนู และช่องทางติดต่อ",
+    "instructions": "สร้างหน้าร้านขนมป้าแดงให้ครบ 5 รายการ: <h1>, <p>, <img>, <ul><li> และลิงก์ LINE <a>",
     "starterCode": {
-      "index.html": "<!-- ช่วยป้าขนมสร้างหน้าร้านขนมป้าแดงตรงนี้ -->"
+      "index.html": "<!-- ช่วยป้าขนมสร้างหน้าเว็บร้านขนมป้าแดงตรงนี้ -->"
     },
     "solution": {
-      "index.html": "<h1>ร้านขนมป้าแดง</h1>\n<p>ขนมไทยทำสดใหม่ทุกเช้า</p>\n<h2>เมนูแนะนำวันนี้</h2>\n<p>ขนมชั้นใบเตย 20 บาท</p>"
+      "index.html": "<h1>ร้านขนมป้าแดง</h1>\n<p>ขนมไทยทำสดใหม่ทุกเช้า</p>\n<img src=\"kanom.png\" alt=\"ขนมชั้นใบเตย\" />\n<ul>\n  <li>ขนมชั้นใบเตย 20 บาท</li>\n  <li>ข้าวเหนียวมะม่วง 45 บาท</li>\n</ul>\n<a href=\"https://line.me\">สั่งทาง LINE</a>"
     },
     "solutionExplanation": [
       {
         "line": 1,
-        "text": "ใส่ป้ายชื่อร้านด้วย <h1>ร้านขนมป้าแดง</h1> เป็นหัวข้อใหญ่สุด"
+        "text": "ใส่ป้ายชื่อร้านใหญ่สุดด้วย <h1>ร้านขนมป้าแดง</h1>"
       },
       {
         "line": 2,
-        "text": "เพิ่มคำโปรยด้วย <p>ขนมไทยทำสดใหม่ทุกเช้า</p>"
+        "text": "เพิ่มคำโปรยร้านด้วยแท็กย่อหน้า <p>"
       },
       {
         "line": 3,
-        "text": "ใส่หัวข้อหมวดหมู่รองด้วย <h2>เมนูแนะนำวันนี้</h2>"
+        "text": "วางรูปขนมด้วย <img> พร้อมระบุ src และ alt"
       },
       {
         "line": 4,
-        "text": "เพิ่มเมนูด้วย <p>ขนมชั้นใบเตย 20 บาท</p> และปิดแท็กครบคู่"
+        "text": "จัดรายการเมนูอย่างน้อย 2 รายการด้วย <ul> และ <li>"
+      },
+      {
+        "line": 8,
+        "text": "ใส่ลิงก์สั่งซื้อทาง LINE ด้วย <a href=\"https://line.me\">...</a>"
       }
     ],
     "tests": [
       {
-        "name": "<h1>ร้านขนมป้าแดง</h1>",
-        "assert": "dom.count('h1') === 1 && dom.text('h1').trim() === 'ร้านขนมป้าแดง' && source.html.includes('</h1>')",
-        "failMessage": "ลองเขียน <h1>ร้านขนมป้าแดง</h1> ให้ตรงคำและมีแท็กปิด </h1> นะ"
+        "name": "มีป้ายชื่อร้าน <h1>ร้านขนมป้าแดง</h1>",
+        "assert": "dom.count('h1') === 1 && dom.text('h1').trim() === 'ร้านขนมป้าแดง'",
+        "failMessage": "ลองเพิ่ม <h1>ร้านขนมป้าแดง</h1> เป็นหัวข้อใหญ่สุดของร้านนะ"
       },
       {
-        "name": "<h2>เมนูแนะนำวันนี้</h2>",
-        "assert": "dom.count('h2') === 1 && dom.text('h2').trim() === 'เมนูแนะนำวันนี้' && source.html.includes('</h2>')",
-        "failMessage": "ลองเขียน <h2>เมนูแนะนำวันนี้</h2> ให้ตรงคำและมีแท็กปิด </h2> นะ"
+        "name": "มีคำโปรยในแท็ก <p>",
+        "assert": "dom.count('p') >= 1 && dom.text('p').trim().length >= 5",
+        "failMessage": "ลองเพิ่มคำโปรยแนะนำร้านในแท็ก <p>...</p> นะ"
       },
       {
-        "name": "<p>ขนมไทยทำสดใหม่ทุกเช้า</p>",
-        "assert": "Array.from(document.querySelectorAll('p')).some(el => el.textContent.trim() === 'ขนมไทยทำสดใหม่ทุกเช้า') && source.html.includes('</p>')",
-        "failMessage": "ลองเพิ่ม <p>ขนมไทยทำสดใหม่ทุกเช้า</p> ให้ตรงคำและปิดแท็ก </p> นะ"
+        "name": "มีรายการเมนู <ul> ที่มีอย่างน้อย 2 <li>",
+        "assert": "dom.count('ul li') >= 2",
+        "failMessage": "ลองสร้างรายการเมนูด้วย <ul> ที่มี <li> อย่างน้อย 2 เมนูนะ"
       },
       {
-        "name": "<p>ขนมชั้นใบเตย 20 บาท</p>",
-        "assert": "Array.from(document.querySelectorAll('p')).some(el => el.textContent.trim() === 'ขนมชั้นใบเตย 20 บาท') && (source.html.match(/<\\/p>/g) || []).length >= 2",
-        "failMessage": "ลองเพิ่ม <p>ขนมชั้นใบเตย 20 บาท</p> ให้ครบเป็นย่อหน้าที่สองและปิด </p> นะ"
+        "name": "มีรูปขนม <img> ที่มีทั้ง src และ alt",
+        "assert": "dom.count('img') >= 1 && Boolean(dom.attr('img', 'src')) && Boolean(dom.attr('img', 'alt'))",
+        "failMessage": "ลองเพิ่มแท็ก <img src=\"kanom.png\" alt=\"ขนมชั้นใบเตย\" /> ให้ครบทั้ง src และ alt นะ"
+      },
+      {
+        "name": "มีลิงก์ LINE <a> ที่มี href",
+        "assert": "dom.count('a[href]') >= 1 && dom.text('a[href]').includes('LINE')",
+        "failMessage": "ลองเพิ่มลิงก์ <a href=\"https://line.me\">สั่งทาง LINE</a> ให้ลูกค้ากดติดต่อได้นะ"
       }
     ],
     "hints": [
-      "เขียนทีละบรรทัดให้ครบ 4 รายการที่แสดงในแถบภารกิจด้านบน",
-      "เช็กตัวสะกดให้ตรงเป๊ะทั้ง 4 ข้อ และใส่ / ในแท็กปิด </h1>, </h2>, </p>"
+      "ทำทีละข้อตาม Checklist ด้านบน: <h1> → <p> → <img> → <ul><li> → <a>",
+      "เช็กว่า <img> มีทั้ง src และ alt ส่วน <a> มี href และคำว่า LINE ด้านใน"
+    ],
+    "snippets": [
+      {
+        "label": "<ul><li></li></ul>",
+        "code": "<ul>\n  <li>ขนมชั้นใบเตย 20 บาท</li>\n  <li>ข้าวเหนียวมะม่วง 45 บาท</li>\n</ul>"
+      },
+      {
+        "label": "<a href=\"\">LINE</a>",
+        "code": "<a href=\"https://line.me\">สั่งทาง LINE</a>"
+      }
     ],
     "boss": {
       "name": "เจ้าบั๊กไร้ป้าย",
-      "taunt": "ฮ่า ๆ ร้านขนมป้าแดงไม่มีทั้งป้าย ไม่มีทั้งเมนู ลูกค้าไม่รู้จะสั่งอะไรหรอก!",
-      "hitLine": "โอ๊ย! หน้าเว็บเริ่มเป็นรูปเป็นร่างแล้ว พลังของข้าลดลง!",
-      "defeatLine": "ไม่นะ! ร้านขนมป้าแดงกลับมาสวยครบทุกส่วนแล้ว ข้ายอมแพ้!"
+      "taunt": "ฮ่า ๆ ร้านขนมป้าแดงไม่มีทั้งป้าย เมนู รูปภาพ และลิงก์ติดต่อ ลูกค้าไม่รู้จะสั่งยังไงหรอก!",
+      "hitLine": "โอ๊ย! หน้าเว็บร้านป้าแดงเริ่มเป็นรูปเป็นร่างแล้ว พลังของข้าลดลง!",
+      "defeatLine": "ไม่นะ! ร้านขนมป้าแดงสวยครบทุกส่วนแล้ว ข้ายอมแพ้!"
     },
-    "recap": "คุณรวมแท็ก <h1>, <h2>, <p> และการปิดแท็กครบคู่สร้างหน้าร้านขนมป้าแดงจนปราบ Boss สำเร็จ!",
-    "realWorld": "การจัดลำดับหัวข้อหลัก <h1> หัวข้อรอง <h2> และย่อหน้า <p> ช่วยให้ทั้งคนอ่านและ Google เข้าใจหน้าเว็บง่ายขึ้น",
+    "recap": "ยินดีด้วย! คุณสร้างหน้าเว็บ HTML ร้านขนมป้าแดงครบทุกองค์ประกอบและปราบ Boss โลก 1 สำเร็จ!",
+    "realWorld": "หน้า Landing Page ของร้านอาหารหรือธุรกิจขนาดเล็กส่วนใหญ่เริ่มต้นจากโครงสร้าง HTML ทั้ง 5 ส่วนนี้",
+    "rewards": {
+      "xp": 50,
+      "coins": 20
+    }
+  },
+  {
+    "id": "w2-l1",
+    "world": 2,
+    "order": 1,
+    "title": "เสื้อผ้าของร้านค้า (CSS คืออะไร)",
+    "type": "quiz",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "css.intro"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "ยินดีต้อนรับสู่ย่านแฟชั่น! หน้าร้านป้าแดงมีโครงสร้าง HTML ครบแล้ว แต่ยังเป็นสีขาวดำอยู่เลย",
+        "CSS คือชุดเสื้อผ้าและสีสันที่จะมาแปลงโฉมร้านให้สวยสะดุดตา!"
+      ]
+    },
+    "analogy": "HTML คือโครงสร้างผนังและป้าย ส่วน CSS คือการตกแต่ง ทาสี และเสื้อผ้าของร้านค้า",
+    "instructions": "เลือกคำตอบที่อธิบายหน้าที่ของ CSS ได้ถูกต้องที่สุด",
+    "solution": {
+      "answer.txt": "ใช้ตกแต่งสีสัน ฟอนต์ ระยะห่าง และจัดวางหน้าตาของหน้าเว็บ"
+    },
+    "solutionExplanation": [
+      {
+        "text": "CSS (Cascading Style Sheets) ทำหน้าที่ตกแต่งหน้าตา สี ฟอนต์ และเลย์เอาต์ของเว็บ"
+      },
+      {
+        "text": "ส่วน HTML ดูแลโครงสร้างเนื้อหา และ JavaScript ดูแลกลไกการโต้ตอบ"
+      }
+    ],
+    "hints": [
+      "นึกถึงชื่อย่านแฟชั่นในโลก 2 — ดีไซเนอร์มิวทำหน้าที่อะไรในร้านค้า?",
+      "CSS เปรียบเสมือนการตกแต่ง สีสัน และเสื้อผ้าของหน้าเว็บ"
+    ],
+    "quiz": {
+      "question": "ถ้า HTML คือโครงสร้างของร้านค้า แล้ว CSS ทำหน้าที่อะไร?",
+      "options": [
+        {
+          "id": "opt-style",
+          "label": "ใช้ตกแต่งสีสัน ฟอนต์ ระยะห่าง และจัดวางหน้าตาของหน้าเว็บ",
+          "feedback": "ถูกต้องเลย! CSS คือดีไซเนอร์ที่ช่วยทาสี เลือกฟอนต์ และจัดวางหน้าร้านให้สวยงาม"
+        },
+        {
+          "id": "opt-db",
+          "label": "ใช้เก็บรายชื่อลูกค้าและยอดขายไว้ในตู้เก็บของหลังร้าน",
+          "feedback": "ตู้เก็บข้อมูลหลังร้านคือ Database นะ ลองเลือกข้อที่เกี่ยวกับการตกแต่งหน้าร้านดูสิ"
+        },
+        {
+          "id": "opt-server",
+          "label": "ใช้ส่งใบสั่งอาหารข้ามอินเทอร์เน็ตไปหาเชฟ",
+          "feedback": "การรับส่งออเดอร์คือหน้าที่ของ API และ Server ลองนึกถึงสีสันและเสื้อผ้าของร้านนะ"
+        }
+      ],
+      "correctOptionId": "opt-style"
+    },
+    "recap": "CSS ใช้กำหนดสี ฟอนต์ ขนาด ระยะห่าง และการจัดวางเพื่อให้โครงสร้าง HTML ดูสวยงาม",
+    "realWorld": "หน้าเว็บทุกแห่งแยกไฟล์ .html (เนื้อหา) ออกจากไฟล์ .css (ความสวยงาม) เพื่อปรับธีมได้ง่าย",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l2",
+    "world": 2,
+    "order": 2,
+    "title": "ทาสีป้ายร้านให้สดใส (color & background)",
+    "type": "fill",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "css.selector",
+      "css.color"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "มาเริ่มทาสีป้ายร้านขนมป้าแดงกัน! เราจะเลือกแท็ก h1 แล้วเปลี่ยนสีตัวอักษรกับสีพื้นหลัง",
+        "ลองเติมชื่อคุณสมบัติ CSS ทั้งสองช่องในวงเล็บปีกกาให้ครบนะ"
+      ]
+    },
+    "analogy": "Selector (h1) เหมือนชี้มือไปที่ป้าย แล้วบอกช่างทาสีว่าจะทา color (สีตัวอักษร) หรือ background (สีพื้น)",
+    "instructions": "เติมคำสั่ง color และ background ในแท็ก <style> เพื่อทาสีป้ายร้านให้เป็นสีขาวบนพื้นสีม่วง",
+    "solution": {
+      "index.html": "<style>\n  h1 {\n    color: white;\n    background: #6c5ce7;\n  }\n</style>\n<h1>ร้านขนมป้าแดง</h1>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 3,
+        "text": "color ใช้เปลี่ยนสีตัวอักษร ส่วน background ใช้เปลี่ยนสีพื้นหลังของกล่อง"
+      }
+    ],
+    "hints": [
+      "สีตัวอักษรใช้คำศัพท์ภาษาอังกฤษคำว่า color ตรงตัวเลย",
+      "ช่องแรกใส่ color และช่องสองใส่ background (หรือ background-color)"
+    ],
+    "fill": {
+      "template": "<style>\n  h1 {\n    {{textProp}}: white;\n    {{bgProp}}: #6c5ce7;\n  }\n</style>\n<h1>ร้านขนมป้าแดง</h1>",
+      "blanks": [
+        {
+          "id": "textProp",
+          "placeholder": "คุณสมบัติเปลี่ยนสีตัวอักษร",
+          "answer": "color",
+          "failMessage": "การเปลี่ยนสีตัวอักษรใน CSS ใช้คำว่า color นะ"
+        },
+        {
+          "id": "bgProp",
+          "placeholder": "คุณสมบัติเปลี่ยนสีพื้นหลัง",
+          "answer": "background",
+          "acceptedAnswers": [
+            "background",
+            "background-color"
+          ],
+          "failMessage": "การเปลี่ยนสีพื้นหลังใช้คำว่า background หรือ background-color นะ"
+        }
+      ]
+    },
+    "recap": "ใน CSS ใช้ color เปลี่ยนสีตัวอักษร และ background เปลี่ยนสีพื้นหลังของแท็กที่เลือก",
+    "realWorld": "ปุ่มสีม่วงและแถบหัวเว็บของ CodeKub ก็ใช้คู่สี color: white กับ background: #6c5ce7 แบบนี้เลย",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l3",
+    "world": 2,
+    "order": 3,
+    "title": "ปรับขนาดและฟอนต์ให้อ่านง่าย",
+    "type": "code",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "css.typography"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "ป้ายร้านควรอยู่กึ่งกลางและตัวใหญ่เด่นชัด ลูกค้าจะได้มองเห็นแต่ไกล!",
+        "ลองปรับ font-size และ text-align ในไฟล์ style.css ให้ป้ายร้านสวยเป๊ะกันเถอะ"
+      ]
+    },
+    "analogy": "Typography ใน CSS เหมือนการเลือกขนาดตัวหนังสือและจัดกึ่งกลางบนป้ายโฆษณา",
+    "instructions": "ตั้งค่า h1 ใน style.css ให้มี font-size: 36px; และ text-align: center;",
+    "starterCode": {
+      "style.css": "h1 {\n  color: #6c5ce7;\n}",
+      "index.html": "<h1>ร้านขนมป้าแดง</h1>\n<p>ขนมไทยทำสดใหม่ทุกเช้า</p>"
+    },
+    "solution": {
+      "style.css": "h1 {\n  color: #6c5ce7;\n  font-size: 36px;\n  text-align: center;\n}",
+      "index.html": "<h1>ร้านขนมป้าแดง</h1>\n<p>ขนมไทยทำสดใหม่ทุกเช้า</p>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 3,
+        "text": "font-size: 36px; ขยายขนาดตัวอักษรป้ายร้านให้ใหญ่เด่นขึ้น"
+      },
+      {
+        "line": 4,
+        "text": "text-align: center; จัดวางข้อความให้อยู่กึ่งกลางหน้าจอ"
+      }
+    ],
+    "tests": [
+      {
+        "name": "ขนาดตัวอักษร h1 เป็น 36px",
+        "assert": "dom.style('h1', 'font-size') === '36px'",
+        "failMessage": "ลองเพิ่ม font-size: 36px; ข้างในวงเล็บปีกกา h1 { ... } นะ"
+      },
+      {
+        "name": "จัดข้อความ h1 ไว้ตรงกลาง",
+        "assert": "dom.style('h1', 'text-align') === 'center'",
+        "failMessage": "ลองเพิ่ม text-align: center; เพื่อจัดชื่อร้านให้อยู่ตรงกลางนะ"
+      }
+    ],
+    "hints": [
+      "เขียนคำสั่งเพิ่มอีก 2 บรรทัดข้างใน h1 { ... } ในไฟล์ style.css",
+      "เติม font-size: 36px; และ text-align: center; โดยอย่าลืมเครื่องหมาย ; ปิดท้าย"
+    ],
+    "snippets": [
+      {
+        "label": "font-size: 36px;",
+        "code": "font-size: 36px;"
+      },
+      {
+        "label": "text-align: center;",
+        "code": "text-align: center;"
+      }
+    ],
+    "recap": "ใช้ font-size ปรับขนาดตัวอักษรและ text-align จัดแนวซ้าย กลาง หรือขวา",
+    "realWorld": "หน้า Landing Page และโปสเตอร์โปรโมชันใช้ font-size ใหญ่คู่กับ text-align: center เพื่อดึงความสนใจ",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l4",
+    "world": 2,
+    "order": 4,
+    "title": "หน่วยวัดขนาด (px, %, rem)",
+    "type": "predict",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "css.units"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "เวลาออกแบบเสื้อผ้าให้ร้าน เราต้องรู้จักไม้บรรทัด 3 แบบใน CSS: px, % และ rem",
+        "ลองอ่านโค้ดนี้แล้วทายดูว่าความกว้างกล่องจะยืดตามหน้าจอแบบไหน"
+      ]
+    },
+    "analogy": "px เหมือนขนาดตายตัวเป็นเซนติเมตร ส่วน % เหมือนบอกว่ากว้างครึ่งหนึ่งของชั้นวาง",
+    "instructions": "อ่านโค้ด CSS ด้านล่างแล้วทายความกว้างของกล่อง .banner เมื่อเปิดบนหน้าจอกว้าง 400px",
+    "solution": {
+      "answer.txt": "200px (ครึ่งหนึ่งของความกว้างกล่องแม่)"
+    },
+    "solutionExplanation": [
+      {
+        "text": "width: 50% หมายถึงกว้างครึ่งหนึ่งของกล่องแม่หรือหน้าจอ (50% ของ 400px = 200px)"
+      },
+      {
+        "text": "หน่วย % จึงเหมาะกับการทำหน้าเว็บที่ยืดหดตามขนาดมือถือและคอมพิวเตอร์"
+      }
+    ],
+    "hints": [
+      "50% แปลว่าครึ่งหนึ่งของความกว้างทั้งหมดที่มีอยู่",
+      "ครึ่งหนึ่งของ 400px คือ 400 หาร 2 = 200px"
+    ],
+    "predict": {
+      "codeSnippet": ".banner {\n  width: 50%;\n  font-size: 1.5rem;\n}",
+      "language": "css",
+      "question": "ถ้าหน้าจอกว้าง 400px กล่อง .banner ที่ตั้งค่า width: 50%; จะกว้างกี่พิกเซล?",
+      "options": [
+        {
+          "id": "opt-50",
+          "label": "50px ตายตัวไม่เปลี่ยนตามจอ",
+          "feedback": "ถ้าอยากได้ 50 พิกเซลตายตัวต้องใช้ 50px แต่ในโค้ดใช้เครื่องหมาย % นะ"
+        },
+        {
+          "id": "opt-200",
+          "label": "200px (ครึ่งหนึ่งของความกว้าง 400px)",
+          "feedback": "เป๊ะเลย! 50% ของ 400px เท่ากับ 200px และจะยืดหดอัตโนมัติตามขนาดจอ"
+        },
+        {
+          "id": "opt-400",
+          "label": "400px เต็มความกว้างหน้าจอ",
+          "feedback": "เต็มหน้าจอคือ 100% ลองคำนวณครึ่งหนึ่ง (50%) ของ 400px ดูนะ"
+        }
+      ],
+      "correctOptionId": "opt-200"
+    },
+    "recap": "หน่วย px มีขนาดคงที่ ส่วน % ยืดหดตามกล่องแม่ และ rem อ้างอิงขนาดฟอนต์หลักของเว็บ",
+    "realWorld": "การ์ดสินค้าบนมือถือมักใช้ width: 100% เพื่อเต็มจอ และใช้ rem สำหรับฟอนต์ให้คนปรับขนาดตัวอักษรได้",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l5",
+    "world": 2,
+    "order": 5,
+    "title": "กล่องของขวัญ 1 — ระยะห่างด้านใน (padding)",
+    "type": "code",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "css.box-model",
+      "css.padding"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "การ์ดเมนูของป้าตอนนี้ข้อความชิดขอบกล่องจนดูอึดอัดไปหมดเลย!",
+        "มาใส่ฟองน้ำกันกระแทกด้านในกล่องด้วย padding ให้การ์ดดูโปร่งน่าอ่านกันเถอะ"
+      ]
+    },
+    "analogy": "Box Model เหมือนกล่องของขวัญ — padding คือฟองน้ำบุข้างในที่เว้นที่ว่างระหว่างของขวัญกับขอบกล่อง",
+    "instructions": "เพิ่ม padding: 20px; ให้กับ .card ในไฟล์ style.css เพื่อให้ข้อความไม่อึดอัดติดขอบ",
+    "starterCode": {
+      "style.css": ".card {\n  background: #fff3d6;\n}",
+      "index.html": "<div class=\"card\">ขนมชั้นใบเตย 20 บาท</div>"
+    },
+    "solution": {
+      "style.css": ".card {\n  background: #fff3d6;\n  padding: 20px;\n}",
+      "index.html": "<div class=\"card\">ขนมชั้นใบเตย 20 บาท</div>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 3,
+        "text": "padding: 20px; เพิ่มพื้นที่ว่างด้านในทั้ง 4 ด้านระหว่างขอบกล่องกับข้อความ"
+      }
+    ],
+    "tests": [
+      {
+        "name": "การ์ดมี padding ด้านใน 20px",
+        "assert": "dom.style('.card', 'padding-top') === '20px' && dom.style('.card', 'padding-left') === '20px'",
+        "failMessage": "ลองเติม padding: 20px; ข้างใน .card { ... } แล้วดูพื้นที่ว่างรอบข้อความนะ"
+      }
+    ],
+    "hints": [
+      "padding คือระยะห่างด้านในกล่อง ใส่ไว้ใน .card { ... } ได้เลย",
+      "พิมพ์ padding: 20px; ต่อจากบรรทัด background: #fff3d6;"
+    ],
+    "snippets": [
+      {
+        "label": "padding: 20px;",
+        "code": "padding: 20px;"
+      }
+    ],
+    "recap": "padding เพิ่มพื้นที่หายใจด้านในกล่องระหว่างเนื้อหากับขอบของกล่อง",
+    "realWorld": "ปุ่มกดและการ์ดสินค้าทุกใบต้องมี padding ที่พอดีเพื่อให้แตะง่ายและอ่านสบายตา",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l6",
+    "world": 2,
+    "order": 6,
+    "title": "กล่องของขวัญ 2 — ขอบและระยะห่างนอก",
+    "type": "code",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "css.box-model",
+      "css.border",
+      "css.margin"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "ตอนนี้การ์ด 2 ใบวางติดกันสนิทแถมมุมแหลมทื่อด้วย!",
+        "มาใส่ขอบมน border-radius และเว้นระยะห่างนอกกล่องด้วย margin ให้การ์ดดูน่ารักขึ้นกัน"
+      ]
+    },
+    "analogy": "border คือกล่องกระดาษที่ห่อของขวัญ ส่วน margin คือระยะห่างระหว่างกล่องใบหนึ่งกับกล่องอีกใบ",
+    "instructions": "เพิ่ม border: 2px solid #6c5ce7;, border-radius: 16px; และ margin-bottom: 16px; ใน .card",
+    "starterCode": {
+      "style.css": ".card {\n  background: #ffffff;\n  padding: 16px;\n}",
+      "index.html": "<div class=\"card\">ขนมชั้นใบเตย 20 บาท</div>\n<div class=\"card\">ข้าวเหนียวมะม่วง 45 บาท</div>"
+    },
+    "solution": {
+      "style.css": ".card {\n  background: #ffffff;\n  padding: 16px;\n  border: 2px solid #6c5ce7;\n  border-radius: 16px;\n  margin-bottom: 16px;\n}",
+      "index.html": "<div class=\"card\">ขนมชั้นใบเตย 20 บาท</div>\n<div class=\"card\">ข้าวเหนียวมะม่วง 45 บาท</div>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 4,
+        "text": "border: 2px solid #6c5ce7; วาดเส้นขอบสีม่วงหนา 2px รอบกล่อง"
+      },
+      {
+        "line": 5,
+        "text": "border-radius: 16px; ทำให้มุมกล่องโค้งมนดูเป็นมิตร"
+      },
+      {
+        "line": 6,
+        "text": "margin-bottom: 16px; ดันกล่องถัดไปให้อยู่ห่างลงมา 16px"
+      }
+    ],
+    "tests": [
+      {
+        "name": "มีเส้นขอบ border หนา 2px",
+        "assert": "dom.style('.card', 'border-top-width') === '2px'",
+        "failMessage": "ลองเติม border: 2px solid #6c5ce7; ข้างใน .card นะ"
+      },
+      {
+        "name": "มุมกล่องโค้งมน 16px",
+        "assert": "dom.style('.card', 'border-top-left-radius') === '16px'",
+        "failMessage": "ลองเติม border-radius: 16px; ให้มุมการ์ดโค้งมนนะ"
+      },
+      {
+        "name": "เว้นระยะห่างด้านล่าง 16px",
+        "assert": "dom.style('.card', 'margin-bottom') === '16px'",
+        "failMessage": "ลองเติม margin-bottom: 16px; เพื่อเว้นช่องว่างระหว่างการ์ด 2 ใบนะ"
+      }
+    ],
+    "hints": [
+      "ใส่คุณสมบัติทั้ง 3 บรรทัดข้างใน .card { ... } ในไฟล์ style.css",
+      "เติม border: 2px solid #6c5ce7; ตามด้วย border-radius: 16px; และ margin-bottom: 16px;"
+    ],
+    "snippets": [
+      {
+        "label": "border: 2px solid #6c5ce7;",
+        "code": "border: 2px solid #6c5ce7;"
+      },
+      {
+        "label": "border-radius: 16px;",
+        "code": "border-radius: 16px;"
+      },
+      {
+        "label": "margin-bottom: 16px;",
+        "code": "margin-bottom: 16px;"
+      }
+    ],
+    "recap": "Box Model ประกอบด้วยเนื้อหา → padding (ในกล่อง) → border (ขอบกล่อง) → margin (นอกกล่อง)",
+    "realWorld": "การ์ดสินค้าในแอปเดลิเวอรีและฟีดโซเชียลทุกใบใช้ border-radius และ margin แยกแต่ละโพสต์",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l7",
+    "world": 2,
+    "order": 7,
+    "title": "ติดป้ายกลุ่มด้วย class (.badge)",
+    "type": "code",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "css.class-selector"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "ป้าอยากไฮไลต์เฉพาะเมนูขายดี 2 ชิ้นให้เป็นสีเหลืองทอง โดยไม่เปลี่ยนสีเมนูอื่น",
+        "เราใช้ class ชื่อ best-seller ใน HTML แล้วเลือกแต่งใน CSS ด้วยจุดนำหน้า (.best-seller)"
+      ]
+    },
+    "analogy": "class เหมือนติดสติกเกอร์สีเดียวกันให้สินค้ากลุ่มพิเศษ เพื่อสั่งแต่งสวยพร้อมกันในทีเดียว",
+    "instructions": "แต่ง .best-seller ใน style.css ให้มี background: #fdcb6e; และ font-weight: bold;",
+    "starterCode": {
+      "style.css": "/* เขียนคำสั่งแต่ง .best-seller ด้านล่างนี้ */",
+      "index.html": "<p class=\"best-seller\">ขนมชั้นใบเตย (ขายดี!)</p>\n<p>ลอดช่องสิงคโปร์</p>\n<p class=\"best-seller\">ข้าวเหนียวมะม่วง (ขายดี!)</p>"
+    },
+    "solution": {
+      "style.css": ".best-seller {\n  background: #fdcb6e;\n  font-weight: bold;\n}",
+      "index.html": "<p class=\"best-seller\">ขนมชั้นใบเตย (ขายดี!)</p>\n<p>ลอดช่องสิงคโปร์</p>\n<p class=\"best-seller\">ข้าวเหนียวมะม่วง (ขายดี!)</p>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "ใช้จุดนำหน้าชื่อคลาส .best-seller เพื่อเลือกเฉพาะแท็กที่มี class=\"best-seller\""
+      },
+      {
+        "line": 2,
+        "text": "background: #fdcb6e; และ font-weight: bold; จะทำให้เมนูขายดีทั้ง 2 รายการเด่นขึ้นมาทันที"
+      }
+    ],
+    "tests": [
+      {
+        "name": "เมนู .best-seller มีพื้นหลังสีเหลืองทอง (#fdcb6e)",
+        "assert": "dom.style('.best-seller', 'background-color') === 'rgb(253, 203, 110)'",
+        "failMessage": "ลองสร้าง .best-seller { background: #fdcb6e; } อย่าลืมจุด (.) นำหน้าชื่อคลาสนะ"
+      },
+      {
+        "name": "เมนู .best-seller เป็นตัวหนา",
+        "assert": "Number(dom.style('.best-seller', 'font-weight')) >= 700",
+        "failMessage": "ลองเพิ่ม font-weight: bold; ข้างใน .best-seller { ... } นะ"
+      },
+      {
+        "name": "เมนูทั่วไปยังคงพื้นหลังใสไม่โดนเปลี่ยนตาม",
+        "assert": "dom.style('p:nth-of-type(2)', 'background-color') !== 'rgb(253, 203, 110)'",
+        "failMessage": "เลือกเฉพาะ .best-seller นะ ไม่ใช่เลือกแท็ก p ทั้งหมด"
+      }
+    ],
+    "hints": [
+      "ใน CSS การเลือก class ต้องมีเครื่องหมายจุด (.) นำหน้าชื่อเสมอ เช่น .best-seller",
+      "เขียน .best-seller { background: #fdcb6e; font-weight: bold; } ใน style.css"
+    ],
+    "snippets": [
+      {
+        "label": ".best-seller { ... }",
+        "code": ".best-seller {\n  background: #fdcb6e;\n  font-weight: bold;\n}"
+      }
+    ],
+    "recap": "Class Selector (.ชื่อคลาส) ใช้แต่งสไตล์ให้เฉพาะกลุ่มแท็กที่ติดป้าย class ตรงกัน",
+    "realWorld": "ป้าย \"สินค้าแนะนำ\" หรือปุ่มสีพิเศษบนหน้าเว็บใช้ class เดียวกันเพื่อควบคุมดีไซน์ให้เหมือนกันทุกจุด",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l8",
+    "world": 2,
+    "order": 8,
+    "title": "ซ่อมป้ายสีที่ไม่ยอมเปลี่ยน (Bug Hunt)",
+    "type": "bughunt",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "css.debugging",
+      "css.syntax"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "แย่แล้ว! บั๊กมอนสเตอร์แอบกัดจุดหน้าคลาสกับเครื่องหมาย ; ใน style.css หายไป",
+        "ช่วยซ่อม CSS ให้ป้าย .shop-title กลับมาเป็นตัวอักษรสีขาวบนพื้นสีม่วงทีนะ"
+      ]
+    },
+    "analogy": "เครื่องหมายจุด (.) และ ; ใน CSS เหมือนป้ายบอกทางและจุดจบประโยค ถ้าหายไปเบราว์เซอร์จะอ่านต่อไม่ได้",
+    "instructions": "เติมจุด (.) หน้า shop-title และเติมเครื่องหมาย ; ท้ายบรรทัด color: white ใน style.css",
+    "starterCode": {
+      "style.css": "shop-title {\n  color: white\n  background: #6c5ce7;\n  padding: 12px;\n}",
+      "index.html": "<h1 class=\"shop-title\">ร้านขนมป้าแดง</h1>"
+    },
+    "solution": {
+      "style.css": ".shop-title {\n  color: white;\n  background: #6c5ce7;\n  padding: 12px;\n}",
+      "index.html": "<h1 class=\"shop-title\">ร้านขนมป้าแดง</h1>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "เติมจุดนำหน้าเป็น .shop-title เพื่อให้เบราว์เซอร์รู้ว่าหมายถึง class=\"shop-title\""
+      },
+      {
+        "line": 2,
+        "text": "เติม ; หลังคำว่า white เพื่อให้คำสั่ง background บรรทัดถัดไปทำงานได้ครบ"
+      }
+    ],
+    "tests": [
+      {
+        "name": "ป้าย .shop-title มีตัวอักษรสีขาว",
+        "assert": "dom.style('.shop-title', 'color') === 'rgb(255, 255, 255)'",
+        "failMessage": "ลองเติมจุดเป็น .shop-title และใส่ ; หลัง white ดูนะ"
+      },
+      {
+        "name": "ป้าย .shop-title มีพื้นหลังสีม่วง",
+        "assert": "dom.style('.shop-title', 'background-color') === 'rgb(108, 92, 231)'",
+        "failMessage": "เมื่อเติม ; หลัง color: white; แล้ว background: #6c5ce7; จะทำงานทันที"
+      }
+    ],
+    "hints": [
+      "บรรทัดที่ 1 ขาดจุด (.) หน้าชื่อ class และบรรทัดที่ 2 ขาดเครื่องหมาย ; ปิดท้าย",
+      "แก้บรรทัด 1 เป็น .shop-title { และแก้บรรทัด 2 เป็น color: white;"
+    ],
+    "snippets": [
+      {
+        "label": ".shop-title",
+        "code": ".shop-title"
+      }
+    ],
+    "bugLine": 2,
+    "recap": "เวลา CSS ไม่ทำงาน ให้เช็ก 2 จุดแรกเสมอ: ใส่จุด (.) หน้าคลาสหรือยัง และใส่ ; ปิดท้ายทุกบรรทัดหรือยัง",
+    "realWorld": "นักพัฒนา Frontend ใช้เวลาส่วนใหญ่กับการไล่เช็กชื่อ class และเครื่องหมาย ; เมื่อสไตล์ไม่แสดงผล",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l9",
+    "world": 2,
+    "order": 9,
+    "title": "วางสินค้าเรียงแถวด้วย Flexbox",
+    "type": "blocks",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "css.flexbox"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "การ์ดขนมตอนนี้วางซ้อนลงมาเป็นแนวตั้งยาวเหยียดเลย!",
+        "มาเปิดโหมด Flexbox เพื่อจับการ์ดขนมวางเรียงแถวแนวนอนพร้อมเว้นช่องว่างสวย ๆ กัน"
+      ]
+    },
+    "analogy": "Flexbox เหมือนชั้นวางของอัจฉริยะ แค่เปิด display: flex ของข้างในก็จะเรียงแถวอย่างเป็นระเบียบทันที",
+    "instructions": "เรียงบล็อก CSS ให้ .shelf เปิดใช้งาน display: flex; และเว้นระยะห่าง gap: 12px;",
+    "solution": {
+      "index.html": "<style>\n.shelf {\n  display: flex;\n  gap: 12px;\n}\n</style>\n<div class=\"shelf\"><div>ขนมชั้น</div><div>ทองหยอด</div></div>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 2,
+        "text": "เริ่มชุดคำสั่งด้วย .shelf { เพื่อเลือกชั้นวางสินค้า"
+      },
+      {
+        "line": 3,
+        "text": "display: flex; จัดลูกทุกชิ้นข้างในให้เรียงต่อกันเป็นแถวแนวนอน"
+      },
+      {
+        "line": 4,
+        "text": "gap: 12px; เว้นช่องไฟระหว่างแต่ละชิ้นให้เท่ากันอย่างสวยงาม"
+      }
+    ],
+    "hints": [
+      "เริ่มด้วยแท็กเปิด <style>.shelf { และจบด้วยแท็กปิด }</style>",
+      "ลำดับคือ <style>.shelf { → display: flex; → gap: 12px; → }</style>..."
+    ],
+    "blocks": {
+      "items": [
+        {
+          "id": "open-style",
+          "code": "<style>.shelf {",
+          "label": "เปิดสไตล์สำหรับชั้นวาง .shelf"
+        },
+        {
+          "id": "flex-prop",
+          "code": "  display: flex;",
+          "label": "เปิดโหมดจัดเรียง Flexbox"
+        },
+        {
+          "id": "gap-prop",
+          "code": "  gap: 12px;",
+          "label": "เว้นช่องไฟระหว่างสินค้า"
+        },
+        {
+          "id": "close-style",
+          "code": "}</style><div class=\"shelf\"><div>ขนมชั้น</div><div>ทองหยอด</div></div>",
+          "label": "ปิดสไตล์และแสดงชั้นวางขนม"
+        }
+      ],
+      "initialOrder": [
+        "gap-prop",
+        "open-style",
+        "close-style",
+        "flex-prop"
+      ],
+      "correctOrder": [
+        "open-style",
+        "flex-prop",
+        "gap-prop",
+        "close-style"
+      ],
+      "failMessage": "ลองวาง <style>.shelf { ไว้บนสุด ตามด้วย display: flex; และ gap: 12px; แล้วปิดด้วย }</style> นะ"
+    },
+    "recap": "display: flex คู่กับ gap ช่วยจัดวางกล่องหลายใบให้เรียงแถวแนวนอนได้ใน 2 บรรทัด",
+    "realWorld": "แถบเมนูด้านบน (Navbar) และแถวการ์ดสินค้าในเว็บขายของเกือบทั้งหมดใช้ Flexbox",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l10",
+    "world": 2,
+    "order": 10,
+    "title": "มินิเกม Flexbox Garden — จัดต้นไม้ตรงกลาง",
+    "type": "code",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 5,
+    "concepts": [
+      "css.flexbox",
+      "css.alignment"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "ยินดีต้อนรับสู่มินิเกม Flexbox Garden! ต้นไม้พิกเซลยังไปกระจุกอยู่มุมซ้ายบนของกระถาง",
+        "ใช้พลัง justify-content และ align-items พาต้นไม้ไปยืนสวย ๆ ตรงกลางสวนกันเถอะ!"
+      ]
+    },
+    "analogy": "justify-content คือการเลื่อนซ้าย-กลาง-ขวาบนชั้นวาง ส่วน align-items คือการเลื่อนบน-กลาง-ล่าง",
+    "instructions": "ตั้งค่า .garden ใน style.css ให้ display: flex;, justify-content: center; และ align-items: center;",
+    "starterCode": {
+      "style.css": ".garden {\n  height: 160px;\n  background: #e6f9f3;\n  border: 2px dashed #00a884;\n  border-radius: 16px;\n}\n.tree {\n  font-size: 40px;\n}",
+      "index.html": "<div class=\"garden\">\n  <div class=\"tree\">🌲</div>\n</div>"
+    },
+    "solution": {
+      "style.css": ".garden {\n  height: 160px;\n  background: #e6f9f3;\n  border: 2px dashed #00a884;\n  border-radius: 16px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n.tree {\n  font-size: 40px;\n}",
+      "index.html": "<div class=\"garden\">\n  <div class=\"tree\">🌲</div>\n</div>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 6,
+        "text": "display: flex; เปิดใช้งานโหมดจัดตำแหน่งของ Flexbox"
+      },
+      {
+        "line": 7,
+        "text": "justify-content: center; เลื่อนต้นไม้มาอยู่ตรงกลางแนวนอน"
+      },
+      {
+        "line": 8,
+        "text": "align-items: center; เลื่อนต้นไม้มาอยู่ตรงกลางแนวตั้งพอดีเป๊ะ"
+      }
+    ],
+    "tests": [
+      {
+        "name": "เปิดโหมด display: flex ใน .garden",
+        "assert": "dom.style('.garden', 'display') === 'flex'",
+        "failMessage": "อย่าลืมเปิด display: flex; ใน .garden ก่อนนะ ไม่งั้นคำสั่งจัดกึ่งกลางจะยังไม่ทำงาน"
+      },
+      {
+        "name": "จัดกึ่งกลางแนวนอน (justify-content: center)",
+        "assert": "dom.style('.garden', 'justify-content') === 'center'",
+        "failMessage": "ลองเติม justify-content: center; เพื่อขยับต้นไม้มาตรงกลางแนวนอนนะ"
+      },
+      {
+        "name": "จัดกึ่งกลางแนวตั้ง (align-items: center)",
+        "assert": "dom.style('.garden', 'align-items') === 'center'",
+        "failMessage": "ลองเติม align-items: center; เพื่อขยับต้นไม้มาตรงกลางแนวตั้งนะ"
+      }
+    ],
+    "hints": [
+      "ต้องใส่ครบทั้ง 3 บรรทัดใน .garden: display, justify-content และ align-items",
+      "เติม display: flex; ตามด้วย justify-content: center; และ align-items: center;"
+    ],
+    "snippets": [
+      {
+        "label": "display: flex;",
+        "code": "display: flex;"
+      },
+      {
+        "label": "justify-content: center;",
+        "code": "justify-content: center;"
+      },
+      {
+        "label": "align-items: center;",
+        "code": "align-items: center;"
+      }
+    ],
+    "recap": "สูตรจัดของให้อยู่กลางกล่องเป๊ะ ๆ คือ display: flex + justify-content: center + align-items: center",
+    "realWorld": "หน้าจอ Login กลางจอ ป๊อปอัปแจ้งเตือน และไอคอนในปุ่มวงกลมล้วนใช้สูตรจัดกึ่งกลาง 3 บรรทัดนี้",
+    "rewards": {
+      "xp": 15,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l11",
+    "world": 2,
+    "order": 11,
+    "title": "จัดชั้นสินค้าหลายแถว (flex-wrap)",
+    "type": "code",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "css.flexbox",
+      "css.flex-wrap"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "พอป้าเพิ่มเมนูขนมหลายชิ้น การ์ดก็เบียดกันจนล้นขอบชั้นวางหมดเลย!",
+        "ใส่ flex-wrap: wrap; เพื่อให้การ์ดที่เกินความกว้างปัดลงมาขึ้นแถวใหม่อย่างสวยงาม"
+      ]
+    },
+    "analogy": "flex-wrap: wrap เหมือนชั้นวางของที่พอเต็มแถวแล้วจะจัดวางชิ้นต่อไปลงชั้นล่างให้อัตโนมัติ",
+    "instructions": "ตั้งค่า .menu-grid ใน style.css ให้มี display: flex;, flex-wrap: wrap; และ gap: 12px;",
+    "starterCode": {
+      "style.css": ".menu-grid {\n  display: flex;\n}\n.item {\n  width: 120px;\n  padding: 12px;\n  background: #fff3d6;\n  border-radius: 12px;\n}",
+      "index.html": "<div class=\"menu-grid\">\n  <div class=\"item\">ขนมชั้น</div>\n  <div class=\"item\">ทองหยอด</div>\n  <div class=\"item\">ฝอยทอง</div>\n  <div class=\"item\">เม็ดขนุน</div>\n</div>"
+    },
+    "solution": {
+      "style.css": ".menu-grid {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.item {\n  width: 120px;\n  padding: 12px;\n  background: #fff3d6;\n  border-radius: 12px;\n}",
+      "index.html": "<div class=\"menu-grid\">\n  <div class=\"item\">ขนมชั้น</div>\n  <div class=\"item\">ทองหยอด</div>\n  <div class=\"item\">ฝอยทอง</div>\n  <div class=\"item\">เม็ดขนุน</div>\n</div>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 3,
+        "text": "flex-wrap: wrap; อนุญาตให้การ์ดสินค้าปัดขึ้นแถวใหม่เมื่อพื้นที่แถวแรกเต็ม"
+      },
+      {
+        "line": 4,
+        "text": "gap: 12px; เว้นช่องไฟทั้งแนวนอนและแนวตั้งระหว่างการ์ดแต่ละใบให้เท่ากัน"
+      }
+    ],
+    "tests": [
+      {
+        "name": "เปิด flex-wrap: wrap ใน .menu-grid",
+        "assert": "dom.style('.menu-grid', 'flex-wrap') === 'wrap'",
+        "failMessage": "ลองเพิ่ม flex-wrap: wrap; ข้างใน .menu-grid { ... } นะ"
+      },
+      {
+        "name": "เว้นช่องไฟ gap 12px",
+        "assert": "dom.style('.menu-grid', 'row-gap') === '12px' && dom.style('.menu-grid', 'column-gap') === '12px'",
+        "failMessage": "ลองเติม gap: 12px; ข้างใน .menu-grid เพื่อให้การ์ดมีช่องไฟเท่ากันนะ"
+      }
+    ],
+    "hints": [
+      "เพิ่มคำสั่ง 2 บรรทัดต่อจาก display: flex; ใน .menu-grid",
+      "พิมพ์ flex-wrap: wrap; และ gap: 12px;"
+    ],
+    "snippets": [
+      {
+        "label": "flex-wrap: wrap;",
+        "code": "flex-wrap: wrap;"
+      },
+      {
+        "label": "gap: 12px;",
+        "code": "gap: 12px;"
+      }
+    ],
+    "recap": "ใช้ flex-wrap: wrap ร่วมกับ display: flex เพื่อไม่ให้การ์ดล้นจอเมื่อมีสินค้าหลายชิ้น",
+    "realWorld": "หน้าหมวดหมู่สินค้าและแท็กคำค้นหาบนเว็บแอปใช้ flex-wrap: wrap ให้ปัดแถวตามความกว้างจอ",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l12",
+    "world": 2,
+    "order": 12,
+    "title": "ปุ่มมีชีวิตเมื่อเอาเมาส์ชี้ (:hover)",
+    "type": "fill",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "css.hover",
+      "css.transition"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "ปุ่มสั่งขนมจะน่ากดขึ้นมากถ้าเปลี่ยนสีนุ่ม ๆ ตอนลูกค้าเอาเมาส์ไปชี้!",
+        "เติมคำสั่ง :hover และ transition เพื่อให้ปุ่มตอบสนองอย่างมีชีวิตชีวา"
+      ]
+    },
+    "analogy": ":hover เหมือนไฟหน้าร้านที่สว่างขึ้นอัตโนมัติทันทีที่มีคนเดินมาใกล้",
+    "instructions": "เติม pseudo-class hover และคำสั่ง transition ให้ปุ่ม .order-btn เปลี่ยนสีนุ่มนวลเมื่อชี้เมาส์",
+    "solution": {
+      "index.html": "<style>\n  .order-btn {\n    background: #6c5ce7;\n    color: white;\n    padding: 12px 20px;\n    border: none;\n    border-radius: 12px;\n    transition: background 0.2s;\n  }\n  .order-btn:hover {\n    background: #00b894;\n  }\n</style>\n<button class=\"order-btn\">สั่งขนมเลย</button>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 8,
+        "text": "transition ช่วยให้การเปลี่ยนสีค่อย ๆ เปลี่ยนใน 0.2 วินาทีอย่างนุ่มนวล"
+      },
+      {
+        "line": 10,
+        "text": ":hover จะทำงานอัตโนมัติเมื่อผู้ใช้นำเมาส์มาวางเหนือปุ่ม"
+      }
+    ],
+    "hints": [
+      "คำแรกคือ transition (การเปลี่ยนผ่านอย่างนุ่มนวล) คำที่สองคือ hover",
+      "ช่องแรกใส่ transition และช่องสองใส่ hover"
+    ],
+    "fill": {
+      "template": "<style>\n  .order-btn {\n    background: #6c5ce7;\n    color: white;\n    padding: 12px 20px;\n    border: none;\n    border-radius: 12px;\n    {{smoothProp}}: background 0.2s;\n  }\n  .order-btn:{{pseudo}} {\n    background: #00b894;\n  }\n</style>\n<button class=\"order-btn\">สั่งขนมเลย</button>",
+      "blanks": [
+        {
+          "id": "smoothProp",
+          "placeholder": "คุณสมบัติทำอนิเมชันนุ่มนวล",
+          "answer": "transition",
+          "failMessage": "การเปลี่ยนค่าสไตล์อย่างนุ่มนวลใช้คำว่า transition นะ"
+        },
+        {
+          "id": "pseudo",
+          "placeholder": "สถานะเมื่อเอาเมาส์ชี้",
+          "answer": "hover",
+          "failMessage": "สถานะตอนเอาเมาส์ไปชี้บนปุ่มใช้คำว่า hover นะ"
+        }
+      ]
+    },
+    "recap": "ใช้ :hover ร่วมกับ transition เพื่อสร้างลูกเล่นตอบสนองทันทีเมื่อลูกค้าชี้เมาส์บนปุ่ม",
+    "realWorld": "ปุ่มกดและการ์ดสินค้าในแทบทุกเว็บไซต์ใช้ :hover เพื่อบอกผู้ใช้ว่าจุดนี้กดได้",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l13",
+    "world": 2,
+    "order": 13,
+    "title": "เปลี่ยนสีธีมทั้งร้านในจุดเดียว (CSS Variables)",
+    "type": "code",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "css.variables"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "ถ้าร้านป้าอยากเปลี่ยนสีธีมจากสีม่วงเป็นสีอื่น คงเหนื่อยถ้าต้องไล่แก้ทีละ 20 จุด!",
+        "เราสร้างตัวแปรสี --brand ใน :root แล้วเรียกใช้ด้วย var(--brand) เพื่อคุมสีทั้งร้านจากจุดเดียว"
+      ]
+    },
+    "analogy": "CSS Variable เหมือนถังสีประจำร้าน เปลี่ยนสีในถังเดียว ป้ายและปุ่มทุกชิ้นก็เปลี่ยนสีตามทันที",
+    "instructions": "ประกาศ --brand: #6c5ce7; ใน :root แล้วนำไปใช้กับ h1 (color) และ .btn (background) ด้วย var(--brand)",
+    "starterCode": {
+      "style.css": ":root {\n  /* ประกาศตัวแปร --brand ตรงนี้ */\n}\nh1 {\n  color: #333;\n}\n.btn {\n  background: #333;\n  color: white;\n  padding: 10px 16px;\n  border: none;\n  border-radius: 10px;\n}",
+      "index.html": "<h1>ร้านขนมป้าแดง</h1>\n<button class=\"btn\">ดูเมนูทั้งหมด</button>"
+    },
+    "solution": {
+      "style.css": ":root {\n  --brand: #6c5ce7;\n}\nh1 {\n  color: var(--brand);\n}\n.btn {\n  background: var(--brand);\n  color: white;\n  padding: 10px 16px;\n  border: none;\n  border-radius: 10px;\n}",
+      "index.html": "<h1>ร้านขนมป้าแดง</h1>\n<button class=\"btn\">ดูเมนูทั้งหมด</button>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 2,
+        "text": "ตั้งชื่อตัวแปร CSS ขึ้นต้นด้วยขีดสองขีด --brand: #6c5ce7; ไว้ใน :root"
+      },
+      {
+        "line": 5,
+        "text": "เรียกใช้สีจากตัวแปรด้วย var(--brand) ทั้งใน h1 และปุ่ม .btn"
+      }
+    ],
+    "tests": [
+      {
+        "name": "ประกาศตัวแปร --brand ใน :root",
+        "assert": "source.css.includes('--brand')",
+        "failMessage": "ลองประกาศ --brand: #6c5ce7; ข้างใน :root { ... } ดูนะ"
+      },
+      {
+        "name": "เรียกใช้ var(--brand) กับ h1 และ .btn",
+        "assert": "source.css.includes('var(--brand)') && dom.style('h1', 'color') === 'rgb(108, 92, 231)' && dom.style('.btn', 'background-color') === 'rgb(108, 92, 231)'",
+        "failMessage": "ลองเปลี่ยนสีของทั้ง h1 และ .btn ให้ใช้ var(--brand) เพื่อให้กลายเป็นสีม่วง #6c5ce7 นะ"
+      }
+    ],
+    "hints": [
+      "ตัวแปร CSS ต้องเริ่มด้วยขีดสองตัว -- และเรียกใช้ด้วย var(--ชื่อตัวแปร)",
+      "ใส่ --brand: #6c5ce7; ใน :root แล้วเปลี่ยน #333 ใน h1 และ .btn เป็น var(--brand)"
+    ],
+    "snippets": [
+      {
+        "label": "--brand: #6c5ce7;",
+        "code": "--brand: #6c5ce7;"
+      },
+      {
+        "label": "var(--brand)",
+        "code": "var(--brand)"
+      }
+    ],
+    "recap": "CSS Variables (--name และ var(--name)) ช่วยจัดการ Design Token สีและขนาดทั้งเว็บจากจุดเดียว",
+    "realWorld": "ระบบ Dark Mode และ Design System ของบริษัทเทคโนโลยีใช้ CSS Variables สลับธีมทั้งแอปในพริบตา",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l14",
+    "world": 2,
+    "order": 14,
+    "title": "ร้านสวยทุกหน้าจอด้วย @media (Responsive)",
+    "type": "code",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 5,
+    "concepts": [
+      "css.responsive",
+      "css.media-query"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "ลูกค้าเปิดเว็บร้านป้าบนมือถือเยอะกว่าคอมพิวเตอร์อีกนะ!",
+        "มาเขียน @media (max-width: 600px) เพื่อให้ .menu เปลี่ยนจากเรียงแถวเป็นเรียงแนวตั้งบนจอมือถือ"
+      ]
+    },
+    "analogy": "@media เหมือนชั้นวางพับได้ พอร้านเล็กลง (จอมือถือ) ก็ปรับเป็นแนวตั้งให้อ่านง่ายอัตโนมัติ",
+    "instructions": "เพิ่ม @media (max-width: 600px) ใน style.css เพื่อปรับ .menu ให้เป็น flex-direction: column;",
+    "starterCode": {
+      "style.css": ".menu {\n  display: flex;\n  gap: 12px;\n}\n.card {\n  padding: 12px;\n  background: #fff3d6;\n  border-radius: 12px;\n}",
+      "index.html": "<div class=\"menu\">\n  <div class=\"card\">ขนมชั้น 20 บาท</div>\n  <div class=\"card\">ทองหยอด 25 บาท</div>\n</div>"
+    },
+    "solution": {
+      "style.css": ".menu {\n  display: flex;\n  gap: 12px;\n}\n.card {\n  padding: 12px;\n  background: #fff3d6;\n  border-radius: 12px;\n}\n@media (max-width: 600px) {\n  .menu {\n    flex-direction: column;\n  }\n}",
+      "index.html": "<div class=\"menu\">\n  <div class=\"card\">ขนมชั้น 20 บาท</div>\n  <div class=\"card\">ทองหยอด 25 บาท</div>\n</div>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 10,
+        "text": "@media (max-width: 600px) กำหนดเงื่อนไขให้ทำงานเมื่อหน้าจอกว้างไม่เกิน 600px"
+      },
+      {
+        "line": 12,
+        "text": "flex-direction: column; เปลี่ยนการเรียงการ์ดใน .menu เป็นแนวตั้งบนมือถือ"
+      }
+    ],
+    "tests": [
+      {
+        "name": "มีกฎ @media (max-width: 600px)",
+        "assert": "/@media\\s*\\(\\s*max-width\\s*:\\s*600px\\s*\\)/.test(source.css)",
+        "failMessage": "ลองเพิ่ม @media (max-width: 600px) { ... } ไว้ท้ายไฟล์ style.css นะ"
+      },
+      {
+        "name": "ปรับ .menu เป็น flex-direction: column ภายใน @media",
+        "assert": "/@media[\\s\\S]*\\.menu[\\s\\S]*flex-direction\\s*:\\s*column/.test(source.css)",
+        "failMessage": "ข้างใน @media ให้เขียน .menu { flex-direction: column; } นะ"
+      }
+    ],
+    "hints": [
+      "เขียน @media (max-width: 600px) { ... } ต่อท้ายไฟล์ style.css",
+      "ข้างในวงเล็บปีกกาของ @media ให้ใส่ .menu { flex-direction: column; }"
+    ],
+    "snippets": [
+      {
+        "label": "@media (max-width: 600px)",
+        "code": "@media (max-width: 600px) {\n  .menu {\n    flex-direction: column;\n  }\n}"
+      }
+    ],
+    "recap": "Media Query (@media) ช่วยปรับเลย์เอาต์ของเว็บให้พอดีทั้งจอมือถือ แท็บเล็ต และคอมพิวเตอร์",
+    "realWorld": "เว็บไซต์ยุคใหม่ต้องรองรับ Mobile-first Responsive โดยใช้ @media ปรับจำนวนคอลัมน์ตามขนาดจอ",
+    "rewards": {
+      "xp": 15,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w2-l15",
+    "world": 2,
+    "order": 15,
+    "title": "Boss: แปลงโฉมร้านป้าแดงให้สวย + รองรับมือถือ",
+    "type": "boss",
+    "runtime": "css",
+    "widget": null,
+    "estimatedMinutes": 7,
+    "concepts": [
+      "css.color",
+      "css.box-model",
+      "css.flexbox",
+      "css.hover",
+      "css.responsive"
+    ],
+    "story": {
+      "npc": "designer_mew",
+      "lines": [
+        "เจ้าบั๊กไร้สีสันดูดสีและความสวยของร้านป้าแดงไปหมดเลย!",
+        "มารวมพลัง CSS โลก 2 แต่งสีป้าย การ์ด Flexbox ปุ่ม :hover และ @media เพื่อปราบมันกัน!"
+      ]
+    },
+    "analogy": "CSS ครบชุดเหมือนรีโนเวตร้านให้สีสวย ชั้นวางเป็นระเบียบ และดูดีทุกขนาดจอ",
+    "instructions": "แต่ง style.css ให้ครบ 5 ข้อ: ป้าย .hero สีม่วง, .menu ใช้ Flexbox, .card มี padding+มุมมน, .btn:hover และ @media มือถือ",
+    "starterCode": {
+      "style.css": "/* ช่วยดีไซเนอร์มิวแปลงโฉมร้านขนมป้าแดงให้ครบ 5 ข้อตรงนี้ */\n.hero {\n  padding: 16px;\n}\n.menu {\n  margin-top: 16px;\n}\n.card {\n  background: #fff9f0;\n}\n.btn {\n  margin-top: 16px;\n  background: #6c5ce7;\n  color: white;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n}",
+      "index.html": "<header class=\"hero\">\n  <h1>ร้านขนมป้าแดง</h1>\n  <p>ขนมไทยทำสดใหม่ทุกเช้า</p>\n</header>\n<div class=\"menu\">\n  <div class=\"card\">ขนมชั้นใบเตย 20 บาท</div>\n  <div class=\"card\">ข้าวเหนียวมะม่วง 45 บาท</div>\n</div>\n<button class=\"btn\">สั่งขนมทาง LINE</button>"
+    },
+    "solution": {
+      "style.css": ".hero {\n  padding: 16px;\n  background: #6c5ce7;\n  color: white;\n  border-radius: 16px;\n}\n.menu {\n  margin-top: 16px;\n  display: flex;\n  gap: 12px;\n}\n.card {\n  background: #fff9f0;\n  padding: 16px;\n  border-radius: 12px;\n}\n.btn {\n  margin-top: 16px;\n  background: #6c5ce7;\n  color: white;\n  padding: 10px 18px;\n  border: none;\n  border-radius: 12px;\n}\n.btn:hover {\n  background: #00b894;\n}\n@media (max-width: 600px) {\n  .menu {\n    flex-direction: column;\n  }\n}",
+      "index.html": "<header class=\"hero\">\n  <h1>ร้านขนมป้าแดง</h1>\n  <p>ขนมไทยทำสดใหม่ทุกเช้า</p>\n</header>\n<div class=\"menu\">\n  <div class=\"card\">ขนมชั้นใบเตย 20 บาท</div>\n  <div class=\"card\">ข้าวเหนียวมะม่วง 45 บาท</div>\n</div>\n<button class=\"btn\">สั่งขนมทาง LINE</button>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 3,
+        "text": "แต่งป้าย .hero ด้วย background: #6c5ce7; และ color: white; ให้สีสดใสอ่านชัด"
+      },
+      {
+        "line": 9,
+        "text": "จัด .menu ด้วย display: flex; และ gap: 12px; ให้การ์ดเรียงแถวสวย"
+      },
+      {
+        "line": 14,
+        "text": "เพิ่ม padding และ border-radius ให้ .card ดูโปร่งและโค้งมน"
+      },
+      {
+        "line": 25,
+        "text": "ใส่ .btn:hover ให้ปุ่มเปลี่ยนสีเมื่อเอาเมาส์ชี้"
+      },
+      {
+        "line": 28,
+        "text": "ใส่ @media (max-width: 600px) เปลี่ยน .menu เป็น column ให้สวยบนมือถือ"
+      }
+    ],
+    "tests": [
+      {
+        "name": "ป้าย .hero พื้นสีม่วง",
+        "assert": "dom.style('.hero', 'background-color') === 'rgb(108, 92, 231)' && dom.style('.hero', 'color') === 'rgb(255, 255, 255)'",
+        "failMessage": "ลองเติม background: #6c5ce7; และ color: white; ใน .hero นะ"
+      },
+      {
+        "name": "แถว .menu ใช้ Flexbox และมี gap",
+        "assert": "dom.style('.menu', 'display') === 'flex' && parseInt(dom.style('.menu', 'column-gap'), 10) >= 8",
+        "failMessage": "ลองเพิ่ม display: flex; และ gap: 12px; ข้างใน .menu นะ"
+      },
+      {
+        "name": "การ์ด .card มี padding และมุมโค้งมน",
+        "assert": "parseInt(dom.style('.card', 'padding-top'), 10) >= 12 && parseInt(dom.style('.card', 'border-top-left-radius'), 10) >= 8",
+        "failMessage": "ลองเติม padding: 16px; และ border-radius: 12px; ใน .card นะ"
+      },
+      {
+        "name": "ปุ่ม .btn มีลูกเล่น :hover",
+        "assert": "/\\.btn:hover\\s*\\{[\\s\\S]*\\}/.test(source.css)",
+        "failMessage": "ลองเพิ่ม .btn:hover { background: #00b894; } ให้ปุ่มเปลี่ยนสีตอนชี้เมาส์นะ"
+      },
+      {
+        "name": "รองรับมือถือด้วย @media (max-width: 600px)",
+        "assert": "/@media[\\s\\S]*flex-direction\\s*:\\s*column/.test(source.css)",
+        "failMessage": "ลองเพิ่ม @media (max-width: 600px) { .menu { flex-direction: column; } } ท้ายไฟล์นะ"
+      }
+    ],
+    "hints": [
+      "ทำทีละข้อตาม Checklist ด้านบน: .hero → .menu → .card → .btn:hover → @media",
+      "เช็กให้ครบทุกจุด: สี #6c5ce7 ใน .hero, display: flex ใน .menu, padding+border-radius ใน .card, .btn:hover และ @media"
+    ],
+    "snippets": [
+      {
+        "label": ".btn:hover",
+        "code": ".btn:hover {\n  background: #00b894;\n}"
+      },
+      {
+        "label": "@media มือถือ",
+        "code": "@media (max-width: 600px) {\n  .menu {\n    flex-direction: column;\n  }\n}"
+      }
+    ],
+    "boss": {
+      "name": "เจ้าบั๊กไร้สีสัน",
+      "taunt": "ฮ่า ๆ หน้าร้านป้าแดงจืดชืดแถมเปิดบนมือถือก็เละเทะ ไม่มีลูกค้าคนไหนอยากซื้อหรอก!",
+      "hitLine": "อ๊าก! ร้านเริ่มสวยและจัดระเบียบดีขึ้นแล้ว พลังสีเทาของข้าลดลง!",
+      "defeatLine": "โอ้โห สวยทุกขนาดจอเลย! ข้ายอมแพ้แล้ว!"
+    },
+    "recap": "ยินดีด้วย! คุณใช้ CSS แปลงโฉมร้านขนมป้าแดงให้สวยงาม รองรับมือถือ และปราบ Boss โลก 2 สำเร็จ!",
+    "realWorld": "ชุดสไตล์นี้คือพื้นฐานจริงของ Responsive Card Layout ที่ใช้ในร้านค้าออนไลน์ทุกแห่ง",
+    "rewards": {
+      "xp": 50,
+      "coins": 20
+    }
+  },
+  {
+    "id": "w3-l1",
+    "world": 3,
+    "order": 1,
+    "title": "ไฟฟ้าที่ทำให้ร้านขยับได้ (console.log)",
+    "type": "code",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "js.console"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ยินดีต้อนรับสู่โรงงานกลไก! ร้านป้าแดงสวยแล้ว แต่ยังกดคิดเงินไม่ได้เพราะยังไม่มีไฟฟ้า",
+        "มาเปิดสวิตช์ JavaScript บรรทัดแรกด้วยคำสั่ง console.log เพื่อส่งข้อความทักทายกันเถอะ!"
+      ]
+    },
+    "analogy": "JavaScript คือไฟฟ้าและกลไกในร้าน ส่วน console.log เหมือนวิทยุสื่อสารไว้เช็กข้อความจากระบบ",
+    "instructions": "ใช้คำสั่ง console.log('สวัสดีร้านขนมป้าแดง') ในไฟล์ script.js เพื่อแสดงข้อความใน Console",
+    "starterCode": {
+      "script.js": "// พิมพ์คำสั่ง console.log ด้านล่างนี้",
+      "index.html": "<h2>โรงงานกลไก JavaScript ⚡</h2>\n<p>ดูข้อความที่ส่งออกมาได้ในแถบ Console ด้านล่าง</p>"
+    },
+    "solution": {
+      "script.js": "console.log('สวัสดีร้านขนมป้าแดง');",
+      "index.html": "<h2>โรงงานกลไก JavaScript ⚡</h2>\n<p>ดูข้อความที่ส่งออกมาได้ในแถบ Console ด้านล่าง</p>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "console.log('...') ใช้พิมพ์ข้อความหรือค่าตัวแปรออกมาดูในหน้าต่าง Console"
+      }
+    ],
+    "tests": [
+      {
+        "name": "แสดงข้อความ สวัสดีร้านขนมป้าแดง ใน Console",
+        "assert": "console.logs().some(msg => msg.includes('สวัสดีร้านขนมป้าแดง'))",
+        "failMessage": "ลองเขียน console.log('สวัสดีร้านขนมป้าแดง'); ในไฟล์ script.js นะ"
+      }
+    ],
+    "hints": [
+      "คำสั่งแสดงข้อความใน Console คือ console.log(...) โดยใส่เครื่องหมายคำพูดครอบข้อความ",
+      "พิมพ์ console.log('สวัสดีร้านขนมป้าแดง'); แล้วกดปุ่มตรวจคำตอบ"
+    ],
+    "snippets": [
+      {
+        "label": "console.log('')",
+        "code": "console.log('สวัสดีร้านขนมป้าแดง');"
+      }
+    ],
+    "recap": "console.log(...) เป็นเครื่องมือคู่ใจของโปรแกรมเมอร์สำหรับดูผลลัพธ์และตรวจสอบการทำงานของโค้ด",
+    "realWorld": "นักพัฒนา JavaScript ใช้ console.log เช็กค่าข้อมูลทุกวันตอนสร้างฟีเจอร์หรือไล่หาบั๊ก",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l2",
+    "world": 3,
+    "order": 2,
+    "title": "กล่องติดป้ายชื่อ (let และ const)",
+    "type": "code",
+    "runtime": "js",
+    "widget": "code-stepper",
+    "codeStepperData": {
+      "title": "ดูการทำงานทีละบรรทัด — กล่องติดป้ายชื่อ",
+      "codeLines": [
+        "const shopName = 'ร้านขนมป้าแดง';",
+        "let total = 20;",
+        "total = total + 25;",
+        "console.log(total);"
+      ],
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "สร้างกล่องล็อก const ชื่อ shopName เก็บชื่อร้านไว้",
+          "variables": {
+            "shopName": "'ร้านขนมป้าแดง'"
+          }
+        },
+        {
+          "line": 2,
+          "explanation": "สร้างกล่อง let ชื่อ total เริ่มต้นเก็บเลข 20",
+          "variables": {
+            "shopName": "'ร้านขนมป้าแดง'",
+            "total": "20"
+          }
+        },
+        {
+          "line": 3,
+          "explanation": "หยิบค่าเดิม 20 มาบวก 25 แล้วเก็บค่าใหม่ 45 ลงกล่อง total",
+          "variables": {
+            "shopName": "'ร้านขนมป้าแดง'",
+            "total": "45"
+          }
+        },
+        {
+          "line": 4,
+          "explanation": "แสดงค่าในกล่อง total ออกทาง Console ได้เลข 45",
+          "variables": {
+            "shopName": "'ร้านขนมป้าแดง'",
+            "total": "45"
+          },
+          "output": "45"
+        }
+      ]
+    },
+    "estimatedMinutes": 4,
+    "concepts": [
+      "js.variables"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ถ้าอยากจำชื่อร้านกับราคาขนมไว้คำนวณ เราต้องเก็บลงในกล่องติดป้ายชื่อที่เรียกว่า Variable",
+        "ลองกดดู Step-by-step ด้านล่าง แล้วสร้างตัวแปร shopName และ price ใน script.js กัน!"
+      ]
+    },
+    "analogy": "Variable เหมือนกล่องติดป้ายชื่อ — const คือกล่องล็อกห้ามเปลี่ยนค่า ส่วน let คือกล่องที่เปลี่ยนค่าทีหลังได้",
+    "instructions": "สร้าง const shopName = 'ร้านขนมป้าแดง' และ let price = 25 แล้ว console.log(price)",
+    "starterCode": {
+      "script.js": "// สร้างตัวแปร shopName และ price แล้วแสดง price ใน Console",
+      "index.html": "<h2>กล่องเก็บข้อมูล (Variables) 📦</h2>"
+    },
+    "solution": {
+      "script.js": "const shopName = 'ร้านขนมป้าแดง';\nlet price = 25;\nconsole.log(price);",
+      "index.html": "<h2>กล่องเก็บข้อมูล (Variables) 📦</h2>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "const shopName = 'ร้านขนมป้าแดง'; ใช้เก็บค่าคงที่ที่ไม่เปลี่ยนบ่อย"
+      },
+      {
+        "line": 2,
+        "text": "let price = 25; ใช้เก็บตัวเลขราคาที่อาจปรับเปลี่ยนได้ในอนาคต"
+      },
+      {
+        "line": 3,
+        "text": "console.log(price); แสดงค่า 25 จากกล่อง price ออกมาดู"
+      }
+    ],
+    "tests": [
+      {
+        "name": "ประกาศ const shopName เป็น ร้านขนมป้าแดง",
+        "assert": "/const\\s+shopName\\s*=\\s*['\"]ร้านขนมป้าแดง['\"]/.test(source.js)",
+        "failMessage": "ลองประกาศ const shopName = 'ร้านขนมป้าแดง'; ในไฟล์ script.js นะ"
+      },
+      {
+        "name": "ประกาศ let price เป็น 25 และแสดงออก Console",
+        "assert": "/let\\s+price\\s*=\\s*25/.test(source.js) && console.logs().includes('25')",
+        "failMessage": "ลองประกาศ let price = 25; แล้วตามด้วย console.log(price); นะ"
+      }
+    ],
+    "hints": [
+      "ใช้ const สำหรับชื่อร้าน (ข้อความในเครื่องหมายคำพูด) และ let สำหรับตัวเลข 25",
+      "พิมพ์ const shopName = 'ร้านขนมป้าแดง'; ต่อด้วย let price = 25; และ console.log(price);"
+    ],
+    "snippets": [
+      {
+        "label": "const shopName",
+        "code": "const shopName = 'ร้านขนมป้าแดง';"
+      },
+      {
+        "label": "let price = 25;",
+        "code": "let price = 25;"
+      }
+    ],
+    "recap": "ใช้ const เมื่อค่าไม่เปลี่ยน และใช้ let เมื่อค่าต้องเปลี่ยนได้ เช่น ยอดรวมในตะกร้า",
+    "realWorld": "แอปขายของเก็บชื่อร้านด้วย const และเก็บจำนวนสินค้าในตะกร้าด้วย let เพื่อให้เพิ่มลดได้",
+    "rewards": {
+      "xp": 15,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l3",
+    "world": 3,
+    "order": 3,
+    "title": "ของในกล่องมีกี่ชนิด (String, Number, Boolean)",
+    "type": "quiz",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "js.types"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ของที่ใส่ลงกล่องตัวแปรมี 3 ชนิดหลัก ๆ คือ ข้อความ (String), ตัวเลข (Number) และ จริง/เท็จ (Boolean)",
+        "แยกชนิดข้อมูลให้ออกก่อน จะได้ไม่เผลอเอาข้อความมาบวกเลขจนงงนะ!"
+      ]
+    },
+    "analogy": "String เหมือนป้ายข้อความ Number เหมือนเหรียญตัวเลขไว้บวกลบ และ Boolean เหมือนสวิตช์เปิด-ปิด (true/false)",
+    "instructions": "เลือกข้อที่จับคู่ชนิดข้อมูล JavaScript ได้ถูกต้องทั้ง 3 ชนิด",
+    "solution": {
+      "answer.txt": "'ขนมชั้น' (String), 20 (Number), true (Boolean)"
+    },
+    "solutionExplanation": [
+      {
+        "text": "String ต้องอยู่ในเครื่องหมายคำพูด เช่น 'ขนมชั้น'"
+      },
+      {
+        "text": "Number เป็นตัวเลขล้วนไม่มีเครื่องหมายคำพูด เช่น 20 และ Boolean มีแค่ true หรือ false"
+      }
+    ],
+    "hints": [
+      "String จะมีเครื่องหมายคำพูดครอบ ส่วน Number เป็นตัวเลขล้วน และ Boolean คือ true หรือ false",
+      "มองหาตัวเลือกที่มี 'ขนมชั้น', 20 และ true"
+    ],
+    "quiz": {
+      "question": "ข้อใดเรียงชนิดข้อมูล String, Number และ Boolean ได้ถูกต้อง?",
+      "options": [
+        {
+          "id": "opt-correct",
+          "label": "'ขนมชั้น' (String), 20 (Number), true (Boolean)",
+          "feedback": "เป๊ะมาก! ข้อความมีคำพูด ตัวเลขไม่มีคำพูด และสวิตช์จริง/เท็จคือ true/false"
+        },
+        {
+          "id": "opt-quoted-num",
+          "label": "20 (String), 'ขนมชั้น' (Number), 'true' (Boolean)",
+          "feedback": "สลับกันอยู่นะ! ตัวเลข 20 ไม่มีเครื่องหมายคำพูดคือ Number ส่วนข้อความในคำพูดคือ String"
+        },
+        {
+          "id": "opt-all-string",
+          "label": "'ขนมชั้น' (String), '20' (Number), 'yes' (Boolean)",
+          "feedback": "เกือบแล้ว! '20' ที่มีเครื่องหมายคำพูดเป็น String และ Boolean ใช้ true หรือ false เท่านั้น"
+        }
+      ],
+      "correctOptionId": "opt-correct"
+    },
+    "recap": "ชนิดข้อมูลพื้นฐาน 3 แบบใน JavaScript คือ String (ข้อความ), Number (ตัวเลข) และ Boolean (true/false)",
+    "realWorld": "ข้อมูลสินค้า 1 ชิ้นใช้ครบทั้ง 3 ชนิด: ชื่อสินค้า (String), ราคา (Number), พร้อมขายไหม (Boolean)",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l4",
+    "world": 3,
+    "order": 4,
+    "title": "เครื่องคิดเลขจิ๋ว (+, -, *, /)",
+    "type": "fill",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "js.operators"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ลูกค้าซื้อขนมชั้น 3 กล่อง กล่องละ 20 บาท แล้วได้ส่วนลด 10 บาท!",
+        "มาเติมเครื่องหมายคูณ (*) และลบ (-) ให้ JavaScript คำนวณยอดสุทธิให้ป้ากัน"
+      ]
+    },
+    "analogy": "ตัวดำเนินการคณิตศาสตร์ใน JS เหมือนปุ่มบนเครื่องคิดเลข ใช้ * แทนคูณ และ / แทนหาร",
+    "instructions": "เติมเครื่องหมายคณิตศาสตร์ให้คำนวณ (20 คูณ 3) แล้วลบส่วนลด 10 ได้เท่ากับ 50",
+    "solution": {
+      "index.html": "<script>\n  const subtotal = 20 * 3;\n  const finalPrice = subtotal - 10;\n  console.log(finalPrice);\n</script>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 2,
+        "text": "ใช้เครื่องหมาย * เพื่อคูณราคา 20 บาทกับจำนวน 3 กล่อง ได้ 60"
+      },
+      {
+        "line": 3,
+        "text": "ใช้เครื่องหมาย - เพื่อหักส่วนลด 10 บาท เหลือ 50 บาท"
+      }
+    ],
+    "hints": [
+      "เครื่องหมายคูณในภาษาคอมพิวเตอร์ไม่ใช่ตัว x แต่เป็นดอกจัน *",
+      "ช่องแรกใส่ * และช่องสองใส่ -"
+    ],
+    "fill": {
+      "template": "<script>\n  const subtotal = 20 {{mul}} 3;\n  const finalPrice = subtotal {{sub}} 10;\n  console.log(finalPrice);\n</script>",
+      "blanks": [
+        {
+          "id": "mul",
+          "placeholder": "เครื่องหมายคูณ",
+          "answer": "*",
+          "failMessage": "ใน JavaScript ใช้เครื่องหมายดอกจัน * แทนการคูณนะ"
+        },
+        {
+          "id": "sub",
+          "placeholder": "เครื่องหมายลบ",
+          "answer": "-",
+          "failMessage": "การหักส่วนลดใช้เครื่องหมายลบ - นะ"
+        }
+      ]
+    },
+    "recap": "JavaScript ใช้ +, -, *, / คำนวณตัวเลขเหมือนเครื่องคิดเลขอัตโนมัติ",
+    "realWorld": "หน้าตะกร้าสินค้าใช้สูตร ราคา * จำนวน - ส่วนลด คำนวณยอดชำระให้ลูกค้าแบบเรียลไทม์",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l5",
+    "world": 3,
+    "order": 5,
+    "title": "ข้อความผสมตัวแปร (Template String)",
+    "type": "code",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "js.template-string"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "เวลาออกใบเสร็จ เราอยากใส่ชื่อเมนูและราคาแทรกลงไปในประโยคสวย ๆ",
+        "ใช้เครื่องหมาย Backtick (` `) คู่กับ ${ตัวแปร} เพื่อเสียบค่าตัวแปรลงในข้อความได้ง่ายมาก!"
+      ]
+    },
+    "analogy": "Template String เหมือนแบบฟอร์มใบเสร็จที่มีช่องว่าง ${...} ให้เสียบชื่อและราคาลงไปอัตโนมัติ",
+    "instructions": "สร้างตัวแปร summary ด้วย Template String ให้แสดงข้อความ \"เมนู: ขนมชั้น ราคา 20 บาท\" ใน Console",
+    "starterCode": {
+      "script.js": "const item = 'ขนมชั้น';\nconst price = 20;\nconst summary = '';\nconsole.log(summary);",
+      "index.html": "<h2>ออกใบเสร็จอัตโนมัติ 🧾</h2>"
+    },
+    "solution": {
+      "script.js": "const item = 'ขนมชั้น';\nconst price = 20;\nconst summary = `เมนู: ${item} ราคา ${price} บาท`;\nconsole.log(summary);",
+      "index.html": "<h2>ออกใบเสร็จอัตโนมัติ 🧾</h2>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 3,
+        "text": "ครอบข้อความด้วย Backtick ` ` แล้วเสียบตัวแปรด้วย ${item} และ ${price}"
+      }
+    ],
+    "tests": [
+      {
+        "name": "ใช้ Template String (`...${...}`)",
+        "assert": "source.js.includes('`') && source.js.includes('${')",
+        "failMessage": "ลองเปลี่ยนเครื่องหมายคำพูดเป็น Backtick (` `) แล้วแทรกตัวแปรด้วย ${item} และ ${price} นะ"
+      },
+      {
+        "name": "แสดงข้อความ \"เมนู: ขนมชั้น ราคา 20 บาท\" ใน Console",
+        "assert": "console.logs().includes('เมนู: ขนมชั้น ราคา 20 บาท')",
+        "failMessage": "เช็กข้อความใน Console ให้ตรงกับ \"เมนู: ขนมชั้น ราคา 20 บาท\" เป๊ะ ๆ นะ"
+      }
+    ],
+    "hints": [
+      "Backtick (`) อยู่ปุ่มซ้ายบนของคีย์บอร์ด (ปุ่มเดียวกับตัว _ หรือ ~)",
+      "แก้บรรทัด summary เป็น const summary = `เมนู: ${item} ราคา ${price} บาท`;"
+    ],
+    "snippets": [
+      {
+        "label": "`เมนู: ${item} ราคา ${price} บาท`",
+        "code": "`เมนู: ${item} ราคา ${price} บาท`"
+      }
+    ],
+    "recap": "Template String (`...${var}...`) ทำให้ประกอบข้อความผสมตัวแปรอ่านง่ายกว่าการบวกสตริง",
+    "realWorld": "ข้อความทักทายเช่น \"สวัสดีคุณสมชาย ยอดรวม 120 บาท\" ในแอปธนาคารและร้านค้าใช้ Template String",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l6",
+    "world": 3,
+    "order": 6,
+    "title": "ทางแยกตัดสินใจ (if / else)",
+    "type": "code",
+    "runtime": "js",
+    "widget": "code-stepper",
+    "codeStepperData": {
+      "title": "ดูการทำงานทีละบรรทัด — ทางแยก if / else",
+      "codeLines": [
+        "const total = 120;",
+        "if (total >= 100) {",
+        "  console.log('ส่งฟรี!');",
+        "} else {",
+        "  console.log('ค่าส่ง 20 บาท');",
+        "}"
+      ],
+      "steps": [
+        {
+          "line": 1,
+          "explanation": "เก็บยอดซื้อ 120 บาทลงกล่อง total",
+          "variables": {
+            "total": "120"
+          }
+        },
+        {
+          "line": 2,
+          "explanation": "ตรวจเงื่อนไข 120 >= 100 ว่าเป็นจริงหรือไม่ — เป็นจริง (true)!",
+          "variables": {
+            "total": "120",
+            "total >= 100": "true"
+          }
+        },
+        {
+          "line": 3,
+          "explanation": "เลือกเดินเข้าทาง if แล้วแสดงข้อความ ส่งฟรี! ออกทาง Console",
+          "variables": {
+            "total": "120"
+          },
+          "output": "ส่งฟรี!"
+        }
+      ]
+    },
+    "estimatedMinutes": 5,
+    "concepts": [
+      "js.conditionals"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ป้าแดงจัดโปรใหม่: ซื้อครบ 100 บาทขึ้นไปส่งฟรี! ถ้าน้อยกว่านั้นคิดค่าส่ง 20 บาท",
+        "มาใช้ทางแยก if / else ให้โปรแกรมตัดสินใจให้ลูกค้าอัตโนมัติกันเถอะ"
+      ]
+    },
+    "analogy": "if / else เหมือนทางแยกถนน — ถ้าเงื่อนไขเป็นจริงไปทางซ้าย (if) ถ้าไม่ใช่ไปทางขวา (else)",
+    "instructions": "เขียน if / else ตรวจว่า total >= 100 ให้ console.log('ส่งฟรี!') มิฉะนั้น console.log('ค่าส่ง 20 บาท')",
+    "starterCode": {
+      "script.js": "const total = 120;\n// เขียน if / else ด้านล่างนี้",
+      "index.html": "<h2>โปรส่งฟรีเมื่อซื้อครบ 100 บาท 🚚</h2>"
+    },
+    "solution": {
+      "script.js": "const total = 120;\nif (total >= 100) {\n  console.log('ส่งฟรี!');\n} else {\n  console.log('ค่าส่ง 20 บาท');\n}",
+      "index.html": "<h2>โปรส่งฟรีเมื่อซื้อครบ 100 บาท 🚚</h2>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 2,
+        "text": "if (total >= 100) ตรวจว่ายอดซื้อตั้งแต่ 100 บาทขึ้นไปหรือไม่"
+      },
+      {
+        "line": 3,
+        "text": "เมื่อเงื่อนไขเป็นจริงจะทำงานในปีกกาแรกและข้ามบล็อก else ไปเลย"
+      }
+    ],
+    "tests": [
+      {
+        "name": "มีโครงสร้าง if และ else",
+        "assert": "source.js.includes('if') && source.js.includes('else')",
+        "failMessage": "ลองเขียนให้ครบทั้งบล็อก if (...) { ... } และ else { ... } นะ"
+      },
+      {
+        "name": "แสดงข้อความ ส่งฟรี! เมื่อ total = 120",
+        "assert": "console.logs().includes('ส่งฟรี!')",
+        "failMessage": "เมื่อ total เป็น 120 ควรแสดงคำว่า 'ส่งฟรี!' ใน Console นะ"
+      }
+    ],
+    "hints": [
+      "โครงสร้างคือ if (เงื่อนไข) { ... } else { ... }",
+      "เขียน if (total >= 100) { console.log('ส่งฟรี!'); } else { console.log('ค่าส่ง 20 บาท'); }"
+    ],
+    "snippets": [
+      {
+        "label": "if / else",
+        "code": "if (total >= 100) {\n  console.log('ส่งฟรี!');\n} else {\n  console.log('ค่าส่ง 20 บาท');\n}"
+      }
+    ],
+    "recap": "if / else ช่วยให้โปรแกรมเลือกทำงานตามเงื่อนไขที่กำหนดได้เหมือนทางแยกอัตโนมัติ",
+    "realWorld": "ระบบเช็กคูปองส่งฟรี เช็กรหัสผ่าน และเช็กสินค้าหมดสต็อกทั้งหมดใช้ if / else",
+    "rewards": {
+      "xp": 15,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l7",
+    "world": 3,
+    "order": 7,
+    "title": "ทายเส้นทางของหุ่นยนต์ (Predict if/else)",
+    "type": "predict",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "js.conditionals",
+      "js.comparison"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ก่อนปล่อยหุ่นยนต์แคชเชียร์ออกไปทำงาน มาลองอ่านโค้ดแล้วทายดูว่ามันจะพิมพ์คำว่าอะไร",
+        "สังเกตเครื่องหมาย === (เท่ากันเป๊ะ) และเงื่อนไขให้ดีนะ!"
+      ]
+    },
+    "analogy": "เครื่องหมาย === เหมือนแว่นขยายที่ตรวจว่าค่าสองฝั่งเหมือนกันเป๊ะทั้งตัวเลขและชนิดข้อมูล",
+    "instructions": "อ่านโค้ด JavaScript ด้านล่างแล้วทายผลลัพธ์ที่จะแสดงใน Console",
+    "solution": {
+      "answer.txt": "ยังเปิดรับออเดอร์"
+    },
+    "solutionExplanation": [
+      {
+        "text": "stock มีค่าเป็น 5 ดังนั้น stock === 0 เป็นเท็จ (false)"
+      },
+      {
+        "text": "โปรแกรมจึงข้าม if ไปทำงานในบล็อก else แสดงข้อความ ยังเปิดรับออเดอร์"
+      }
+    ],
+    "hints": [
+      "ดูบรรทัดแรกก่อนว่ากล่อง stock เก็บเลขอะไรไว้",
+      "5 === 0 เป็นเท็จ ดังนั้นโค้ดจะข้าม if ไปทำคำสั่งใน else"
+    ],
+    "predict": {
+      "codeSnippet": "const stock = 5;\nif (stock === 0) {\n  console.log('ขนมหมดแล้ว');\n} else {\n  console.log('ยังเปิดรับออเดอร์');\n}",
+      "language": "js",
+      "question": "เมื่อรันโค้ดด้านบน Console จะแสดงข้อความใด?",
+      "options": [
+        {
+          "id": "opt-soldout",
+          "label": "ขนมหมดแล้ว",
+          "feedback": "ลองดูค่า stock = 5 อีกทีนะ 5 เท่ากับ 0 หรือเปล่า?"
+        },
+        {
+          "id": "opt-open",
+          "label": "ยังเปิดรับออเดอร์",
+          "feedback": "เยี่ยมมาก! เพราะ stock เป็น 5 ไม่เท่ากับ 0 โปรแกรมจึงเดินเข้าทาง else"
+        },
+        {
+          "id": "opt-both",
+          "label": "แสดงทั้งสองข้อความพร้อมกัน",
+          "feedback": "if / else จะเลือกเดินเพียงทางเดียวเท่านั้น ลองเช็กว่า 5 === 0 จริงหรือเท็จนะ"
+        }
+      ],
+      "correctOptionId": "opt-open"
+    },
+    "recap": "ใช้ === เพื่อเปรียบเทียบความเท่ากันอย่างแม่นยำ และ if / else จะเลือกทำงานเพียงทางเดียวเสมอ",
+    "realWorld": "ปุ่ม \"สินค้าหมด\" บนเว็บขายของเช็กเงื่อนไข if (stock === 0) แบบนี้เลย",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l8",
+    "world": 3,
+    "order": 8,
+    "title": "ซ่อมกล่อง const ที่ดื้อไม่ยอมเปลี่ยนค่า",
+    "type": "bughunt",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "js.variables",
+      "js.debugging"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "เครื่องคิดเงินสะดุด! มีคนเผลอใช้ const เก็บยอดรวม cartTotal แล้วพยายามบวกราคาเพิ่มทีหลัง",
+        "กล่อง const ล็อกค่าไว้เปลี่ยนไม่ได้ ช่วยเปลี่ยนเป็น let ให้ยอดรวมอัปเดตเป็น 65 บาททีนะ"
+      ]
+    },
+    "analogy": "const เหมือนกล่องติดแม่กุญแจ ถ้าอยากเพิ่มเงินในกระปุกทีหลังต้องใช้กล่องแบบ let",
+    "instructions": "แก้คำสั่งประกาศตัวแปรบรรทัดที่ 1 จาก const เป็น let เพื่อให้บวกเพิ่มเป็น 65 ได้สำเร็จ",
+    "starterCode": {
+      "script.js": "const cartTotal = 20;\ncartTotal = cartTotal + 45;\nconsole.log(cartTotal);",
+      "index.html": "<h2>ซ่อมกล่องยอดรวมในตะกร้า 🔧</h2>"
+    },
+    "solution": {
+      "script.js": "let cartTotal = 20;\ncartTotal = cartTotal + 45;\nconsole.log(cartTotal);",
+      "index.html": "<h2>ซ่อมกล่องยอดรวมในตะกร้า 🔧</h2>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "เปลี่ยน const เป็น let เพื่อให้ตัวแปร cartTotal สามารถรับค่าใหม่ในบรรทัดที่ 2 ได้"
+      }
+    ],
+    "tests": [
+      {
+        "name": "ใช้ let ประกาศ cartTotal",
+        "assert": "/let\\s+cartTotal/.test(source.js)",
+        "failMessage": "ลองเปลี่ยนบรรทัดที่ 1 จาก const cartTotal เป็น let cartTotal นะ"
+      },
+      {
+        "name": "แสดงยอดรวม 65 ใน Console",
+        "assert": "console.logs().includes('65')",
+        "failMessage": "เมื่อเปลี่ยนเป็น let แล้ว บรรทัดที่ 2 จะบวก 20 + 45 ได้ 65 ใน Console"
+      }
+    ],
+    "hints": [
+      "ดูที่บรรทัดที่ 1 ตัวแปรที่ต้องเปลี่ยนค่าทีหลังควรประกาศด้วย let แทน const",
+      "แก้บรรทัดที่ 1 เป็น let cartTotal = 20;"
+    ],
+    "snippets": [
+      {
+        "label": "let cartTotal = 20;",
+        "code": "let cartTotal = 20;"
+      }
+    ],
+    "bugLine": 1,
+    "recap": "เมื่อเจอ error เกี่ยวกับ constant variable แปลว่าเราพยายามเปลี่ยนค่ากล่อง const ให้สลับไปใช้ let",
+    "realWorld": "ตัวนับคะแนน ยอดรวมตะกร้า และสถานะโหลดข้อมูลต้องประกาศด้วย let เพราะค่าจะเปลี่ยนตลอดเวลา",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l9",
+    "world": 3,
+    "order": 9,
+    "title": "สูตรอาหารสำเร็จรูป (Function)",
+    "type": "blocks",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "js.functions"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ถ้าต้องเขียนโค้ดทักทายลูกค้าซ้ำ ๆ หลายจุด คงเมื่อยมือแย่เลย!",
+        "มารวมชุดคำสั่งไว้ในสูตรอาหารที่ชื่อ Function แล้วเรียกใช้งานได้ทุกเมื่อกัน"
+      ]
+    },
+    "analogy": "Function เหมือนสูตรอาหาร เขียนขั้นตอนเก็บไว้ครั้งเดียว อยากกินเมื่อไหร่ก็แค่เรียกชื่อสูตร",
+    "instructions": "เรียงบล็อกเพื่อสร้างฟังก์ชัน greet() และเรียกใช้งาน greet() ให้ครบขั้นตอน",
+    "solution": {
+      "index.html": "<script>\nfunction greet() {\n  console.log('ยินดีต้อนรับสู่ร้านขนมป้าแดง!');\n}\ngreet();\n</script>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 2,
+        "text": "เริ่มประกาศสูตรอาหารด้วย function greet() {"
+      },
+      {
+        "line": 3,
+        "text": "วางคำสั่งที่ต้องการให้ทำซ้ำไว้ข้างในวงเล็บปีกกา"
+      },
+      {
+        "line": 5,
+        "text": "เรียกใช้งานสูตรด้วย greet(); เพื่อให้คำสั่งข้างในเริ่มทำงานจริง"
+      }
+    ],
+    "hints": [
+      "ต้องสร้างสูตร function greet() { ... } ให้เสร็จก่อน แล้วค่อยเรียกใช้ greet(); เป็นขั้นตอนสุดท้าย",
+      "ลำดับคือ <script>function greet() { → console.log(...) → } → greet();</script>"
+    ],
+    "blocks": {
+      "items": [
+        {
+          "id": "open-fn",
+          "code": "<script>function greet() {",
+          "label": "ประกาศชื่อสูตรฟังก์ชัน greet"
+        },
+        {
+          "id": "body-fn",
+          "code": "  console.log('ยินดีต้อนรับสู่ร้านขนมป้าแดง!');",
+          "label": "คำสั่งภายในสูตร"
+        },
+        {
+          "id": "close-fn",
+          "code": "}",
+          "label": "ปิดกรอบสูตรฟังก์ชัน"
+        },
+        {
+          "id": "call-fn",
+          "code": "greet();</script>",
+          "label": "กดเรียกใช้งานสูตร"
+        }
+      ],
+      "initialOrder": [
+        "call-fn",
+        "open-fn",
+        "close-fn",
+        "body-fn"
+      ],
+      "correctOrder": [
+        "open-fn",
+        "body-fn",
+        "close-fn",
+        "call-fn"
+      ],
+      "failMessage": "ลองเรียงจาก ประกาศฟังก์ชัน → คำสั่งด้านใน → ปิดปีกกา } → เรียกใช้งาน greet(); นะ"
+    },
+    "recap": "Function คือการห่อชุดคำสั่งไว้ในชื่อเดียว เพื่อเรียกใช้ซ้ำได้อย่างเป็นระเบียบ",
+    "realWorld": "ปุ่มกดทุกปุ่มในเว็บแอปจะผูกกับ Function เช่น handleAddToCart() หรือ handleCheckout()",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l10",
+    "world": 3,
+    "order": 10,
+    "title": "สูตรรับวัตถุดิบแล้วส่งผลกลับ (return)",
+    "type": "code",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 5,
+    "concepts": [
+      "js.functions",
+      "js.return"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ฟังก์ชันจะเก่งขึ้นอีกเยอะเมื่อรับวัตถุดิบ (Parameter) เข้ามาคำนวณแล้วส่งผลลัพธ์กลับด้วย return!",
+        "ช่วยเขียนฟังก์ชัน calcPrice(price, qty) ที่คืนค่า price * qty ให้ป้าแดงทีนะ"
+      ]
+    },
+    "analogy": "Parameter คือวัตถุดิบที่ใส่เข้าหม้อ ส่วน return คือจานอาหารที่เชฟส่งออกมาให้ใช้งานต่อ",
+    "instructions": "เขียนฟังก์ชัน calcPrice(price, qty) ใน script.js ให้ return price * qty",
+    "starterCode": {
+      "script.js": "function calcPrice(price, qty) {\n  // คืนค่า price คูณ qty ตรงนี้\n}\nconsole.log(calcPrice(20, 3));",
+      "index.html": "<h2>สูตรคำนวณราคาสินค้า 🧮</h2>"
+    },
+    "solution": {
+      "script.js": "function calcPrice(price, qty) {\n  return price * qty;\n}\nconsole.log(calcPrice(20, 3));",
+      "index.html": "<h2>สูตรคำนวณราคาสินค้า 🧮</h2>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 2,
+        "text": "return price * qty; ส่งผลคูณกลับไปยังจุดที่เรียกฟังก์ชันทันที"
+      },
+      {
+        "line": 4,
+        "text": "calcPrice(20, 3) จึงได้ผลลัพธ์เป็น 60 และนำไปแสดงผลต่อได้"
+      }
+    ],
+    "tests": [
+      {
+        "name": "calcPrice(20, 3) คืนค่า 60",
+        "assert": "run('calcPrice', 20, 3) === 60",
+        "failMessage": "ลองเขียน return price * qty; ข้างในฟังก์ชัน calcPrice นะ"
+      },
+      {
+        "name": "calcPrice(45, 2) คืนค่า 90",
+        "assert": "run('calcPrice', 45, 2) === 90",
+        "failMessage": "อย่าใส่เลข 60 ตายตัวนะ ให้ใช้ตัวแปร price * qty เพื่อคำนวณได้ทุกออเดอร์"
+      }
+    ],
+    "hints": [
+      "คำสั่งส่งผลลัพธ์กลับจากฟังก์ชันคือ return ตามด้วยสูตรคำนวณ",
+      "พิมพ์ return price * qty; ข้างในวงเล็บปีกกาของ function calcPrice"
+    ],
+    "snippets": [
+      {
+        "label": "return price * qty;",
+        "code": "return price * qty;"
+      }
+    ],
+    "recap": "ฟังก์ชันที่รับ Parameter และใช้ return สามารถนำไปคำนวณกับข้อมูลใหม่ ๆ ได้ไม่จำกัด",
+    "realWorld": "ฟังก์ชันคำนวณ VAT ค่าส่ง และส่วนลดในระบบร้านค้าออนไลน์ล้วนรับค่าแล้ว return ยอดสุทธิ",
+    "rewards": {
+      "xp": 15,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l11",
+    "world": 3,
+    "order": 11,
+    "title": "ชั้นวางขนมเรียงช่อง (Array)",
+    "type": "code",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "js.arrays"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ถ้ามีเมนูขนม 10 อย่าง เราคงไม่สร้างตัวแปรแยก 10 กล่องให้วุ่นวาย!",
+        "เราใช้ Array [...] เหมือนชั้นวางของเรียงช่อง โดยช่องแรกสุดในโลกโค้ดเริ่มนับที่เลข 0"
+      ]
+    },
+    "analogy": "Array เหมือนชั้นวางของมีหมายเลขช่อง [0], [1], [2] เก็บรายการหลายชิ้นไว้ในชื่อเดียว",
+    "instructions": "สร้าง Array ชื่อ menu เก็บ ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง'] แล้ว console.log(menu[0])",
+    "starterCode": {
+      "script.js": "// สร้าง Array menu และแสดงช่องแรกสุด menu[0]",
+      "index.html": "<h2>ชั้นวางขนม Array 📚</h2>"
+    },
+    "solution": {
+      "script.js": "const menu = ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง'];\nconsole.log(menu[0]);",
+      "index.html": "<h2>ชั้นวางขนม Array 📚</h2>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "const menu = ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง']; สร้างรายการเมนู 3 ช่อง"
+      },
+      {
+        "line": 2,
+        "text": "menu[0] หยิบของในช่องแรกสุด (เลข index เริ่มจาก 0) ซึ่งก็คือ ขนมชั้น"
+      }
+    ],
+    "tests": [
+      {
+        "name": "สร้าง Array menu ที่มี 3 เมนู",
+        "assert": "source.js.includes('[') && source.js.includes('ขนมชั้น') && source.js.includes('ทองหยอด') && source.js.includes('ฝอยทอง')",
+        "failMessage": "ลองสร้าง const menu = ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง']; ใน script.js นะ"
+      },
+      {
+        "name": "แสดงค่าช่องแรกสุด menu[0] ใน Console",
+        "assert": "source.js.includes('menu[0]') && console.logs().includes('ขนมชั้น')",
+        "failMessage": "ลองใช้ console.log(menu[0]); เพื่อหยิบเมนูแรกสุดออกมาแสดงนะ"
+      }
+    ],
+    "hints": [
+      "Array ใช้เครื่องหมายก้ามปู [ ... ] และคั่นแต่ละชิ้นด้วยลูกน้ำ ,",
+      "พิมพ์ const menu = ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง']; ตามด้วย console.log(menu[0]);"
+    ],
+    "snippets": [
+      {
+        "label": "const menu = [...]",
+        "code": "const menu = ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง'];"
+      },
+      {
+        "label": "console.log(menu[0]);",
+        "code": "console.log(menu[0]);"
+      }
+    ],
+    "recap": "Array เก็บข้อมูลหลายชิ้นเรียงเป็นลำดับใน [ ] และหยิบใช้งานผ่านเลข index ที่เริ่มจาก 0",
+    "realWorld": "รายการสินค้าในหน้าเว็บ รายชื่อเพื่อนในแชท และเพลย์ลิสต์เพลงทั้งหมดเก็บเป็น Array",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l12",
+    "world": 3,
+    "order": 12,
+    "title": "เพิ่มขนมเข้าตะกร้า (.push & .length)",
+    "type": "fill",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 3,
+    "concepts": [
+      "js.arrays",
+      "js.array-methods"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "เวลาลูกค้ากดหยิบขนมเพิ่มลงตะกร้า เราใช้คำสั่ง .push() วางของต่อท้ายชั้นวางได้เลย!",
+        "แล้วเช็กจำนวนของทั้งหมดในตะกร้าได้ทันทีด้วย .length"
+      ]
+    },
+    "analogy": ".push() เหมือนหย่อนขนมชิ้นใหม่ลงท้ายตะกร้า ส่วน .length คือนับว่าตอนนี้ในตะกร้ามีกี่ชิ้น",
+    "instructions": "เติมคำสั่ง push และ length เพื่อเพิ่ม ข้าวเหนียวมะม่วง ลงใน cart แล้วนับจำนวนสินค้าทั้งหมด",
+    "solution": {
+      "index.html": "<script>\n  const cart = ['ขนมชั้น'];\n  cart.push('ข้าวเหนียวมะม่วง');\n  console.log(cart.length);\n</script>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 3,
+        "text": "cart.push('ข้าวเหนียวมะม่วง') เพิ่มสินค้าใหม่ต่อท้าย Array ทำให้มี 2 ชิ้น"
+      },
+      {
+        "line": 4,
+        "text": "cart.length อ่านจำนวนสมาชิกทั้งหมดใน Array ได้เลข 2"
+      }
+    ],
+    "hints": [
+      "คำสั่งดันของใหม่เข้าท้ายแถวคือ push และคำสั่งนับความยาวคือ length",
+      "ช่องแรกใส่ push และช่องสองใส่ length"
+    ],
+    "fill": {
+      "template": "<script>\n  const cart = ['ขนมชั้น'];\n  cart.{{addMethod}}('ข้าวเหนียวมะม่วง');\n  console.log(cart.{{countProp}});\n</script>",
+      "blanks": [
+        {
+          "id": "addMethod",
+          "placeholder": "คำสั่งเพิ่มของท้าย Array",
+          "answer": "push",
+          "failMessage": "การเพิ่มสมาชิกต่อท้าย Array ใช้คำสั่ง push นะ"
+        },
+        {
+          "id": "countProp",
+          "placeholder": "คุณสมบัตินับจำนวนใน Array",
+          "answer": "length",
+          "failMessage": "การนับจำนวนสมาชิกทั้งหมดใน Array ใช้คำว่า length นะ"
+        }
+      ]
+    },
+    "recap": "ใช้ .push() เพื่อเพิ่มข้อมูลใหม่ต่อท้าย Array และใช้ .length เพื่อดูจำนวนรายการทั้งหมด",
+    "realWorld": "ตัวเลขสีแดงบนไอคอนตะกร้าสินค้าใช้ cart.length แสดงจำนวนสินค้าที่ลูกค้าเลือกไว้",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l13",
+    "world": 3,
+    "order": 13,
+    "title": "สายพานในโรงงาน (for loop)",
+    "type": "code",
+    "runtime": "js",
+    "widget": "code-stepper",
+    "codeStepperData": {
+      "title": "ดูการทำงานทีละรอบ — สายพาน for loop",
+      "codeLines": [
+        "const prices = [20, 25, 45];",
+        "let total = 0;",
+        "for (const price of prices) {",
+        "  total = total + price;",
+        "}",
+        "console.log(total);"
+      ],
+      "steps": [
+        {
+          "line": 2,
+          "explanation": "เตรียมตะกร้ายอดรวม total เริ่มต้นที่ 0",
+          "variables": {
+            "total": "0"
+          }
+        },
+        {
+          "line": 4,
+          "explanation": "รอบที่ 1: สายพานส่งราคา 20 มาบวกกับ 0 ได้ 20",
+          "variables": {
+            "price": "20",
+            "total": "20"
+          }
+        },
+        {
+          "line": 4,
+          "explanation": "รอบที่ 2: สายพานส่งราคา 25 มาบวกกับ 20 ได้ 45",
+          "variables": {
+            "price": "25",
+            "total": "45"
+          }
+        },
+        {
+          "line": 4,
+          "explanation": "รอบที่ 3: สายพานส่งราคา 45 มาบวกกับ 45 ได้ 90",
+          "variables": {
+            "price": "45",
+            "total": "90"
+          }
+        },
+        {
+          "line": 6,
+          "explanation": "ครบลูปแล้ว! แสดงยอดรวมทั้งหมด 90 ออกทาง Console",
+          "variables": {
+            "total": "90"
+          },
+          "output": "90"
+        }
+      ]
+    },
+    "estimatedMinutes": 5,
+    "concepts": [
+      "js.loops"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ในตะกร้ามีราคาขนมหลายชิ้น [20, 25, 45] ถ้ามี 50 ชิ้นคงบวกด้วยมือไม่ไหว!",
+        "มาเดินสายพาน for (const price of prices) เพื่อบวกราคาทุกชิ้นอัตโนมัติกันเถอะ"
+      ]
+    },
+    "analogy": "Loop เหมือนสายพานในโรงงานที่หยิบสินค้าทีละชิ้นมาผ่านเครื่องคิดเงินจนครบทุกชิ้น",
+    "instructions": "เขียนลูป for (const price of prices) ใน script.js เพื่อบวกทุกค่ารวมใน total แล้ว console.log(total)",
+    "starterCode": {
+      "script.js": "const prices = [20, 25, 45];\nlet total = 0;\n// เขียน for loop บวกราคาทุกชิ้นลง total ตรงนี้\nconsole.log(total);",
+      "index.html": "<h2>สายพานคิดเงินอัตโนมัติ 🔄</h2>"
+    },
+    "solution": {
+      "script.js": "const prices = [20, 25, 45];\nlet total = 0;\nfor (const price of prices) {\n  total = total + price;\n}\nconsole.log(total);",
+      "index.html": "<h2>สายพานคิดเงินอัตโนมัติ 🔄</h2>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 3,
+        "text": "for (const price of prices) วนหยิบตัวเลขทีละตัวจาก Array prices ตั้งแต่ต้นจนจบ"
+      },
+      {
+        "line": 4,
+        "text": "total = total + price; สะสมยอดบวกทีละรอบจนครบ 20 + 25 + 45 = 90"
+      }
+    ],
+    "tests": [
+      {
+        "name": "ใช้ลูป for ในการวนรวมราคา",
+        "assert": "/for\\s*\\(/.test(source.js)",
+        "failMessage": "ลองใช้คำสั่งลูป for (const price of prices) { ... } เพื่อบวกราคาทีละชิ้นนะ"
+      },
+      {
+        "name": "แสดงผลรวม 90 ใน Console",
+        "assert": "console.logs().includes('90')",
+        "failMessage": "ยอดรวมของ [20, 25, 45] ควรเท่ากับ 90 ลองเช็กบรรทัด total = total + price; นะ"
+      }
+    ],
+    "hints": [
+      "กดดู Step-by-step ด้านล่างเพื่อเห็นการทำงานของลูปทีละรอบได้เลย",
+      "เขียน for (const price of prices) { total = total + price; } ก่อนบรรทัด console.log(total);"
+    ],
+    "snippets": [
+      {
+        "label": "for...of loop",
+        "code": "for (const price of prices) {\n  total = total + price;\n}"
+      }
+    ],
+    "recap": "for...of loop ช่วยวนจัดการข้อมูลทุกชิ้นใน Array ทีละตัวโดยไม่ต้องเขียนโค้ดซ้ำ",
+    "realWorld": "การคำนวณราคารวมในตะกร้าและแสดงการ์ดสินค้าทุกชิ้นบนหน้าเว็บใช้ Loop ทั้งหมด",
+    "rewards": {
+      "xp": 15,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l14",
+    "world": 3,
+    "order": 14,
+    "title": "บัตรประจำตัวขนม (Object)",
+    "type": "code",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "js.objects"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ขนม 1 ชิ้นมีทั้งชื่อ ราคา และจำนวนคงเหลือ ถ้าเก็บแยกหลายตัวแปรจะจับคู่ยากมาก",
+        "เราใช้ Object { ... } เหมือนบัตรประจำตัวที่รวมข้อมูลหลายช่องของสินค้าชิ้นเดียวไว้ด้วยกัน!"
+      ]
+    },
+    "analogy": "Object เหมือนบัตรประจำตัวสินค้า 1 ใบ มีช่อง name (ชื่อ) และช่อง price (ราคา) อยู่ในใบเดียวกัน",
+    "instructions": "สร้าง Object ชื่อ product ที่มี name: 'ขนมชั้น' และ price: 20 แล้ว console.log(product.name)",
+    "starterCode": {
+      "script.js": "// สร้าง Object product แล้วแสดง product.name ใน Console",
+      "index.html": "<h2>บัตรประจำตัวสินค้า (Object) 🪪</h2>"
+    },
+    "solution": {
+      "script.js": "const product = {\n  name: 'ขนมชั้น',\n  price: 20,\n};\nconsole.log(product.name);",
+      "index.html": "<h2>บัตรประจำตัวสินค้า (Object) 🪪</h2>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "สร้าง Object ด้วยวงเล็บปีกกา { ... } แล้วใส่คู่ key: value เช่น name และ price"
+      },
+      {
+        "line": 5,
+        "text": "ใช้จุด product.name เพื่อเปิดอ่านข้อมูลในช่อง name ของบัตร"
+      }
+    ],
+    "tests": [
+      {
+        "name": "สร้าง Object product ที่มี name และ price",
+        "assert": "source.js.includes('{') && source.js.includes('name') && source.js.includes('price')",
+        "failMessage": "ลองสร้าง const product = { name: 'ขนมชั้น', price: 20 }; ใน script.js นะ"
+      },
+      {
+        "name": "อ่านค่า product.name แสดง ขนมชั้น ใน Console",
+        "assert": "source.js.includes('product.name') && console.logs().includes('ขนมชั้น')",
+        "failMessage": "ลองใช้ console.log(product.name); เพื่อดึงชื่อขนมจาก Object ออกมาแสดงนะ"
+      }
+    ],
+    "hints": [
+      "Object ใช้ปีกกา { key: value } และดึงค่าออกมาด้วยเครื่องหมายจุด เช่น product.name",
+      "พิมพ์ const product = { name: 'ขนมชั้น', price: 20 }; ตามด้วย console.log(product.name);"
+    ],
+    "snippets": [
+      {
+        "label": "const product = { ... }",
+        "code": "const product = {\n  name: 'ขนมชั้น',\n  price: 20,\n};"
+      }
+    ],
+    "recap": "Object ({ key: value }) รวมคุณสมบัติหลายอย่างของสิ่งเดียวกันไว้ในก้อนเดียวและอ่านค่าด้วยจุด (.)",
+    "realWorld": "ข้อมูลสินค้า โปรไฟล์ผู้ใช้ และคำสั่งซื้อที่ส่งผ่าน API ล้วนอยู่ในรูปแบบ Object (JSON)",
+    "rewards": {
+      "xp": 10,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l15",
+    "world": 3,
+    "order": 15,
+    "title": "จับป้ายหน้าร้านด้วยโค้ด (DOM & querySelector)",
+    "type": "code",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "js.dom",
+      "js.query-selector"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ถึงเวลาเชื่อม JavaScript เข้ากับหน้าร้าน HTML จริง ๆ แล้ว!",
+        "เราใช้ document.querySelector เพื่อหยิบแท็กบนหน้าเว็บ แล้วเปลี่ยนข้อความด้วย .textContent"
+      ]
+    },
+    "analogy": "DOM เหมือนแผนผังร้านค้า และ querySelector เหมือนแขนหุ่นยนต์ที่เอื้อมไปเปลี่ยนข้อความบนป้ายหน้าร้านได้สด ๆ",
+    "instructions": "ใช้ document.querySelector('#status') ใน script.js เพื่อเปลี่ยน textContent เป็น 'ร้านเปิดแล้ว!'",
+    "starterCode": {
+      "script.js": "// หยิบ #status แล้วเปลี่ยนข้อความเป็น 'ร้านเปิดแล้ว!'",
+      "index.html": "<h1>ร้านขนมป้าแดง</h1>\n<p id=\"status\">กำลังเตรียมร้าน...</p>"
+    },
+    "solution": {
+      "script.js": "const statusEl = document.querySelector('#status');\nstatusEl.textContent = 'ร้านเปิดแล้ว!';",
+      "index.html": "<h1>ร้านขนมป้าแดง</h1>\n<p id=\"status\">กำลังเตรียมร้าน...</p>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 1,
+        "text": "document.querySelector('#status') ค้นหาแท็กที่มี id=\"status\" บนหน้าเว็บ"
+      },
+      {
+        "line": 2,
+        "text": "statusEl.textContent = 'ร้านเปิดแล้ว!' เปลี่ยนข้อความที่แสดงให้ลูกค้าเห็นทันที"
+      }
+    ],
+    "tests": [
+      {
+        "name": "ใช้ document.querySelector ค้นหา",
+        "assert": "source.js.includes('querySelector')",
+        "failMessage": "ลองใช้ document.querySelector('#status') ใน script.js เพื่อจับแท็ก <p id=\"status\"> นะ"
+      },
+      {
+        "name": "ข้อความใน",
+        "assert": "dom.text('#status').trim() === 'ร้านเปิดแล้ว!'",
+        "failMessage": "ตั้งค่า .textContent = 'ร้านเปิดแล้ว!'; เพื่อให้ข้อความบนหน้าเว็บเปลี่ยนทันทีนะ"
+      }
+    ],
+    "hints": [
+      "เลือกแท็กที่มี id=\"status\" ต้องใส่เครื่องหมาย # นำหน้าเป็น #status",
+      "พิมพ์ const statusEl = document.querySelector('#status'); ตามด้วย statusEl.textContent = 'ร้านเปิดแล้ว!';"
+    ],
+    "snippets": [
+      {
+        "label": "document.querySelector('#status')",
+        "code": "const statusEl = document.querySelector('#status');\nstatusEl.textContent = 'ร้านเปิดแล้ว!';"
+      }
+    ],
+    "recap": "document.querySelector() ใช้หยิบชิ้นส่วน HTML และ .textContent ใช้เปลี่ยนข้อความบนหน้าเว็บแบบสด ๆ",
+    "realWorld": "ตัวเลขยอดรวมตะกร้าและข้อความแจ้งเตือนบนหน้าเว็บเปลี่ยนค่าได้โดยไม่ต้องรีเฟรชหน้าเพราะ DOM",
+    "rewards": {
+      "xp": 15,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l16",
+    "world": 3,
+    "order": 16,
+    "title": "ปุ่มกดแล้วเกิดเรื่อง (click Event)",
+    "type": "code",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 5,
+    "concepts": [
+      "js.events",
+      "js.click"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "มาติดสวิตช์ให้ปุ่มกดจริง ๆ กัน! เมื่อลูกค้ากดปุ่ม +1 ตัวนับจำนวนขนมจะต้องเพิ่มขึ้นทีละ 1",
+        "เราใช้ addEventListener(\"click\", ...) เพื่อให้ปุ่มคอยฟังเสียงคลิกจากลูกค้า"
+      ]
+    },
+    "analogy": "Event Listener เหมือนกระดิ่งหน้าร้าน พอลูกค้ากดปุ่ม (click) ปุ๊บ กลไกที่เราผูกไว้ก็จะทำงานทันที",
+    "instructions": "ผูก click event ให้ #add-btn เพื่อเพิ่มค่า count ทีละ 1 แล้วอัปเดตข้อความใน #count",
+    "starterCode": {
+      "script.js": "let count = 0;\nconst addBtn = document.querySelector('#add-btn');\nconst countEl = document.querySelector('#count');\n// ผูก addEventListener('click', ...) ตรงนี้",
+      "index.html": "<p>จำนวนในตะกร้า: <span id=\"count\">0</span> ชิ้น</p>\n<button id=\"add-btn\">หยิบขนม +1</button>"
+    },
+    "solution": {
+      "script.js": "let count = 0;\nconst addBtn = document.querySelector('#add-btn');\nconst countEl = document.querySelector('#count');\naddBtn.addEventListener('click', () => {\n  count = count + 1;\n  countEl.textContent = String(count);\n});",
+      "index.html": "<p>จำนวนในตะกร้า: <span id=\"count\">0</span> ชิ้น</p>\n<button id=\"add-btn\">หยิบขนม +1</button>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 4,
+        "text": "addBtn.addEventListener('click', () => { ... }) สั่งให้รอฟังเมื่อผู้ใช้กดปุ่ม"
+      },
+      {
+        "line": 5,
+        "text": "ทุกครั้งที่กดจะบวก count เพิ่ม 1 แล้วอัปเดตตัวเลขลงใน countEl.textContent"
+      }
+    ],
+    "tests": [
+      {
+        "name": "กดปุ่มครั้งแรกแล้วตัวเลขเปลี่ยนเป็น 1",
+        "assert": "dom.click('#add-btn') && dom.text('#count').trim() === '1'",
+        "failMessage": "ลองผูก addEventListener(\"click\") ให้เพิ่ม count และอัปเดต countEl.textContent นะ"
+      },
+      {
+        "name": "กดปุ่มอีกครั้งแล้วตัวเลขเพิ่มเป็น 2",
+        "assert": "dom.click('#add-btn') && dom.text('#count').trim() === '2'",
+        "failMessage": "ลองใช้ count = count + 1; เพื่อให้กดซ้ำแล้วนับต่อเป็น 2, 3, 4 ได้นะ"
+      }
+    ],
+    "hints": [
+      "ใช้ addBtn.addEventListener('click', () => { ... }); ในไฟล์ script.js",
+      "ข้างในฟังก์ชันคลิกให้เขียน count = count + 1; แล้วตั้งค่า countEl.textContent = count;"
+    ],
+    "snippets": [
+      {
+        "label": "addEventListener('click')",
+        "code": "addBtn.addEventListener('click', () => {\n  count = count + 1;\n  countEl.textContent = count;\n});"
+      }
+    ],
+    "recap": "addEventListener('click', ...) คือหัวใจของการทำให้ปุ่มกดบนหน้าเว็บโต้ตอบกับผู้ใช้ได้จริง",
+    "realWorld": "ปุ่มกดถูกใจ ปุ่มเพิ่มสินค้าลงตะกร้า และปุ่มส่งฟอร์มทุกปุ่มทำงานด้วย click event",
+    "rewards": {
+      "xp": 15,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l17",
+    "world": 3,
+    "order": 17,
+    "title": "ช่องพิมพ์แล้วอัปเดตทันที (input Event)",
+    "type": "code",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 5,
+    "concepts": [
+      "js.events",
+      "js.input"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ลูกค้าพิมพ์ชื่อลงในช่องจองขนมแล้ว อยากให้หน้าเว็บทักทายชื่อลูกค้าทันทีแบบสด ๆ!",
+        "ใช้ input event ร่วมกับ nameInput.value เพื่ออ่านข้อความที่ลูกค้ากำลังพิมพ์ได้เลย"
+      ]
+    },
+    "analogy": "input event เหมือนหน้าจอป้ายไฟที่พิมพ์ตัวอักษรอะไรลงแป้นพิมพ์ ป้ายก็จะแสดงคำนั้นทันที",
+    "instructions": "ผูก input event ให้ #name-input เพื่ออัปเดต #greeting เป็น 'สวัสดีคุณ ' + nameInput.value",
+    "starterCode": {
+      "script.js": "const nameInput = document.querySelector('#name-input');\nconst greetingEl = document.querySelector('#greeting');\n// ผูก addEventListener('input', ...) ตรงนี้",
+      "index.html": "<input id=\"name-input\" placeholder=\"พิมพ์ชื่อของคุณ\" />\n<p id=\"greeting\">สวัสดีคุณลูกค้า</p>"
+    },
+    "solution": {
+      "script.js": "const nameInput = document.querySelector('#name-input');\nconst greetingEl = document.querySelector('#greeting');\nnameInput.addEventListener('input', () => {\n  greetingEl.textContent = `สวัสดีคุณ ${nameInput.value}`;\n});",
+      "index.html": "<input id=\"name-input\" placeholder=\"พิมพ์ชื่อของคุณ\" />\n<p id=\"greeting\">สวัสดีคุณลูกค้า</p>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 3,
+        "text": "nameInput.addEventListener('input', ...) จะทำงานทุกครั้งที่ข้อความในช่องพิมพ์เปลี่ยน"
+      },
+      {
+        "line": 4,
+        "text": "nameInput.value คือข้อความล่าสุดที่ผู้ใช้พิมพ์ แล้วนำไปประกอบคำทักทายใน greetingEl"
+      }
+    ],
+    "tests": [
+      {
+        "name": "พิมพ์คำว่า ป้าแดง แล้วแสดง สวัสดีคุณ ป้าแดง",
+        "assert": "dom.input('#name-input', 'ป้าแดง') && dom.text('#greeting').includes('ป้าแดง')",
+        "failMessage": "ลองอ่านค่าจาก nameInput.value แล้วอัปเดต greetingEl.textContent เมื่อเกิด input event นะ"
+      },
+      {
+        "name": "เปลี่ยนคำเป็น น้องบิต แล้วอัปเดตตามทันที",
+        "assert": "dom.input('#name-input', 'น้องบิต') && dom.text('#greeting').includes('น้องบิต')",
+        "failMessage": "ให้ดึงค่าจาก nameInput.value แบบสด ๆ เพื่อให้เปลี่ยนตามทุกคำที่พิมพ์นะ"
+      }
+    ],
+    "hints": [
+      "ใช้ nameInput.addEventListener('input', () => { ... }); และอ่านข้อความด้วย nameInput.value",
+      "เขียน greetingEl.textContent = `สวัสดีคุณ ${nameInput.value}`; ข้างในฟังก์ชัน input"
+    ],
+    "snippets": [
+      {
+        "label": "addEventListener('input')",
+        "code": "nameInput.addEventListener('input', () => {\n  greetingEl.textContent = `สวัสดีคุณ ${nameInput.value}`;\n});"
+      }
+    ],
+    "recap": "input event คู่กับ .value ใช้รับค่าที่ผู้ใช้กำลังพิมพ์เพื่ออัปเดตหน้าเว็บแบบเรียลไทม์",
+    "realWorld": "ช่องค้นหาสินค้าที่โชว์คำแนะนำทันทีระหว่างพิมพ์และตัวนับความยาวข้อความใช้ input event",
+    "rewards": {
+      "xp": 15,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l18",
+    "world": 3,
+    "order": 18,
+    "title": "ซ่อมปุ่มคิดเงินที่กดแล้วไม่ขยับ (Bug Hunt)",
+    "type": "bughunt",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 4,
+    "concepts": [
+      "js.dom",
+      "js.debugging"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ก่อนสู้ Boss โลก 3 มาช่วยซ่อมเครื่องคิดเงินทดลองก่อน! กดปุ่มเพิ่ม 20 บาทแล้วเลขไม่ยอมขยับเลย",
+        "บั๊กแอบเปลี่ยนชื่อ id ใน querySelector ให้ไม่ตรงกับ HTML ช่วยหาและแก้ให้ตรงกันทีนะ"
+      ]
+    },
+    "analogy": "ถ้าชื่อ #id ใน querySelector ไม่ตรงกับป้ายใน HTML แขนหุ่นยนต์จะคว้าอากาศและทำงานไม่ได้",
+    "instructions": "แก้ชื่อ id ในบรรทัดที่ 2 ของ script.js จาก #pay-button เป็น #pay-btn ให้ตรงกับ index.html",
+    "starterCode": {
+      "script.js": "let total = 0;\nconst payBtn = document.querySelector('#pay-button');\nconst totalEl = document.querySelector('#total');\npayBtn.addEventListener('click', () => {\n  total = total + 20;\n  totalEl.textContent = String(total);\n});",
+      "index.html": "<p>ยอดรวม: <span id=\"total\">0</span> บาท</p>\n<button id=\"pay-btn\">เพิ่มขนมชั้น (+20 บาท)</button>"
+    },
+    "solution": {
+      "script.js": "let total = 0;\nconst payBtn = document.querySelector('#pay-btn');\nconst totalEl = document.querySelector('#total');\npayBtn.addEventListener('click', () => {\n  total = total + 20;\n  totalEl.textContent = String(total);\n});",
+      "index.html": "<p>ยอดรวม: <span id=\"total\">0</span> บาท</p>\n<button id=\"pay-btn\">เพิ่มขนมชั้น (+20 บาท)</button>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 2,
+        "text": "เปลี่ยน #pay-button เป็น #pay-btn ให้ตรงกับ <button id=\"pay-btn\"> ใน index.html"
+      }
+    ],
+    "tests": [
+      {
+        "name": "เลือกปุ่ม",
+        "assert": "source.js.includes('#pay-btn')",
+        "failMessage": "ดูชื่อ id ของปุ่มใน index.html จะเห็นว่าเป็น id=\"pay-btn\" นะ"
+      },
+      {
+        "name": "กดปุ่มแล้วเพิ่มยอดเป็น 20 และ 40 บาท",
+        "assert": "dom.click('#pay-btn') && dom.text('#total').trim() === '20' && dom.click('#pay-btn') && dom.text('#total').trim() === '40'",
+        "failMessage": "เมื่อแก้เป็น #pay-btn แล้ว กดปุ่ม 2 ครั้งยอดรวมจะเพิ่มเป็น 20 และ 40 บาททันที"
+      }
+    ],
+    "hints": [
+      "เทียบชื่อ id ในไฟล์ index.html กับบรรทัดที่ 2 ของ script.js",
+      "แก้ #pay-button ในบรรทัดที่ 2 เป็น #pay-btn"
+    ],
+    "snippets": [
+      {
+        "label": "#pay-btn",
+        "code": "'#pay-btn'"
+      }
+    ],
+    "bugLine": 2,
+    "recap": "เวลา DOM error แจ้งว่าหาชิ้นส่วนไม่เจอ (null) ให้เช็กชื่อ #id หรือ .class ระหว่าง HTML กับ JS ให้ตรงกันทุกตัวอักษร",
+    "realWorld": "บั๊กชื่อ id ไม่ตรงกันเป็นหนึ่งในบั๊กที่พบบ่อยที่สุดของนักพัฒนา JavaScript มือใหม่และมืออาชีพ",
+    "rewards": {
+      "xp": 15,
+      "coins": 5
+    }
+  },
+  {
+    "id": "w3-l19",
+    "world": 3,
+    "order": 19,
+    "title": "Boss: เครื่องคิดเงินร้านขนมป้าแดง",
+    "type": "boss",
+    "runtime": "js",
+    "widget": null,
+    "estimatedMinutes": 8,
+    "concepts": [
+      "js.variables",
+      "js.functions",
+      "js.dom",
+      "js.events"
+    ],
+    "story": {
+      "npc": "engineer_job",
+      "lines": [
+        "ภารกิจใหญ่ท้ายโลก 3! ช่วยประกอบกลไกเครื่องคิดเงินร้านขนมป้าแดงให้ใช้งานได้จริง",
+        "กดเพิ่มขนมชั้น (+20), ข้าวเหนียวมะม่วง (+45), แสดงยอดรวม และกดล้างตะกร้ากลับเป็น 0 บาท!"
+      ]
+    },
+    "analogy": "เครื่องคิดเงินรวมทุกอย่างของ JS: ตัวแปรเก็บยอด ฟังก์ชันอัปเดตหน้าจอ และปุ่ม Event รับคำสั่งลูกค้า",
+    "instructions": "เขียน script.js ให้กด #add-layer (+20), กด #add-mango (+45) แสดงยอดรวมใน #total และกด #clear-btn ล้างเป็น 0",
+    "starterCode": {
+      "script.js": "let total = 0;\nconst totalEl = document.querySelector('#total');\nconst layerBtn = document.querySelector('#add-layer');\nconst mangoBtn = document.querySelector('#add-mango');\nconst clearBtn = document.querySelector('#clear-btn');\n\n// เขียนฟังก์ชันอัปเดตยอดและผูก click event ให้ครบทั้ง 3 ปุ่มตรงนี้",
+      "index.html": "<h1>เครื่องคิดเงินร้านขนมป้าแดง 🧾</h1>\n<p>ยอดรวมในตะกร้า: <strong id=\"total\">0</strong> บาท</p>\n<div style=\"display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;\">\n  <button id=\"add-layer\">ขนมชั้น (+20 บาท)</button>\n  <button id=\"add-mango\">ข้าวเหนียวมะม่วง (+45 บาท)</button>\n  <button id=\"clear-btn\">ล้างตะกร้า</button>\n</div>"
+    },
+    "solution": {
+      "script.js": "let total = 0;\nconst totalEl = document.querySelector('#total');\nconst layerBtn = document.querySelector('#add-layer');\nconst mangoBtn = document.querySelector('#add-mango');\nconst clearBtn = document.querySelector('#clear-btn');\n\nfunction renderTotal() {\n  totalEl.textContent = String(total);\n}\n\nlayerBtn.addEventListener('click', () => {\n  total = total + 20;\n  renderTotal();\n});\n\nmangoBtn.addEventListener('click', () => {\n  total = total + 45;\n  renderTotal();\n});\n\nclearBtn.addEventListener('click', () => {\n  total = 0;\n  renderTotal();\n});",
+      "index.html": "<h1>เครื่องคิดเงินร้านขนมป้าแดง 🧾</h1>\n<p>ยอดรวมในตะกร้า: <strong id=\"total\">0</strong> บาท</p>\n<div style=\"display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;\">\n  <button id=\"add-layer\">ขนมชั้น (+20 บาท)</button>\n  <button id=\"add-mango\">ข้าวเหนียวมะม่วง (+45 บาท)</button>\n  <button id=\"clear-btn\">ล้างตะกร้า</button>\n</div>"
+    },
+    "solutionExplanation": [
+      {
+        "line": 7,
+        "text": "สร้างฟังก์ชัน renderTotal() ช่วยอัปเดตตัวเลขยอดรวมลง #total จากจุดเดียว"
+      },
+      {
+        "line": 11,
+        "text": "ผูกปุ่ม #add-layer ให้บวก 20 บาท และปุ่ม #add-mango ให้บวก 45 บาท"
+      },
+      {
+        "line": 21,
+        "text": "ผูกปุ่ม #clear-btn ให้รีเซ็ต total กลับเป็น 0 แล้วเรียก renderTotal()"
+      }
+    ],
+    "tests": [
+      {
+        "name": "กดเพิ่มขนมชั้น (+20) แล้วยอดรวมเป็น 20",
+        "assert": "dom.click('#add-layer') && dom.text('#total').trim() === '20'",
+        "failMessage": "ลองผูก click event ให้ #add-layer เพื่อบวก total เพิ่ม 20 และอัปเดต #total นะ"
+      },
+      {
+        "name": "กดเพิ่มข้าวเหนียวมะม่วง (+45) แล้วยอดรวมเป็น 65",
+        "assert": "dom.click('#add-mango') && dom.text('#total').trim() === '65'",
+        "failMessage": "ลองผูก click event ให้ #add-mango เพื่อบวก total เพิ่ม 45 (20 + 45 = 65) นะ"
+      },
+      {
+        "name": "กดเพิ่มขนมชั้นอีกรอบแล้วยอดรวมเป็น 85",
+        "assert": "dom.click('#add-layer') && dom.text('#total').trim() === '85'",
+        "failMessage": "ตรวจสอบว่าใช้ total = total + 20 เพื่อสะสมยอดต่อจากยอดเดิมได้นะ"
+      },
+      {
+        "name": "กดล้างตะกร้า (#clear-btn) แล้วยอดรวมกลับเป็น 0",
+        "assert": "dom.click('#clear-btn') && dom.text('#total').trim() === '0'",
+        "failMessage": "ลองผูก click event ให้ #clear-btn เพื่อตั้งค่า total = 0 และอัปเดต #total นะ"
+      }
+    ],
+    "hints": [
+      "ผูก addEventListener(\"click\", ...) ให้ครบทั้ง 3 ปุ่ม: layerBtn, mangoBtn และ clearBtn",
+      "layerBtn บวก 20, mangoBtn บวก 45, clearBtn ตั้งเป็น 0 แล้วอัปเดต totalEl.textContent = total ทุกครั้ง"
+    ],
+    "snippets": [
+      {
+        "label": "ปุ่มบวกยอด",
+        "code": "layerBtn.addEventListener('click', () => {\n  total = total + 20;\n  totalEl.textContent = String(total);\n});"
+      },
+      {
+        "label": "ปุ่มล้างตะกร้า",
+        "code": "clearBtn.addEventListener('click', () => {\n  total = 0;\n  totalEl.textContent = String(total);\n});"
+      }
+    ],
+    "boss": {
+      "name": "เจ้าบั๊กคิดเงินรวน",
+      "taunt": "ฮ่า ๆ เครื่องคิดเงินร้านป้าแดงพังหมดแล้ว กดเพิ่มขนมก็ไม่บวก กดล้างตะกร้าก็ไม่เป็นศูนย์!",
+      "hitLine": "อ๊าก! ปุ่มคิดเงินเริ่มทำงานแล้ว ระบบป่วนของข้ากำลังพัง!",
+      "defeatLine": "ไม่นะ! เครื่องคิดเงินร้านป้าแดงแม่นเป๊ะทุกบาท ข้ายอมแพ้!"
+    },
+    "recap": "ยินดีด้วย! คุณจบหลักสูตร Frontend ครบโลก 0–3 และสร้างเครื่องคิดเงินร้านขนมป้าแดงที่ใช้งานได้จริงแล้ว!",
+    "realWorld": "ระบบตะกร้าสินค้า POS ของร้านคาเฟ่และเว็บอีคอมเมิร์ซทำงานด้วยหลักการจัดการ state และ event แบบนี้เลย",
     "rewards": {
       "xp": 50,
       "coins": 20

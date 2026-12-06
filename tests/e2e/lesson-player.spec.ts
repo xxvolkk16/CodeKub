@@ -153,7 +153,7 @@ test.describe('Lesson Engine (Phase 1)', () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
 
-    for (const lessonPath of ['/lesson/w0-l1', '/lesson/w0-l5', '/lesson/w1-l5']) {
+    for (const lessonPath of ['/lesson/w0-l1', '/lesson/w0-l5', '/lesson/w1-l13']) {
       await page.goto(lessonPath);
       const checkBtn = page.getByTestId('check-answer-btn');
       const hintBtn = page.getByRole('button', { name: /คำใบ้ที่ 1/ });
@@ -167,5 +167,49 @@ test.describe('Lesson Engine (Phase 1)', () => {
       expect(checkBox!.y + checkBox!.height).toBeLessThanOrEqual(720);
       expect(hintBox!.y + hintBox!.height).toBeLessThanOrEqual(720);
     }
+  });
+
+  test('plays World 2 Boss (CSS), World 3 CodeStepper (FX-06) + Boss (Cash Register), and YAML Previewer (FX-35)', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // World 2 Boss (w2-l15 CSS Shop Makeover)
+    await page.goto('/lesson/w2-l15');
+    const w2Boss = page.getByTestId('boss-battle-header');
+    await expect(w2Boss).toContainText('5/5 HP');
+    await page.getByRole('button', { name: /คำใบ้ที่ 1/ }).click();
+    await page.getByRole('button', { name: /คำใบ้ที่ 2/ }).click();
+    await page.getByRole('button', { name: /ดูเฉลยแบบเทียบจุดต่าง/ }).click();
+    await page.getByRole('button', { name: /ลองนำโค้ดเฉลยไปใส่ในตัวแก้ไข/ }).click();
+    await page.getByTestId('check-answer-btn').click();
+    await expect(w2Boss).toContainText('0/5 HP');
+    await expect(page.getByTestId('feedback-sheet')).toContainText('เยี่ยมมาก');
+
+    // World 3 CodeStepper widget (FX-06) on w3-l2
+    await page.goto('/lesson/w3-l2');
+    const stepper = page.getByTestId('code-stepper-widget');
+    await expect(stepper).toBeVisible();
+    await expect(stepper).toContainText('ขั้นที่ 1 / 4');
+    await stepper.getByTestId('code-stepper-next').click();
+    await expect(stepper).toContainText('ขั้นที่ 2 / 4');
+    await expect(stepper).toContainText('20');
+
+    // World 3 Boss (w3-l19 Cash Register) — interactive DOM clicks tested in real iframe sandbox
+    await page.goto('/lesson/w3-l19');
+    const w3Boss = page.getByTestId('boss-battle-header');
+    await expect(w3Boss).toContainText('4/4 HP');
+    await page.getByRole('button', { name: /คำใบ้ที่ 1/ }).click();
+    await page.getByRole('button', { name: /คำใบ้ที่ 2/ }).click();
+    await page.getByRole('button', { name: /ดูเฉลยแบบเทียบจุดต่าง/ }).click();
+    await page.getByRole('button', { name: /ลองนำโค้ดเฉลยไปใส่ในตัวแก้ไข/ }).click();
+    await page.getByTestId('check-answer-btn').click();
+    await expect(w3Boss).toContainText('0/4 HP');
+    await expect(page.getByTestId('feedback-sheet')).toContainText('เยี่ยมมาก');
+
+    // FX-35 YAML Lesson Previewer (dev/test mode)
+    await page.goto('/dev/lesson-preview');
+    await page.getByTestId('yaml-preview-run-btn').click();
+    await expect(page.getByText('ผ่าน Zod Schema พร้อมทดลองเล่น')).toBeVisible();
   });
 });

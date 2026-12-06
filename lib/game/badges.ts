@@ -58,6 +58,20 @@ export const BADGE_DEFINITIONS: readonly BadgeDefinition[] = [
     criteria: { type: 'boss_completed', world: 1 },
   },
   {
+    id: 'world-2-boss',
+    icon: '🎨',
+    nameTh: 'เจ้าแฟชั่นย่านพิกเซล',
+    descriptionTh: 'แปลงโฉมร้านป้าแดงและปราบ Boss โลก 2 สำเร็จ',
+    criteria: { type: 'boss_completed', world: 2 },
+  },
+  {
+    id: 'world-3-boss',
+    icon: '⚡',
+    nameTh: 'วิศวกรเครื่องคิดเงิน',
+    descriptionTh: 'สร้างเครื่องคิดเงินร้านขนมและปราบ Boss โลก 3 สำเร็จ',
+    criteria: { type: 'boss_completed', world: 3 },
+  },
+  {
     id: 'memory-keeper',
     icon: '🧩',
     nameTh: 'นักฝึกความจำ',

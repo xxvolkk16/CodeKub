@@ -94,15 +94,15 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test('runs World 1 Boss Battle (w1-l5): reduces Boss HP on partial pass and defeats Boss on full pass', async ({
+  test('runs World 1 Boss Battle (w1-l13): reduces Boss HP on partial pass and defeats Boss on full pass', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/lesson/w1-l5');
+    await page.goto('/lesson/w1-l13');
 
     const bossHeader = page.getByTestId('boss-battle-header');
     await expect(bossHeader).toBeVisible();
-    await expect(bossHeader).toContainText('4/4 HP');
+    await expect(bossHeader).toContainText('5/5 HP');
 
     // Unlock all 3 hints (0 + 5 + 15 = 20 starting coins!) and apply solution to defeat Boss
     await page.getByRole('button', { name: /คำใบ้ที่ 1/ }).click();
@@ -111,7 +111,7 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     await page.getByRole('button', { name: /ลองนำโค้ดเฉลยไปใส่ในตัวแก้ไข/ }).click();
 
     await page.getByTestId('check-answer-btn').click();
-    await expect(bossHeader).toContainText('0/4 HP');
+    await expect(bossHeader).toContainText('0/5 HP');
     await expect(page.getByTestId('feedback-sheet')).toContainText('เยี่ยมมาก');
 
     await page.getByTestId('feedback-open-reward').click();

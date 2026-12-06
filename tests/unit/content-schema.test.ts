@@ -62,10 +62,28 @@ describe('Lesson content schema & loader (D-03, D-04)', () => {
     expect(withoutLine.success).toBe(true);
   });
 
-  it('includes complete World 0 (5 lessons) with w0-l5 page-inspector and valid glossary (D-04, FX-12)', () => {
-    const w0Lessons = getAllLessons().filter((l) => l.world === 0);
-    expect(w0Lessons.map((l) => l.id)).toEqual(['w0-l1', 'w0-l2', 'w0-l3', 'w0-l4', 'w0-l5']);
+  it('includes complete Phase 4 Frontend curriculum Worlds 0–3 (52 lessons, 3 Bosses, CodeStepper & Glossary)', () => {
+    const all = getAllLessons();
+    expect(all.length).toBe(52);
+
+    const w0 = all.filter((l) => l.world === 0);
+    const w1 = all.filter((l) => l.world === 1);
+    const w2 = all.filter((l) => l.world === 2);
+    const w3 = all.filter((l) => l.world === 3);
+
+    expect(w0.map((l) => l.id)).toEqual(['w0-l1', 'w0-l2', 'w0-l3', 'w0-l4', 'w0-l5']);
+    expect(w1.length).toBe(13);
+    expect(w2.length).toBe(15);
+    expect(w3.length).toBe(19);
+
     expect(getLessonById('w0-l5')?.widget).toBe('page-inspector');
+    expect(getLessonById('w1-l13')?.type).toBe('boss');
+    expect(getLessonById('w2-l15')?.type).toBe('boss');
+    expect(getLessonById('w3-l19')?.type).toBe('boss');
+
+    expect(getLessonById('w3-l2')?.widget).toBe('code-stepper');
+    expect(getLessonById('w3-l6')?.widget).toBe('code-stepper');
+    expect(getLessonById('w3-l13')?.widget).toBe('code-stepper');
 
     expect(GLOSSARY_ENTRIES.length).toBeGreaterThanOrEqual(15);
     for (const entry of GLOSSARY_ENTRIES) {
