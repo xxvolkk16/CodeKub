@@ -1,0 +1,69 @@
+id: w2-l6
+world: 2
+order: 6
+title: กล่องของขวัญ 2 — ขอบและระยะห่างนอก
+type: code
+runtime: css
+widget: null
+estimatedMinutes: 4
+concepts: [css.box-model, css.border, css.margin]
+story:
+  npc: designer_mew
+  lines:
+    - 'ตอนนี้การ์ด 2 ใบวางติดกันสนิทแถมมุมแหลมทื่อด้วย!'
+    - 'มาใส่ขอบมน border-radius และเว้นระยะห่างนอกกล่องด้วย margin ให้การ์ดดูน่ารักขึ้นกัน'
+analogy: 'border คือกล่องกระดาษที่ห่อของขวัญ ส่วน margin คือระยะห่างระหว่างกล่องใบหนึ่งกับกล่องอีกใบ'
+instructions: 'เพิ่ม border: 2px solid #6c5ce7;, border-radius: 16px; และ margin-bottom: 16px; ใน .card'
+starterCode:
+  style.css: |-
+    .card {
+      background: #ffffff;
+      padding: 16px;
+    }
+  index.html: |-
+    <div class="card">ขนมชั้นใบเตย 20 บาท</div>
+    <div class="card">ข้าวเหนียวมะม่วง 45 บาท</div>
+solution:
+  style.css: |-
+    .card {
+      background: #ffffff;
+      padding: 16px;
+      border: 2px solid #6c5ce7;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+  index.html: |-
+    <div class="card">ขนมชั้นใบเตย 20 บาท</div>
+    <div class="card">ข้าวเหนียวมะม่วง 45 บาท</div>
+solutionExplanation:
+  - line: 4
+    text: 'border: 2px solid #6c5ce7; วาดเส้นขอบสีม่วงหนา 2px รอบกล่อง'
+  - line: 5
+    text: 'border-radius: 16px; ทำให้มุมกล่องโค้งมนดูเป็นมิตร'
+  - line: 6
+    text: 'margin-bottom: 16px; ดันกล่องถัดไปให้อยู่ห่างลงมา 16px'
+tests:
+  - name: มีเส้นขอบ border หนา 2px
+    assert: "dom.style('.card', 'border-top-width') === '2px'"
+    failMessage: 'ลองเติม border: 2px solid #6c5ce7; ข้างใน .card นะ'
+  - name: มุมกล่องโค้งมน 16px
+    assert: "dom.style('.card', 'border-top-left-radius') === '16px'"
+    failMessage: 'ลองเติม border-radius: 16px; ให้มุมการ์ดโค้งมนนะ'
+  - name: เว้นระยะห่างด้านล่าง 16px
+    assert: "dom.style('.card', 'margin-bottom') === '16px'"
+    failMessage: 'ลองเติม margin-bottom: 16px; เพื่อเว้นช่องว่างระหว่างการ์ด 2 ใบนะ'
+hints:
+  - 'ใส่คุณสมบัติทั้ง 3 บรรทัดข้างใน .card { ... } ในไฟล์ style.css'
+  - 'เติม border: 2px solid #6c5ce7; ตามด้วย border-radius: 16px; และ margin-bottom: 16px;'
+snippets:
+  - label: 'border: 2px solid #6c5ce7;'
+    code: 'border: 2px solid #6c5ce7;'
+  - label: 'border-radius: 16px;'
+    code: 'border-radius: 16px;'
+  - label: 'margin-bottom: 16px;'
+    code: 'margin-bottom: 16px;'
+recap: 'Box Model ประกอบด้วยเนื้อหา → padding (ในกล่อง) → border (ขอบกล่อง) → margin (นอกกล่อง)'
+realWorld: 'การ์ดสินค้าในแอปเดลิเวอรีและฟีดโซเชียลทุกใบใช้ border-radius และ margin แยกแต่ละโพสต์'
+rewards:
+  xp: 10
+  coins: 5

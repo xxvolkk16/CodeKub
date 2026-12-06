@@ -1,0 +1,56 @@
+id: w2-l12
+world: 2
+order: 12
+title: ปุ่มมีชีวิตเมื่อเอาเมาส์ชี้ (:hover)
+type: fill
+runtime: css
+widget: null
+estimatedMinutes: 3
+concepts: [css.hover, css.transition]
+story:
+  npc: designer_mew
+  lines:
+    - 'ปุ่มสั่งขนมจะน่ากดขึ้นมากถ้าเปลี่ยนสีนุ่ม ๆ ตอนลูกค้าเอาเมาส์ไปชี้!'
+    - 'เติมคำสั่ง :hover และ transition เพื่อให้ปุ่มตอบสนองอย่างมีชีวิตชีวา'
+analogy: ':hover เหมือนไฟหน้าร้านที่สว่างขึ้นอัตโนมัติทันทีที่มีคนเดินมาใกล้'
+instructions: 'เติม pseudo-class hover และคำสั่ง transition ให้ปุ่ม .order-btn เปลี่ยนสีนุ่มนวลเมื่อชี้เมาส์'
+solution:
+  index.html: |-
+    <style>
+      .order-btn {
+        background: #6c5ce7;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 12px;
+        transition: background 0.2s;
+      }
+      .order-btn:hover {
+        background: #00b894;
+      }
+    </style>
+    <button class="order-btn">สั่งขนมเลย</button>
+solutionExplanation:
+  - line: 8
+    text: 'transition ช่วยให้การเปลี่ยนสีค่อย ๆ เปลี่ยนใน 0.2 วินาทีอย่างนุ่มนวล'
+  - line: 10
+    text: ':hover จะทำงานอัตโนมัติเมื่อผู้ใช้นำเมาส์มาวางเหนือปุ่ม'
+fill:
+  template: "<style>\n  .order-btn {\n    background: #6c5ce7;\n    color: white;\n    padding: 12px 20px;\n    border: none;\n    border-radius: 12px;\n    {{smoothProp}}: background 0.2s;\n  }\n  .order-btn:{{pseudo}} {\n    background: #00b894;\n  }\n</style>\n<button class=\"order-btn\">สั่งขนมเลย</button>"
+  blanks:
+    - id: smoothProp
+      placeholder: 'คุณสมบัติทำอนิเมชันนุ่มนวล'
+      answer: 'transition'
+      failMessage: 'การเปลี่ยนค่าสไตล์อย่างนุ่มนวลใช้คำว่า transition นะ'
+    - id: pseudo
+      placeholder: 'สถานะเมื่อเอาเมาส์ชี้'
+      answer: 'hover'
+      failMessage: 'สถานะตอนเอาเมาส์ไปชี้บนปุ่มใช้คำว่า hover นะ'
+hints:
+  - 'คำแรกคือ transition (การเปลี่ยนผ่านอย่างนุ่มนวล) คำที่สองคือ hover'
+  - 'ช่องแรกใส่ transition และช่องสองใส่ hover'
+recap: 'ใช้ :hover ร่วมกับ transition เพื่อสร้างลูกเล่นตอบสนองทันทีเมื่อลูกค้าชี้เมาส์บนปุ่ม'
+realWorld: 'ปุ่มกดและการ์ดสินค้าในแทบทุกเว็บไซต์ใช้ :hover เพื่อบอกผู้ใช้ว่าจุดนี้กดได้'
+rewards:
+  xp: 10
+  coins: 5

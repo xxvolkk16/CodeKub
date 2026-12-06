@@ -1,0 +1,59 @@
+id: w2-l3
+world: 2
+order: 3
+title: ปรับขนาดและฟอนต์ให้อ่านง่าย
+type: code
+runtime: css
+widget: null
+estimatedMinutes: 4
+concepts: [css.typography]
+story:
+  npc: designer_mew
+  lines:
+    - 'ป้ายร้านควรอยู่กึ่งกลางและตัวใหญ่เด่นชัด ลูกค้าจะได้มองเห็นแต่ไกล!'
+    - 'ลองปรับ font-size และ text-align ในไฟล์ style.css ให้ป้ายร้านสวยเป๊ะกันเถอะ'
+analogy: 'Typography ใน CSS เหมือนการเลือกขนาดตัวหนังสือและจัดกึ่งกลางบนป้ายโฆษณา'
+instructions: 'ตั้งค่า h1 ใน style.css ให้มี font-size: 36px; และ text-align: center;'
+starterCode:
+  style.css: |-
+    h1 {
+      color: #6c5ce7;
+    }
+  index.html: |-
+    <h1>ร้านขนมป้าแดง</h1>
+    <p>ขนมไทยทำสดใหม่ทุกเช้า</p>
+solution:
+  style.css: |-
+    h1 {
+      color: #6c5ce7;
+      font-size: 36px;
+      text-align: center;
+    }
+  index.html: |-
+    <h1>ร้านขนมป้าแดง</h1>
+    <p>ขนมไทยทำสดใหม่ทุกเช้า</p>
+solutionExplanation:
+  - line: 3
+    text: 'font-size: 36px; ขยายขนาดตัวอักษรป้ายร้านให้ใหญ่เด่นขึ้น'
+  - line: 4
+    text: 'text-align: center; จัดวางข้อความให้อยู่กึ่งกลางหน้าจอ'
+tests:
+  - name: ขนาดตัวอักษร h1 เป็น 36px
+    assert: "dom.style('h1', 'font-size') === '36px'"
+    failMessage: 'ลองเพิ่ม font-size: 36px; ข้างในวงเล็บปีกกา h1 { ... } นะ'
+  - name: จัดข้อความ h1 ไว้ตรงกลาง
+    assert: "dom.style('h1', 'text-align') === 'center'"
+    failMessage: 'ลองเพิ่ม text-align: center; เพื่อจัดชื่อร้านให้อยู่ตรงกลางนะ'
+hints:
+  - 'เขียนคำสั่งเพิ่มอีก 2 บรรทัดข้างใน h1 { ... } ในไฟล์ style.css'
+  - 'เติม font-size: 36px; และ text-align: center; โดยอย่าลืมเครื่องหมาย ; ปิดท้าย'
+snippets:
+  - label: 'font-size: 36px;'
+    code: 'font-size: 36px;'
+  - label: 'text-align: center;'
+    code: 'text-align: center;'
+recap: 'ใช้ font-size ปรับขนาดตัวอักษรและ text-align จัดแนวซ้าย กลาง หรือขวา'
+realWorld: 'หน้า Landing Page และโปสเตอร์โปรโมชันใช้ font-size ใหญ่คู่กับ text-align: center เพื่อดึงความสนใจ'
+rewards:
+  xp: 10
+  coins: 5

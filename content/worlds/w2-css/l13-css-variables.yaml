@@ -1,0 +1,77 @@
+id: w2-l13
+world: 2
+order: 13
+title: เปลี่ยนสีธีมทั้งร้านในจุดเดียว (CSS Variables)
+type: code
+runtime: css
+widget: null
+estimatedMinutes: 4
+concepts: [css.variables]
+story:
+  npc: designer_mew
+  lines:
+    - 'ถ้าร้านป้าอยากเปลี่ยนสีธีมจากสีม่วงเป็นสีอื่น คงเหนื่อยถ้าต้องไล่แก้ทีละ 20 จุด!'
+    - 'เราสร้างตัวแปรสี --brand ใน :root แล้วเรียกใช้ด้วย var(--brand) เพื่อคุมสีทั้งร้านจากจุดเดียว'
+analogy: 'CSS Variable เหมือนถังสีประจำร้าน เปลี่ยนสีในถังเดียว ป้ายและปุ่มทุกชิ้นก็เปลี่ยนสีตามทันที'
+instructions: 'ประกาศ --brand: #6c5ce7; ใน :root แล้วนำไปใช้กับ h1 (color) และ .btn (background) ด้วย var(--brand)'
+starterCode:
+  style.css: |-
+    :root {
+      /* ประกาศตัวแปร --brand ตรงนี้ */
+    }
+    h1 {
+      color: #333;
+    }
+    .btn {
+      background: #333;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+    }
+  index.html: |-
+    <h1>ร้านขนมป้าแดง</h1>
+    <button class="btn">ดูเมนูทั้งหมด</button>
+solution:
+  style.css: |-
+    :root {
+      --brand: #6c5ce7;
+    }
+    h1 {
+      color: var(--brand);
+    }
+    .btn {
+      background: var(--brand);
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+    }
+  index.html: |-
+    <h1>ร้านขนมป้าแดง</h1>
+    <button class="btn">ดูเมนูทั้งหมด</button>
+solutionExplanation:
+  - line: 2
+    text: 'ตั้งชื่อตัวแปร CSS ขึ้นต้นด้วยขีดสองขีด --brand: #6c5ce7; ไว้ใน :root'
+  - line: 5
+    text: 'เรียกใช้สีจากตัวแปรด้วย var(--brand) ทั้งใน h1 และปุ่ม .btn'
+tests:
+  - name: ประกาศตัวแปร --brand ใน :root
+    assert: "source.css.includes('--brand')"
+    failMessage: 'ลองประกาศ --brand: #6c5ce7; ข้างใน :root { ... } ดูนะ'
+  - name: เรียกใช้ var(--brand) กับ h1 และ .btn
+    assert: "source.css.includes('var(--brand)') && dom.style('h1', 'color') === 'rgb(108, 92, 231)' && dom.style('.btn', 'background-color') === 'rgb(108, 92, 231)'"
+    failMessage: 'ลองเปลี่ยนสีของทั้ง h1 และ .btn ให้ใช้ var(--brand) เพื่อให้กลายเป็นสีม่วง #6c5ce7 นะ'
+hints:
+  - 'ตัวแปร CSS ต้องเริ่มด้วยขีดสองตัว -- และเรียกใช้ด้วย var(--ชื่อตัวแปร)'
+  - 'ใส่ --brand: #6c5ce7; ใน :root แล้วเปลี่ยน #333 ใน h1 และ .btn เป็น var(--brand)'
+snippets:
+  - label: '--brand: #6c5ce7;'
+    code: '--brand: #6c5ce7;'
+  - label: var(--brand)
+    code: 'var(--brand)'
+recap: 'CSS Variables (--name และ var(--name)) ช่วยจัดการ Design Token สีและขนาดทั้งเว็บจากจุดเดียว'
+realWorld: 'ระบบ Dark Mode และ Design System ของบริษัทเทคโนโลยีใช้ CSS Variables สลับธีมทั้งแอปในพริบตา'
+rewards:
+  xp: 10
+  coins: 5

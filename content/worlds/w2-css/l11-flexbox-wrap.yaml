@@ -1,0 +1,79 @@
+id: w2-l11
+world: 2
+order: 11
+title: จัดชั้นสินค้าหลายแถว (flex-wrap)
+type: code
+runtime: css
+widget: null
+estimatedMinutes: 4
+concepts: [css.flexbox, css.flex-wrap]
+story:
+  npc: designer_mew
+  lines:
+    - 'พอป้าเพิ่มเมนูขนมหลายชิ้น การ์ดก็เบียดกันจนล้นขอบชั้นวางหมดเลย!'
+    - 'ใส่ flex-wrap: wrap; เพื่อให้การ์ดที่เกินความกว้างปัดลงมาขึ้นแถวใหม่อย่างสวยงาม'
+analogy: 'flex-wrap: wrap เหมือนชั้นวางของที่พอเต็มแถวแล้วจะจัดวางชิ้นต่อไปลงชั้นล่างให้อัตโนมัติ'
+instructions: 'ตั้งค่า .menu-grid ใน style.css ให้มี display: flex;, flex-wrap: wrap; และ gap: 12px;'
+starterCode:
+  style.css: |-
+    .menu-grid {
+      display: flex;
+    }
+    .item {
+      width: 120px;
+      padding: 12px;
+      background: #fff3d6;
+      border-radius: 12px;
+    }
+  index.html: |-
+    <div class="menu-grid">
+      <div class="item">ขนมชั้น</div>
+      <div class="item">ทองหยอด</div>
+      <div class="item">ฝอยทอง</div>
+      <div class="item">เม็ดขนุน</div>
+    </div>
+solution:
+  style.css: |-
+    .menu-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .item {
+      width: 120px;
+      padding: 12px;
+      background: #fff3d6;
+      border-radius: 12px;
+    }
+  index.html: |-
+    <div class="menu-grid">
+      <div class="item">ขนมชั้น</div>
+      <div class="item">ทองหยอด</div>
+      <div class="item">ฝอยทอง</div>
+      <div class="item">เม็ดขนุน</div>
+    </div>
+solutionExplanation:
+  - line: 3
+    text: 'flex-wrap: wrap; อนุญาตให้การ์ดสินค้าปัดขึ้นแถวใหม่เมื่อพื้นที่แถวแรกเต็ม'
+  - line: 4
+    text: 'gap: 12px; เว้นช่องไฟทั้งแนวนอนและแนวตั้งระหว่างการ์ดแต่ละใบให้เท่ากัน'
+tests:
+  - name: 'เปิด flex-wrap: wrap ใน .menu-grid'
+    assert: "dom.style('.menu-grid', 'flex-wrap') === 'wrap'"
+    failMessage: 'ลองเพิ่ม flex-wrap: wrap; ข้างใน .menu-grid { ... } นะ'
+  - name: เว้นช่องไฟ gap 12px
+    assert: "dom.style('.menu-grid', 'row-gap') === '12px' && dom.style('.menu-grid', 'column-gap') === '12px'"
+    failMessage: 'ลองเติม gap: 12px; ข้างใน .menu-grid เพื่อให้การ์ดมีช่องไฟเท่ากันนะ'
+hints:
+  - 'เพิ่มคำสั่ง 2 บรรทัดต่อจาก display: flex; ใน .menu-grid'
+  - 'พิมพ์ flex-wrap: wrap; และ gap: 12px;'
+snippets:
+  - label: 'flex-wrap: wrap;'
+    code: 'flex-wrap: wrap;'
+  - label: 'gap: 12px;'
+    code: 'gap: 12px;'
+recap: 'ใช้ flex-wrap: wrap ร่วมกับ display: flex เพื่อไม่ให้การ์ดล้นจอเมื่อมีสินค้าหลายชิ้น'
+realWorld: 'หน้าหมวดหมู่สินค้าและแท็กคำค้นหาบนเว็บแอปใช้ flex-wrap: wrap ให้ปัดแถวตามความกว้างจอ'
+rewards:
+  xp: 10
+  coins: 5

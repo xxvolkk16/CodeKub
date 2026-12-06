@@ -1,0 +1,135 @@
+id: w2-l15
+world: 2
+order: 15
+title: 'Boss: แปลงโฉมร้านป้าแดงให้สวย + รองรับมือถือ'
+type: boss
+runtime: css
+widget: null
+estimatedMinutes: 7
+concepts: [css.color, css.box-model, css.flexbox, css.hover, css.responsive]
+boss:
+  name: เจ้าบั๊กไร้สีสัน
+  taunt: 'ฮ่า ๆ หน้าร้านป้าแดงจืดชืดแถมเปิดบนมือถือก็เละเทะ ไม่มีลูกค้าคนไหนอยากซื้อหรอก!'
+  hitLine: 'อ๊าก! ร้านเริ่มสวยและจัดระเบียบดีขึ้นแล้ว พลังสีเทาของข้าลดลง!'
+  defeatLine: 'โอ้โห สวยทุกขนาดจอเลย! ข้ายอมแพ้แล้ว!'
+story:
+  npc: designer_mew
+  lines:
+    - 'เจ้าบั๊กไร้สีสันดูดสีและความสวยของร้านป้าแดงไปหมดเลย!'
+    - 'มารวมพลัง CSS โลก 2 แต่งสีป้าย การ์ด Flexbox ปุ่ม :hover และ @media เพื่อปราบมันกัน!'
+analogy: 'CSS ครบชุดเหมือนรีโนเวตร้านให้สีสวย ชั้นวางเป็นระเบียบ และดูดีทุกขนาดจอ'
+instructions: 'แต่ง style.css ให้ครบ 5 ข้อ: ป้าย .hero สีม่วง, .menu ใช้ Flexbox, .card มี padding+มุมมน, .btn:hover และ @media มือถือ'
+starterCode:
+  style.css: |-
+    /* ช่วยดีไซเนอร์มิวแปลงโฉมร้านขนมป้าแดงให้ครบ 5 ข้อตรงนี้ */
+    .hero {
+      padding: 16px;
+    }
+    .menu {
+      margin-top: 16px;
+    }
+    .card {
+      background: #fff9f0;
+    }
+    .btn {
+      margin-top: 16px;
+      background: #6c5ce7;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 12px;
+    }
+  index.html: |-
+    <header class="hero">
+      <h1>ร้านขนมป้าแดง</h1>
+      <p>ขนมไทยทำสดใหม่ทุกเช้า</p>
+    </header>
+    <div class="menu">
+      <div class="card">ขนมชั้นใบเตย 20 บาท</div>
+      <div class="card">ข้าวเหนียวมะม่วง 45 บาท</div>
+    </div>
+    <button class="btn">สั่งขนมทาง LINE</button>
+solution:
+  style.css: |-
+    .hero {
+      padding: 16px;
+      background: #6c5ce7;
+      color: white;
+      border-radius: 16px;
+    }
+    .menu {
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+    }
+    .card {
+      background: #fff9f0;
+      padding: 16px;
+      border-radius: 12px;
+    }
+    .btn {
+      margin-top: 16px;
+      background: #6c5ce7;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 12px;
+    }
+    .btn:hover {
+      background: #00b894;
+    }
+    @media (max-width: 600px) {
+      .menu {
+        flex-direction: column;
+      }
+    }
+  index.html: |-
+    <header class="hero">
+      <h1>ร้านขนมป้าแดง</h1>
+      <p>ขนมไทยทำสดใหม่ทุกเช้า</p>
+    </header>
+    <div class="menu">
+      <div class="card">ขนมชั้นใบเตย 20 บาท</div>
+      <div class="card">ข้าวเหนียวมะม่วง 45 บาท</div>
+    </div>
+    <button class="btn">สั่งขนมทาง LINE</button>
+solutionExplanation:
+  - line: 3
+    text: 'แต่งป้าย .hero ด้วย background: #6c5ce7; และ color: white; ให้สีสดใสอ่านชัด'
+  - line: 9
+    text: 'จัด .menu ด้วย display: flex; และ gap: 12px; ให้การ์ดเรียงแถวสวย'
+  - line: 14
+    text: 'เพิ่ม padding และ border-radius ให้ .card ดูโปร่งและโค้งมน'
+  - line: 25
+    text: 'ใส่ .btn:hover ให้ปุ่มเปลี่ยนสีเมื่อเอาเมาส์ชี้'
+  - line: 28
+    text: 'ใส่ @media (max-width: 600px) เปลี่ยน .menu เป็น column ให้สวยบนมือถือ'
+tests:
+  - name: ป้าย .hero พื้นสีม่วง #6c5ce7 และตัวอักษรสีขาว
+    assert: "dom.style('.hero', 'background-color') === 'rgb(108, 92, 231)' && dom.style('.hero', 'color') === 'rgb(255, 255, 255)'"
+    failMessage: 'ลองเติม background: #6c5ce7; และ color: white; ใน .hero นะ'
+  - name: แถว .menu ใช้ Flexbox และมี gap
+    assert: "dom.style('.menu', 'display') === 'flex' && parseInt(dom.style('.menu', 'column-gap'), 10) >= 8"
+    failMessage: 'ลองเพิ่ม display: flex; และ gap: 12px; ข้างใน .menu นะ'
+  - name: การ์ด .card มี padding และมุมโค้งมน
+    assert: "parseInt(dom.style('.card', 'padding-top'), 10) >= 12 && parseInt(dom.style('.card', 'border-top-left-radius'), 10) >= 8"
+    failMessage: 'ลองเติม padding: 16px; และ border-radius: 12px; ใน .card นะ'
+  - name: ปุ่ม .btn มีลูกเล่น :hover
+    assert: "/\\.btn:hover\\s*\\{[\\s\\S]*\\}/.test(source.css)"
+    failMessage: 'ลองเพิ่ม .btn:hover { background: #00b894; } ให้ปุ่มเปลี่ยนสีตอนชี้เมาส์นะ'
+  - name: 'รองรับมือถือด้วย @media (max-width: 600px)'
+    assert: "/@media[\\s\\S]*flex-direction\\s*:\\s*column/.test(source.css)"
+    failMessage: 'ลองเพิ่ม @media (max-width: 600px) { .menu { flex-direction: column; } } ท้ายไฟล์นะ'
+hints:
+  - 'ทำทีละข้อตาม Checklist ด้านบน: .hero → .menu → .card → .btn:hover → @media'
+  - 'เช็กให้ครบทุกจุด: สี #6c5ce7 ใน .hero, display: flex ใน .menu, padding+border-radius ใน .card, .btn:hover และ @media'
+snippets:
+  - label: .btn:hover
+    code: ".btn:hover {\n  background: #00b894;\n}"
+  - label: '@media มือถือ'
+    code: "@media (max-width: 600px) {\n  .menu {\n    flex-direction: column;\n  }\n}"
+recap: 'ยินดีด้วย! คุณใช้ CSS แปลงโฉมร้านขนมป้าแดงให้สวยงาม รองรับมือถือ และปราบ Boss โลก 2 สำเร็จ!'
+realWorld: 'ชุดสไตล์นี้คือพื้นฐานจริงของ Responsive Card Layout ที่ใช้ในร้านค้าออนไลน์ทุกแห่ง'
+rewards:
+  xp: 50
+  coins: 20

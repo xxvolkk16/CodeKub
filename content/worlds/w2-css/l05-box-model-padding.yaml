@@ -1,0 +1,49 @@
+id: w2-l5
+world: 2
+order: 5
+title: กล่องของขวัญ 1 — ระยะห่างด้านใน (padding)
+type: code
+runtime: css
+widget: null
+estimatedMinutes: 4
+concepts: [css.box-model, css.padding]
+story:
+  npc: designer_mew
+  lines:
+    - 'การ์ดเมนูของป้าตอนนี้ข้อความชิดขอบกล่องจนดูอึดอัดไปหมดเลย!'
+    - 'มาใส่ฟองน้ำกันกระแทกด้านในกล่องด้วย padding ให้การ์ดดูโปร่งน่าอ่านกันเถอะ'
+analogy: 'Box Model เหมือนกล่องของขวัญ — padding คือฟองน้ำบุข้างในที่เว้นที่ว่างระหว่างของขวัญกับขอบกล่อง'
+instructions: 'เพิ่ม padding: 20px; ให้กับ .card ในไฟล์ style.css เพื่อให้ข้อความไม่อึดอัดติดขอบ'
+starterCode:
+  style.css: |-
+    .card {
+      background: #fff3d6;
+    }
+  index.html: |-
+    <div class="card">ขนมชั้นใบเตย 20 บาท</div>
+solution:
+  style.css: |-
+    .card {
+      background: #fff3d6;
+      padding: 20px;
+    }
+  index.html: |-
+    <div class="card">ขนมชั้นใบเตย 20 บาท</div>
+solutionExplanation:
+  - line: 3
+    text: 'padding: 20px; เพิ่มพื้นที่ว่างด้านในทั้ง 4 ด้านระหว่างขอบกล่องกับข้อความ'
+tests:
+  - name: การ์ดมี padding ด้านใน 20px
+    assert: "dom.style('.card', 'padding-top') === '20px' && dom.style('.card', 'padding-left') === '20px'"
+    failMessage: 'ลองเติม padding: 20px; ข้างใน .card { ... } แล้วดูพื้นที่ว่างรอบข้อความนะ'
+hints:
+  - 'padding คือระยะห่างด้านในกล่อง ใส่ไว้ใน .card { ... } ได้เลย'
+  - 'พิมพ์ padding: 20px; ต่อจากบรรทัด background: #fff3d6;'
+snippets:
+  - label: 'padding: 20px;'
+    code: 'padding: 20px;'
+recap: 'padding เพิ่มพื้นที่หายใจด้านในกล่องระหว่างเนื้อหากับขอบของกล่อง'
+realWorld: 'ปุ่มกดและการ์ดสินค้าทุกใบต้องมี padding ที่พอดีเพื่อให้แตะง่ายและอ่านสบายตา'
+rewards:
+  xp: 10
+  coins: 5

@@ -1,0 +1,81 @@
+id: w2-l10
+world: 2
+order: 10
+title: มินิเกม Flexbox Garden — จัดต้นไม้ตรงกลาง
+type: code
+runtime: css
+widget: null
+estimatedMinutes: 5
+concepts: [css.flexbox, css.alignment]
+story:
+  npc: designer_mew
+  lines:
+    - 'ยินดีต้อนรับสู่มินิเกม Flexbox Garden! ต้นไม้พิกเซลยังไปกระจุกอยู่มุมซ้ายบนของกระถาง'
+    - 'ใช้พลัง justify-content และ align-items พาต้นไม้ไปยืนสวย ๆ ตรงกลางสวนกันเถอะ!'
+analogy: 'justify-content คือการเลื่อนซ้าย-กลาง-ขวาบนชั้นวาง ส่วน align-items คือการเลื่อนบน-กลาง-ล่าง'
+instructions: 'ตั้งค่า .garden ใน style.css ให้ display: flex;, justify-content: center; และ align-items: center;'
+starterCode:
+  style.css: |-
+    .garden {
+      height: 160px;
+      background: #e6f9f3;
+      border: 2px dashed #00a884;
+      border-radius: 16px;
+    }
+    .tree {
+      font-size: 40px;
+    }
+  index.html: |-
+    <div class="garden">
+      <div class="tree">🌲</div>
+    </div>
+solution:
+  style.css: |-
+    .garden {
+      height: 160px;
+      background: #e6f9f3;
+      border: 2px dashed #00a884;
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .tree {
+      font-size: 40px;
+    }
+  index.html: |-
+    <div class="garden">
+      <div class="tree">🌲</div>
+    </div>
+solutionExplanation:
+  - line: 6
+    text: 'display: flex; เปิดใช้งานโหมดจัดตำแหน่งของ Flexbox'
+  - line: 7
+    text: 'justify-content: center; เลื่อนต้นไม้มาอยู่ตรงกลางแนวนอน'
+  - line: 8
+    text: 'align-items: center; เลื่อนต้นไม้มาอยู่ตรงกลางแนวตั้งพอดีเป๊ะ'
+tests:
+  - name: 'เปิดโหมด display: flex ใน .garden'
+    assert: "dom.style('.garden', 'display') === 'flex'"
+    failMessage: 'อย่าลืมเปิด display: flex; ใน .garden ก่อนนะ ไม่งั้นคำสั่งจัดกึ่งกลางจะยังไม่ทำงาน'
+  - name: 'จัดกึ่งกลางแนวนอน (justify-content: center)'
+    assert: "dom.style('.garden', 'justify-content') === 'center'"
+    failMessage: 'ลองเติม justify-content: center; เพื่อขยับต้นไม้มาตรงกลางแนวนอนนะ'
+  - name: 'จัดกึ่งกลางแนวตั้ง (align-items: center)'
+    assert: "dom.style('.garden', 'align-items') === 'center'"
+    failMessage: 'ลองเติม align-items: center; เพื่อขยับต้นไม้มาตรงกลางแนวตั้งนะ'
+hints:
+  - 'ต้องใส่ครบทั้ง 3 บรรทัดใน .garden: display, justify-content และ align-items'
+  - 'เติม display: flex; ตามด้วย justify-content: center; และ align-items: center;'
+snippets:
+  - label: 'display: flex;'
+    code: 'display: flex;'
+  - label: 'justify-content: center;'
+    code: 'justify-content: center;'
+  - label: 'align-items: center;'
+    code: 'align-items: center;'
+recap: 'สูตรจัดของให้อยู่กลางกล่องเป๊ะ ๆ คือ display: flex + justify-content: center + align-items: center'
+realWorld: 'หน้าจอ Login กลางจอ ป๊อปอัปแจ้งเตือน และไอคอนในปุ่มวงกลมล้วนใช้สูตรจัดกึ่งกลาง 3 บรรทัดนี้'
+rewards:
+  xp: 15
+  coins: 5

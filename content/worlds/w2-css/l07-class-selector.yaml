@@ -1,0 +1,59 @@
+id: w2-l7
+world: 2
+order: 7
+title: ติดป้ายกลุ่มด้วย class (.badge)
+type: code
+runtime: css
+widget: null
+estimatedMinutes: 4
+concepts: [css.class-selector]
+story:
+  npc: designer_mew
+  lines:
+    - 'ป้าอยากไฮไลต์เฉพาะเมนูขายดี 2 ชิ้นให้เป็นสีเหลืองทอง โดยไม่เปลี่ยนสีเมนูอื่น'
+    - 'เราใช้ class ชื่อ best-seller ใน HTML แล้วเลือกแต่งใน CSS ด้วยจุดนำหน้า (.best-seller)'
+analogy: 'class เหมือนติดสติกเกอร์สีเดียวกันให้สินค้ากลุ่มพิเศษ เพื่อสั่งแต่งสวยพร้อมกันในทีเดียว'
+instructions: 'แต่ง .best-seller ใน style.css ให้มี background: #fdcb6e; และ font-weight: bold;'
+starterCode:
+  style.css: |-
+    /* เขียนคำสั่งแต่ง .best-seller ด้านล่างนี้ */
+  index.html: |-
+    <p class="best-seller">ขนมชั้นใบเตย (ขายดี!)</p>
+    <p>ลอดช่องสิงคโปร์</p>
+    <p class="best-seller">ข้าวเหนียวมะม่วง (ขายดี!)</p>
+solution:
+  style.css: |-
+    .best-seller {
+      background: #fdcb6e;
+      font-weight: bold;
+    }
+  index.html: |-
+    <p class="best-seller">ขนมชั้นใบเตย (ขายดี!)</p>
+    <p>ลอดช่องสิงคโปร์</p>
+    <p class="best-seller">ข้าวเหนียวมะม่วง (ขายดี!)</p>
+solutionExplanation:
+  - line: 1
+    text: 'ใช้จุดนำหน้าชื่อคลาส .best-seller เพื่อเลือกเฉพาะแท็กที่มี class="best-seller"'
+  - line: 2
+    text: 'background: #fdcb6e; และ font-weight: bold; จะทำให้เมนูขายดีทั้ง 2 รายการเด่นขึ้นมาทันที'
+tests:
+  - name: เมนู .best-seller มีพื้นหลังสีเหลืองทอง (#fdcb6e)
+    assert: "dom.style('.best-seller', 'background-color') === 'rgb(253, 203, 110)'"
+    failMessage: 'ลองสร้าง .best-seller { background: #fdcb6e; } อย่าลืมจุด (.) นำหน้าชื่อคลาสนะ'
+  - name: เมนู .best-seller เป็นตัวหนา
+    assert: "Number(dom.style('.best-seller', 'font-weight')) >= 700"
+    failMessage: 'ลองเพิ่ม font-weight: bold; ข้างใน .best-seller { ... } นะ'
+  - name: เมนูทั่วไปยังคงพื้นหลังใสไม่โดนเปลี่ยนตาม
+    assert: "dom.style('p:nth-of-type(2)', 'background-color') !== 'rgb(253, 203, 110)'"
+    failMessage: 'เลือกเฉพาะ .best-seller นะ ไม่ใช่เลือกแท็ก p ทั้งหมด'
+hints:
+  - 'ใน CSS การเลือก class ต้องมีเครื่องหมายจุด (.) นำหน้าชื่อเสมอ เช่น .best-seller'
+  - 'เขียน .best-seller { background: #fdcb6e; font-weight: bold; } ใน style.css'
+snippets:
+  - label: .best-seller { ... }
+    code: ".best-seller {\n  background: #fdcb6e;\n  font-weight: bold;\n}"
+recap: 'Class Selector (.ชื่อคลาส) ใช้แต่งสไตล์ให้เฉพาะกลุ่มแท็กที่ติดป้าย class ตรงกัน'
+realWorld: 'ป้าย "สินค้าแนะนำ" หรือปุ่มสีพิเศษบนหน้าเว็บใช้ class เดียวกันเพื่อควบคุมดีไซน์ให้เหมือนกันทุกจุด'
+rewards:
+  xp: 10
+  coins: 5

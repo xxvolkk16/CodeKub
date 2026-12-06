@@ -1,0 +1,50 @@
+id: w2-l2
+world: 2
+order: 2
+title: ทาสีป้ายร้านให้สดใส (color & background)
+type: fill
+runtime: css
+widget: null
+estimatedMinutes: 3
+concepts: [css.selector, css.color]
+story:
+  npc: designer_mew
+  lines:
+    - 'มาเริ่มทาสีป้ายร้านขนมป้าแดงกัน! เราจะเลือกแท็ก h1 แล้วเปลี่ยนสีตัวอักษรกับสีพื้นหลัง'
+    - 'ลองเติมชื่อคุณสมบัติ CSS ทั้งสองช่องในวงเล็บปีกกาให้ครบนะ'
+analogy: 'Selector (h1) เหมือนชี้มือไปที่ป้าย แล้วบอกช่างทาสีว่าจะทา color (สีตัวอักษร) หรือ background (สีพื้น)'
+instructions: 'เติมคำสั่ง color และ background ในแท็ก <style> เพื่อทาสีป้ายร้านให้เป็นสีขาวบนพื้นสีม่วง'
+solution:
+  index.html: |-
+    <style>
+      h1 {
+        color: white;
+        background: #6c5ce7;
+      }
+    </style>
+    <h1>ร้านขนมป้าแดง</h1>
+solutionExplanation:
+  - line: 3
+    text: 'color ใช้เปลี่ยนสีตัวอักษร ส่วน background ใช้เปลี่ยนสีพื้นหลังของกล่อง'
+fill:
+  template: "<style>\n  h1 {\n    {{textProp}}: white;\n    {{bgProp}}: #6c5ce7;\n  }\n</style>\n<h1>ร้านขนมป้าแดง</h1>"
+  blanks:
+    - id: textProp
+      placeholder: 'คุณสมบัติเปลี่ยนสีตัวอักษร'
+      answer: 'color'
+      failMessage: 'การเปลี่ยนสีตัวอักษรใน CSS ใช้คำว่า color นะ'
+    - id: bgProp
+      placeholder: 'คุณสมบัติเปลี่ยนสีพื้นหลัง'
+      answer: 'background'
+      acceptedAnswers:
+        - background
+        - background-color
+      failMessage: 'การเปลี่ยนสีพื้นหลังใช้คำว่า background หรือ background-color นะ'
+hints:
+  - 'สีตัวอักษรใช้คำศัพท์ภาษาอังกฤษคำว่า color ตรงตัวเลย'
+  - 'ช่องแรกใส่ color และช่องสองใส่ background (หรือ background-color)'
+recap: 'ใน CSS ใช้ color เปลี่ยนสีตัวอักษร และ background เปลี่ยนสีพื้นหลังของแท็กที่เลือก'
+realWorld: 'ปุ่มสีม่วงและแถบหัวเว็บของ CodeKub ก็ใช้คู่สี color: white กับ background: #6c5ce7 แบบนี้เลย'
+rewards:
+  xp: 10
+  coins: 5

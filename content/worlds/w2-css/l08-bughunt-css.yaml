@@ -1,0 +1,58 @@
+id: w2-l8
+world: 2
+order: 8
+title: ซ่อมป้ายสีที่ไม่ยอมเปลี่ยน (Bug Hunt)
+type: bughunt
+runtime: css
+widget: null
+estimatedMinutes: 4
+concepts: [css.debugging, css.syntax]
+bugLine: 2
+story:
+  npc: designer_mew
+  lines:
+    - 'แย่แล้ว! บั๊กมอนสเตอร์แอบกัดจุดหน้าคลาสกับเครื่องหมาย ; ใน style.css หายไป'
+    - 'ช่วยซ่อม CSS ให้ป้าย .shop-title กลับมาเป็นตัวอักษรสีขาวบนพื้นสีม่วงทีนะ'
+analogy: 'เครื่องหมายจุด (.) และ ; ใน CSS เหมือนป้ายบอกทางและจุดจบประโยค ถ้าหายไปเบราว์เซอร์จะอ่านต่อไม่ได้'
+instructions: 'เติมจุด (.) หน้า shop-title และเติมเครื่องหมาย ; ท้ายบรรทัด color: white ใน style.css'
+starterCode:
+  style.css: |-
+    shop-title {
+      color: white
+      background: #6c5ce7;
+      padding: 12px;
+    }
+  index.html: |-
+    <h1 class="shop-title">ร้านขนมป้าแดง</h1>
+solution:
+  style.css: |-
+    .shop-title {
+      color: white;
+      background: #6c5ce7;
+      padding: 12px;
+    }
+  index.html: |-
+    <h1 class="shop-title">ร้านขนมป้าแดง</h1>
+solutionExplanation:
+  - line: 1
+    text: 'เติมจุดนำหน้าเป็น .shop-title เพื่อให้เบราว์เซอร์รู้ว่าหมายถึง class="shop-title"'
+  - line: 2
+    text: 'เติม ; หลังคำว่า white เพื่อให้คำสั่ง background บรรทัดถัดไปทำงานได้ครบ'
+tests:
+  - name: ป้าย .shop-title มีตัวอักษรสีขาว
+    assert: "dom.style('.shop-title', 'color') === 'rgb(255, 255, 255)'"
+    failMessage: 'ลองเติมจุดเป็น .shop-title และใส่ ; หลัง white ดูนะ'
+  - name: ป้าย .shop-title มีพื้นหลังสีม่วง #6c5ce7
+    assert: "dom.style('.shop-title', 'background-color') === 'rgb(108, 92, 231)'"
+    failMessage: 'เมื่อเติม ; หลัง color: white; แล้ว background: #6c5ce7; จะทำงานทันที'
+hints:
+  - 'บรรทัดที่ 1 ขาดจุด (.) หน้าชื่อ class และบรรทัดที่ 2 ขาดเครื่องหมาย ; ปิดท้าย'
+  - 'แก้บรรทัด 1 เป็น .shop-title { และแก้บรรทัด 2 เป็น color: white;'
+snippets:
+  - label: .shop-title
+    code: '.shop-title'
+recap: 'เวลา CSS ไม่ทำงาน ให้เช็ก 2 จุดแรกเสมอ: ใส่จุด (.) หน้าคลาสหรือยัง และใส่ ; ปิดท้ายทุกบรรทัดหรือยัง'
+realWorld: 'นักพัฒนา Frontend ใช้เวลาส่วนใหญ่กับการไล่เช็กชื่อ class และเครื่องหมาย ; เมื่อสไตล์ไม่แสดงผล'
+rewards:
+  xp: 10
+  coins: 5

@@ -1,0 +1,65 @@
+id: w2-l9
+world: 2
+order: 9
+title: วางสินค้าเรียงแถวด้วย Flexbox
+type: blocks
+runtime: css
+widget: null
+estimatedMinutes: 3
+concepts: [css.flexbox]
+story:
+  npc: designer_mew
+  lines:
+    - 'การ์ดขนมตอนนี้วางซ้อนลงมาเป็นแนวตั้งยาวเหยียดเลย!'
+    - 'มาเปิดโหมด Flexbox เพื่อจับการ์ดขนมวางเรียงแถวแนวนอนพร้อมเว้นช่องว่างสวย ๆ กัน'
+analogy: 'Flexbox เหมือนชั้นวางของอัจฉริยะ แค่เปิด display: flex ของข้างในก็จะเรียงแถวอย่างเป็นระเบียบทันที'
+instructions: 'เรียงบล็อก CSS ให้ .shelf เปิดใช้งาน display: flex; และเว้นระยะห่าง gap: 12px;'
+solution:
+  index.html: |-
+    <style>
+    .shelf {
+      display: flex;
+      gap: 12px;
+    }
+    </style>
+    <div class="shelf"><div>ขนมชั้น</div><div>ทองหยอด</div></div>
+solutionExplanation:
+  - line: 2
+    text: 'เริ่มชุดคำสั่งด้วย .shelf { เพื่อเลือกชั้นวางสินค้า'
+  - line: 3
+    text: 'display: flex; จัดลูกทุกชิ้นข้างในให้เรียงต่อกันเป็นแถวแนวนอน'
+  - line: 4
+    text: 'gap: 12px; เว้นช่องไฟระหว่างแต่ละชิ้นให้เท่ากันอย่างสวยงาม'
+blocks:
+  items:
+    - id: open-style
+      code: '<style>.shelf {'
+      label: 'เปิดสไตล์สำหรับชั้นวาง .shelf'
+    - id: flex-prop
+      code: '  display: flex;'
+      label: 'เปิดโหมดจัดเรียง Flexbox'
+    - id: gap-prop
+      code: '  gap: 12px;'
+      label: 'เว้นช่องไฟระหว่างสินค้า'
+    - id: close-style
+      code: '}</style><div class="shelf"><div>ขนมชั้น</div><div>ทองหยอด</div></div>'
+      label: 'ปิดสไตล์และแสดงชั้นวางขนม'
+  initialOrder:
+    - gap-prop
+    - open-style
+    - close-style
+    - flex-prop
+  correctOrder:
+    - open-style
+    - flex-prop
+    - gap-prop
+    - close-style
+  failMessage: 'ลองวาง <style>.shelf { ไว้บนสุด ตามด้วย display: flex; และ gap: 12px; แล้วปิดด้วย }</style> นะ'
+hints:
+  - 'เริ่มด้วยแท็กเปิด <style>.shelf { และจบด้วยแท็กปิด }</style>'
+  - 'ลำดับคือ <style>.shelf { → display: flex; → gap: 12px; → }</style>...'
+recap: 'display: flex คู่กับ gap ช่วยจัดวางกล่องหลายใบให้เรียงแถวแนวนอนได้ใน 2 บรรทัด'
+realWorld: 'แถบเมนูด้านบน (Navbar) และแถวการ์ดสินค้าในเว็บขายของเกือบทั้งหมดใช้ Flexbox'
+rewards:
+  xp: 10
+  coins: 5

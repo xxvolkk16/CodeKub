@@ -1,0 +1,76 @@
+id: w2-l14
+world: 2
+order: 14
+title: ร้านสวยทุกหน้าจอด้วย @media (Responsive)
+type: code
+runtime: css
+widget: null
+estimatedMinutes: 5
+concepts: [css.responsive, css.media-query]
+story:
+  npc: designer_mew
+  lines:
+    - 'ลูกค้าเปิดเว็บร้านป้าบนมือถือเยอะกว่าคอมพิวเตอร์อีกนะ!'
+    - 'มาเขียน @media (max-width: 600px) เพื่อให้ .menu เปลี่ยนจากเรียงแถวเป็นเรียงแนวตั้งบนจอมือถือ'
+analogy: '@media เหมือนชั้นวางพับได้ พอร้านเล็กลง (จอมือถือ) ก็ปรับเป็นแนวตั้งให้อ่านง่ายอัตโนมัติ'
+instructions: 'เพิ่ม @media (max-width: 600px) ใน style.css เพื่อปรับ .menu ให้เป็น flex-direction: column;'
+starterCode:
+  style.css: |-
+    .menu {
+      display: flex;
+      gap: 12px;
+    }
+    .card {
+      padding: 12px;
+      background: #fff3d6;
+      border-radius: 12px;
+    }
+  index.html: |-
+    <div class="menu">
+      <div class="card">ขนมชั้น 20 บาท</div>
+      <div class="card">ทองหยอด 25 บาท</div>
+    </div>
+solution:
+  style.css: |-
+    .menu {
+      display: flex;
+      gap: 12px;
+    }
+    .card {
+      padding: 12px;
+      background: #fff3d6;
+      border-radius: 12px;
+    }
+    @media (max-width: 600px) {
+      .menu {
+        flex-direction: column;
+      }
+    }
+  index.html: |-
+    <div class="menu">
+      <div class="card">ขนมชั้น 20 บาท</div>
+      <div class="card">ทองหยอด 25 บาท</div>
+    </div>
+solutionExplanation:
+  - line: 10
+    text: '@media (max-width: 600px) กำหนดเงื่อนไขให้ทำงานเมื่อหน้าจอกว้างไม่เกิน 600px'
+  - line: 12
+    text: 'flex-direction: column; เปลี่ยนการเรียงการ์ดใน .menu เป็นแนวตั้งบนมือถือ'
+tests:
+  - name: 'มีกฎ @media (max-width: 600px)'
+    assert: "/@media\\s*\\(\\s*max-width\\s*:\\s*600px\\s*\\)/.test(source.css)"
+    failMessage: 'ลองเพิ่ม @media (max-width: 600px) { ... } ไว้ท้ายไฟล์ style.css นะ'
+  - name: 'ปรับ .menu เป็น flex-direction: column ภายใน @media'
+    assert: "/@media[\\s\\S]*\\.menu[\\s\\S]*flex-direction\\s*:\\s*column/.test(source.css)"
+    failMessage: 'ข้างใน @media ให้เขียน .menu { flex-direction: column; } นะ'
+hints:
+  - 'เขียน @media (max-width: 600px) { ... } ต่อท้ายไฟล์ style.css'
+  - 'ข้างในวงเล็บปีกกาของ @media ให้ใส่ .menu { flex-direction: column; }'
+snippets:
+  - label: '@media (max-width: 600px)'
+    code: "@media (max-width: 600px) {\n  .menu {\n    flex-direction: column;\n  }\n}"
+recap: 'Media Query (@media) ช่วยปรับเลย์เอาต์ของเว็บให้พอดีทั้งจอมือถือ แท็บเล็ต และคอมพิวเตอร์'
+realWorld: 'เว็บไซต์ยุคใหม่ต้องรองรับ Mobile-first Responsive โดยใช้ @media ปรับจำนวนคอลัมน์ตามขนาดจอ'
+rewards:
+  xp: 15
+  coins: 5
