@@ -27,9 +27,11 @@ import { BugHuntChallenge } from '@/components/lesson/BugHuntChallenge';
 import { CodeChallenge } from '@/components/lesson/CodeChallenge';
 import { FeedbackSheet } from '@/components/lesson/FeedbackSheet';
 import { FillChallenge } from '@/components/lesson/FillChallenge';
+import { GlossaryText } from '@/components/lesson/GlossaryText';
 import { HintPanel } from '@/components/lesson/HintPanel';
 import { PredictChallenge } from '@/components/lesson/PredictChallenge';
 import { QuizChallenge } from '@/components/lesson/QuizChallenge';
+import { CodeStepperWidget } from '@/components/lesson/widgets/CodeStepperWidget';
 import { PageInspectorWidget } from '@/components/lesson/widgets/PageInspectorWidget';
 import { Button } from '@/components/ui/button';
 import { NongBitMascot, PixelBossBug } from '@/components/ui/pixel-mascot';
@@ -709,7 +711,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
           {/* Crisp White Body: Instruction + 2-Column Clean Checklist */}
           <div className="px-4 py-2.5">
             <p className="text-foreground text-sm leading-snug font-bold sm:text-base">
-              {lesson.instructions}
+              <GlossaryText text={lesson.instructions} />
             </p>
 
             {bossDialogue && (
@@ -765,7 +767,9 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{tMission('analogyTitle')}</span>
                   </p>
-                  <p className="text-foreground mt-1">{lesson.analogy}</p>
+                  <p className="text-foreground mt-1">
+                    <GlossaryText text={lesson.analogy} />
+                  </p>
                 </div>
               </div>
             )}
@@ -840,6 +844,11 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                   />
                 )}
               </div>
+
+              {/* Step-by-step Visualizer Widget (FX-06) when embedded in a coding lesson */}
+              {lesson.widget === 'code-stepper' && lesson.codeStepperData && (
+                <CodeStepperWidget data={lesson.codeStepperData} />
+              )}
 
               {/* Nong Bit Hint Card directly under Editor (matches D-09 mockup 02) */}
               <div ref={hintSectionRef}>

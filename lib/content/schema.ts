@@ -93,6 +93,19 @@ export const pageInspectorWidgetDataSchema = z.object({
   elements: z.array(pageInspectorElementSchema).min(2),
 });
 
+export const codeStepperStepSchema = z.object({
+  line: z.number().int().positive(),
+  explanation: z.string().min(1),
+  variables: z.record(z.string().min(1), z.string()),
+  output: z.string().optional(),
+});
+
+export const codeStepperWidgetDataSchema = z.object({
+  title: z.string().min(1),
+  codeLines: z.array(z.string()).min(1),
+  steps: z.array(codeStepperStepSchema).min(2),
+});
+
 export const bossConfigSchema = z.object({
   name: z.string().min(1),
   taunt: z.string().min(1),
@@ -116,6 +129,7 @@ export const lessonSchema = z
     runtime: z.enum(RUNTIMES),
     widget: z.enum(WIDGET_TYPES).nullable().optional(),
     widgetData: pageInspectorWidgetDataSchema.optional(),
+    codeStepperData: codeStepperWidgetDataSchema.optional(),
     estimatedMinutes: z.number().int().min(1).max(30),
     concepts: z.array(z.string().min(1)).min(1),
     story: z.object({
@@ -257,11 +271,20 @@ export const lessonSchema = z
         message: 'ด่านที่ใช้ widget: page-inspector ต้องมี widgetData',
       });
     }
+
+    if (lesson.widget === 'code-stepper' && !lesson.codeStepperData) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['codeStepperData'],
+        message: 'ด่านที่ใช้ widget: code-stepper ต้องมี codeStepperData',
+      });
+    }
   });
 
 export type Lesson = z.infer<typeof lessonSchema>;
 export type LessonTestCase = z.infer<typeof lessonTestCaseSchema>;
 export type SolutionExplanationItem = z.infer<typeof solutionExplanationItemSchema>;
 export type PageInspectorWidgetData = z.infer<typeof pageInspectorWidgetDataSchema>;
+export type CodeStepperWidgetData = z.infer<typeof codeStepperWidgetDataSchema>;
 
 export const lessonsCollectionSchema = z.array(lessonSchema);

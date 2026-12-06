@@ -429,10 +429,15 @@ export function WorldMap({ lessons }: WorldMapProps) {
               </div>
             </div>
 
-            {/* Compact Inline Sub-Lessons Strip inside the Hero Card (no scrolling needed!) */}
+            {/* Compact Inline Sub-Lessons Strip inside the Hero Card (bounded height so 13-19 lesson worlds keep Map above the fold!) */}
             <div className="border-border/70 bg-background/60 border-t px-4 py-3 sm:px-5">
               {selectedWorldHasLessons ? (
-                <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <ol
+                  className={cn(
+                    'grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3',
+                    selectedWorldLessons.length > 6 && 'max-h-[148px] overflow-y-auto pr-1',
+                  )}
+                >
                   {selectedWorldLessons.map((lesson) => {
                     const info = lessonStatuses.get(lesson.id) ?? {
                       state: 'locked' as const,

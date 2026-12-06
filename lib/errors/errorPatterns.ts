@@ -80,6 +80,29 @@ export const ERROR_PATTERNS: ErrorPattern[] = [
     }),
   },
   {
+    id: 'css-missing-semicolon',
+    regex: /__CQ_CSS_MISSING_SEMICOLON__/,
+    format: (_match, line) => ({
+      title: 'ลืมเครื่องหมาย ; ปิดท้ายบรรทัด CSS',
+      message: `น้องบิตเห็นคำสั่งตกแต่ง ${lineHint(line)} ยังไม่ได้ปิดด้วยเครื่องหมาย ; 🎨`,
+      suggestion: 'ลองเติม ; ท้ายค่าคุณสมบัติ CSS เช่น color: purple; เพื่อให้คำสั่งถัดไปทำงานครบนะ',
+    }),
+  },
+  {
+    id: 'js-set-null-property',
+    regex: /Cannot set propert(?:y|ies) of null(?:\s*\(setting '([^']+)'\))?/i,
+    format: (match, line) => {
+      const prop = match[1];
+      return {
+        title: 'หาชิ้นส่วนบนหน้าเว็บไม่เจอ จึงแก้ค่าไม่ได้',
+        message: prop
+          ? `น้องบิตพยายามเปลี่ยน "${prop}" ${lineHint(line)} แต่หาแท็กนั้นบนหน้าเว็บยังไม่เจอ 🔎`
+          : `น้องบิตหาชิ้นส่วนบนหน้าเว็บไม่เจอ ${lineHint(line)} 🔎`,
+        suggestion: 'ลองเช็กชื่อ #id หรือ .class ใน querySelector ให้ตรงกับใน index.html เป๊ะ ๆ นะ',
+      };
+    },
+  },
+  {
     id: 'js-not-defined',
     regex: /([A-Za-z_$][\w$]*) is not defined/,
     format: (match, line) => {

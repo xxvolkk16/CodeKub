@@ -186,6 +186,31 @@
       "inspectorCodeLabel": "โค้ดที่ซ่อนอยู่เบื้องหลัง",
       "inspectorAnalogyLabel": "ความหมายแบบเข้าใจง่าย"
     },
+    "codeStepper": {
+      "stepProgress": "ขั้นที่ {current} / {total}",
+      "variablesTitle": "กล่องตัวแปร (Variables)",
+      "variablesEmpty": "ยังไม่มีกล่องตัวแปรในขั้นนี้",
+      "outputLabel": "ผลลัพธ์",
+      "prevStep": "ย้อนกลับ 1 ขั้น",
+      "nextStep": "ขั้นต่อไป",
+      "reset": "เริ่มดูใหม่ตั้งแต่ขั้นแรก"
+    },
+    "glossary": {
+      "popoverAria": "คำอธิบายศัพท์ {term}",
+      "closeAria": "ปิดคำอธิบายศัพท์",
+      "analogyPrefix": "เปรียบเทียบง่าย ๆ",
+      "goToLesson": "ไปดูด่านที่สอนเรื่องนี้ →"
+    },
+    "previewTool": {
+      "title": "ห้องทดลอง YAML ด่านเรียน (Dev Preview)",
+      "subtitle": "วางหรือแก้ YAML เพื่อตรวจ Zod Schema และลองเล่นด่านจริงได้ทันทีโดยไม่ต้อง deploy",
+      "loadSample": "โหลดตัวอย่างด่าน 0.1",
+      "validateButton": "ตรวจและเปิดทดลองเล่น",
+      "validBadge": "ผ่าน Zod Schema พร้อมทดลองเล่น",
+      "invalidTitle": "ยังตรวจ Schema ไม่ผ่านในบางจุด",
+      "yamlLabel": "เนื้อหา YAML ของด่าน",
+      "backToMap": "กลับแผนที่เมือง"
+    },
     "hints": {
       "title": "ตัวช่วยจากน้องบิต",
       "encouragement": "ขอตัวช่วยเป็นเรื่องปกติ นักพัฒนาตัวจริงก็ค้นหาข้อมูลทุกวัน!",

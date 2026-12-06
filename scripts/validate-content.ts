@@ -76,6 +76,15 @@ function collectLessonStrings(lesson: Lesson): Array<{ field: string; text: stri
       fields.push({ field: `predict.options[${i}].feedback`, text: opt.feedback });
     });
   }
+  if (lesson.codeStepperData) {
+    fields.push({ field: 'codeStepperData.title', text: lesson.codeStepperData.title });
+    lesson.codeStepperData.steps.forEach((step, i) => {
+      fields.push({
+        field: `codeStepperData.steps[${i}].explanation`,
+        text: step.explanation,
+      });
+    });
+  }
 
   return fields;
 }
@@ -160,7 +169,6 @@ async function runCodeLessonInChromium(
 async function validateAllContent(): Promise<void> {
   const lessons = await buildLessonsContent();
   const errors: string[] = [];
-  const warnings: string[] = [];
 
   const needsBrowser = lessons.some(
     (l) => l.type === 'code' || l.type === 'bughunt' || l.type === 'boss',
@@ -169,15 +177,15 @@ async function validateAllContent(): Promise<void> {
 
   try {
     for (const lesson of lessons) {
-      // D-08: Forbid "ผิด" (including compound words) as ERROR; sentences > 25 words as WARNING
+      // D-08 (Phase 4): Forbid "ผิด" AND sentences > 25 Thai words as strict ERROR
       for (const entry of collectLessonStrings(lesson)) {
         if (entry.text.includes('ผิด')) {
           errors.push(`[${lesson.id}] ${entry.field} มีคำต้องห้าม "ผิด": "${entry.text}"`);
         }
         const wordCount = maxSentenceWordCount(entry.text);
         if (wordCount > MAX_THAI_WORDS_PER_SENTENCE) {
-          warnings.push(
-            `[${lesson.id}] ${entry.field} มีประโยคยาว ${wordCount} คำ (เกณฑ์ ≤ ${MAX_THAI_WORDS_PER_SENTENCE} คำ): "${entry.text}"`,
+          errors.push(
+            `[${lesson.id}] ${entry.field} มีประโยคยาว ${wordCount} คำ (เกณฑ์ D-08 ≤ ${MAX_THAI_WORDS_PER_SENTENCE} คำ): "${entry.text}"`,
           );
         }
       }
@@ -236,10 +244,6 @@ async function validateAllContent(): Promise<void> {
     }
   } finally {
     await browser?.close();
-  }
-
-  for (const warning of warnings) {
-    console.warn(`⚠ ${warning}`);
   }
 
   if (errors.length > 0) {

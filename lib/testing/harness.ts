@@ -12,6 +12,10 @@ export interface HarnessDomHelpers {
   text: (selector: string) => string;
   style: (selector: string, prop: string) => string;
   attr: (selector: string, name: string) => string | null;
+  value: (selector: string) => string;
+  hasClass: (selector: string, className: string) => boolean;
+  click: (selector: string) => boolean;
+  input: (selector: string, value: string) => boolean;
 }
 
 export interface HarnessSource {
@@ -37,6 +41,28 @@ export function createDomHelpers(doc: Document, win: Window): HarnessDomHelpers 
       const el = doc.querySelector(selector);
       if (!el) return null;
       return el.getAttribute(name);
+    },
+    value(selector: string): string {
+      const el = doc.querySelector(selector) as HTMLInputElement | HTMLTextAreaElement | null;
+      return el && 'value' in el ? String(el.value ?? '') : '';
+    },
+    hasClass(selector: string, className: string): boolean {
+      const el = doc.querySelector(selector);
+      return Boolean(el?.classList.contains(className));
+    },
+    click(selector: string): boolean {
+      const el = doc.querySelector(selector) as HTMLElement | null;
+      if (!el) return false;
+      el.click();
+      return true;
+    },
+    input(selector: string, value: string): boolean {
+      const el = doc.querySelector(selector) as HTMLInputElement | HTMLTextAreaElement | null;
+      if (!el || !('value' in el)) return false;
+      el.value = value;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
     },
   };
 }
@@ -177,7 +203,12 @@ export function buildIframeHarnessBootstrap(params: {
     });
   });
 
+  let __cqTestsRan = false;
+
   window.__cqRunTests = function() {
+    if (__cqTestsRan) return;
+    __cqTestsRan = true;
+
     if (!__cqConfig.runTests) {
       __cqPost('ready', { logs: __cqLogs });
       return;
@@ -197,6 +228,28 @@ export function buildIframeHarnessBootstrap(params: {
       attr: function(sel, name) {
         const el = document.querySelector(sel);
         return el ? el.getAttribute(name) : null;
+      },
+      value: function(sel) {
+        const el = document.querySelector(sel);
+        return el && 'value' in el ? String(el.value || '') : '';
+      },
+      hasClass: function(sel, className) {
+        const el = document.querySelector(sel);
+        return Boolean(el && el.classList && el.classList.contains(className));
+      },
+      click: function(sel) {
+        const el = document.querySelector(sel);
+        if (!el || typeof el.click !== 'function') return false;
+        el.click();
+        return true;
+      },
+      input: function(sel, value) {
+        const el = document.querySelector(sel);
+        if (!el || !('value' in el)) return false;
+        el.value = value;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+        return true;
       }
     };
 
