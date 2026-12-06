@@ -195,6 +195,33 @@ test.describe('Lesson Engine (Phase 1)', () => {
     expect(cmBoxAfter).not.toBeNull();
     expect(Math.round(cmBoxAfter!.height)).toBe(Math.round(cmBoxBefore!.height));
     expect(cmBoxAfter!.height).toBeLessThanOrEqual(270);
+
+    // Zero-scroll tabbed output panel: Console auto-active on w3-l1 & CodeStepper auto-active on w3-l2
+    await page.goto('/lesson/w3-l1');
+    const w3l1Console = page.getByTestId('console-pane');
+    await expect(w3l1Console).toBeVisible();
+    const w3l1ConsoleBox = await w3l1Console.boundingBox();
+    expect(w3l1ConsoleBox).not.toBeNull();
+    expect(w3l1ConsoleBox!.y + w3l1ConsoleBox!.height).toBeLessThanOrEqual(720);
+
+    await page.goto('/lesson/w3-l2');
+    const w3l2Stepper = page.getByTestId('code-stepper-widget');
+    await expect(w3l2Stepper).toBeVisible();
+    const w3l2StepperBox = await w3l2Stepper.boundingBox();
+    expect(w3l2StepperBox).not.toBeNull();
+    expect(w3l2StepperBox!.y + w3l2StepperBox!.height).toBeLessThanOrEqual(720);
+
+    await page.getByTestId('output-tab-console').click();
+    const w3l2Console = page.getByTestId('console-pane');
+    await expect(w3l2Console).toBeVisible();
+    const w3l2ConsoleBox = await w3l2Console.boundingBox();
+    expect(w3l2ConsoleBox).not.toBeNull();
+    expect(w3l2ConsoleBox!.y + w3l2ConsoleBox!.height).toBeLessThanOrEqual(720);
+
+    const w3l2Axe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+      .analyze();
+    expect(w3l2Axe.violations).toEqual([]);
   });
 
   test('plays World 2 Boss (CSS), World 3 CodeStepper (FX-06) + Boss (Cash Register), and YAML Previewer (FX-35)', async ({

@@ -132,6 +132,13 @@
       "code": "โค้ด",
       "preview": "ผลลัพธ์"
     },
+    "outputTabs": {
+      "ariaLabel": "สลับแผงผลลัพธ์และเครื่องมือช่วยดูการทำงาน",
+      "preview": "หน้าร้าน",
+      "console": "Console",
+      "stepper": "ดูทีละบรรทัด",
+      "consoleCountAria": "มีบันทึกการทำงาน {count} รายการ"
+    },
     "mission": {
       "analogyTitle": "เปรียบเทียบง่าย ๆ",
       "taskTitle": "สิ่งที่ต้องทำ",

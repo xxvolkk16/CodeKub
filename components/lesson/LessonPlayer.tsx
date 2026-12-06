@@ -11,10 +11,12 @@ import {
   Eye,
   FileCode2,
   Lightbulb,
+  PlayCircle,
   RotateCcw,
   Save,
   Sparkles,
   Target,
+  Terminal,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { ConsolePane } from '@/components/editor/ConsolePane';
@@ -73,9 +75,22 @@ export interface LessonPlayerProps {
 }
 
 type MobileTab = 'mission' | 'code' | 'preview';
+type OutputTab = 'preview' | 'console' | 'stepper';
 
 const STRUGGLE_IDLE_MS = 90_000;
 const STRUGGLE_FAIL_THRESHOLD = 3;
+
+function getDefaultOutputTab(lesson: Lesson): OutputTab {
+  if (lesson.widget === 'code-stepper' && lesson.codeStepperData) {
+    return 'stepper';
+  }
+  const isDomJsLesson =
+    lesson.runtime === 'js' && Boolean(lesson.tests?.some((t) => /\bdom\./.test(t.assert)));
+  if (lesson.runtime === 'js' && !isDomJsLesson) {
+    return 'console';
+  }
+  return 'preview';
+}
 
 function getDefaultFiles(lesson: Lesson): Record<string, string> {
   if (lesson.starterCode) {
@@ -93,6 +108,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const tHeader = useTranslations('lesson.header');
   const tNpcs = useTranslations('lesson.npcs');
   const tTabs = useTranslations('lesson.tabs');
+  const tOutputTabs = useTranslations('lesson.outputTabs');
   const tMission = useTranslations('lesson.mission');
   const tHints = useTranslations('lesson.hints');
   const tActions = useTranslations('lesson.actions');
@@ -132,6 +148,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const [fillAnswers, setFillAnswers] = useState<Record<string, string>>({});
 
   const [mobileTab, setMobileTab] = useState<MobileTab>(isCodeType ? 'code' : 'mission');
+  const [outputTab, setOutputTab] = useState<OutputTab>(() => getDefaultOutputTab(lesson));
   const [storyOpen, setStoryOpen] = useState(false);
   const [hintLevel, setHintLevel] = useState<0 | 1 | 2 | 3>(0);
   const [hintModalOpen, setHintModalOpen] = useState<boolean>(false);
@@ -213,6 +230,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setTranslatedError(null);
     setRetryMessage(undefined);
     setConsoleEntries([]);
+    setOutputTab(getDefaultOutputTab(lesson));
     setSavedIndicator(false);
     setCompletionOutcome(null);
     setRewardOpen(false);
@@ -568,7 +586,18 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setHintModalOpen(true);
   };
 
+  const hasStepper = lesson.widget === 'code-stepper' && Boolean(lesson.codeStepperData);
   const showConsole = lesson.runtime === 'js' || consoleEntries.length > 0;
+  const showOutputTabs = showConsole || hasStepper;
+  const hasConsoleError = consoleEntries.some((entry) => entry.level === 'error');
+  const activeOutputTab: OutputTab =
+    outputTab === 'stepper' && !hasStepper
+      ? showConsole
+        ? 'console'
+        : 'preview'
+      : outputTab === 'console' && !showConsole
+        ? 'preview'
+        : outputTab;
   const highlightedLine = translatedError?.line ?? null;
   const passedTestsCount = testResults.filter((r) => r.passed).length;
   const totalBossHp = lesson.tests?.length ?? 0;
@@ -883,33 +912,117 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                   />
                 )}
               </div>
-
-              {/* Step-by-step Visualizer Widget (FX-06) when embedded in a coding lesson */}
-              {lesson.widget === 'code-stepper' && lesson.codeStepperData && (
-                <CodeStepperWidget data={lesson.codeStepperData} />
-              )}
             </section>
 
-            {/* Right 6 cols: Browser-Framed Preview + Progressive Disclosure Console */}
+            {/* Right 6 cols: Unified Zero-Scroll Output Panel (Tabs for Stepper / Console / Preview) */}
             <section
               className={cn(
-                'flex flex-col gap-3 lg:col-span-6',
+                'flex flex-col gap-2 lg:col-span-6',
                 mobileTab !== 'preview' && 'hidden lg:flex',
               )}
             >
-              <div className="min-h-[260px] flex-1 lg:min-h-[300px]">
-                <PreviewPane
-                  files={previewFiles}
-                  tests={isCodeType ? lesson.tests : undefined}
-                  testRunNonce={testRunNonce}
-                  onConsoleClear={handleConsoleClear}
-                  onConsoleEntry={handleConsoleEntry}
-                  onRuntimeError={handleRuntimeError}
-                  onTestResults={handleCodeTestResults}
-                />
-              </div>
+              {showOutputTabs && (
+                <div
+                  role="tablist"
+                  aria-label={tOutputTabs('ariaLabel')}
+                  className="border-border bg-surface flex flex-wrap items-center gap-1.5 rounded-[14px] border p-1 shadow-xs"
+                >
+                  {hasStepper && (
+                    <button
+                      type="button"
+                      role="tab"
+                      data-testid="output-tab-stepper"
+                      aria-selected={activeOutputTab === 'stepper'}
+                      onClick={() => setOutputTab('stepper')}
+                      className={cn(
+                        'inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-3 py-1.5 text-xs font-extrabold sm:text-sm',
+                        activeOutputTab === 'stepper'
+                          ? 'bg-primary text-white shadow-xs'
+                          : 'text-muted-foreground hover:bg-surface-muted hover:text-foreground',
+                      )}
+                    >
+                      <PlayCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{tOutputTabs('stepper')}</span>
+                    </button>
+                  )}
 
-              <ConsolePane entries={consoleEntries} visible={showConsole} />
+                  {showConsole && (
+                    <button
+                      type="button"
+                      role="tab"
+                      data-testid="output-tab-console"
+                      aria-selected={activeOutputTab === 'console'}
+                      onClick={() => setOutputTab('console')}
+                      className={cn(
+                        'inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-3 py-1.5 text-xs font-extrabold sm:text-sm',
+                        activeOutputTab === 'console'
+                          ? 'bg-primary text-white shadow-xs'
+                          : 'text-muted-foreground hover:bg-surface-muted hover:text-foreground',
+                      )}
+                    >
+                      <Terminal className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{tOutputTabs('console')}</span>
+                      {consoleEntries.length > 0 && (
+                        <span
+                          aria-label={tOutputTabs('consoleCountAria', {
+                            count: consoleEntries.length,
+                          })}
+                          className={cn(
+                            'rounded-full px-1.5 py-0.5 font-mono text-[11px] leading-none font-bold',
+                            hasConsoleError
+                              ? 'bg-[#E17055] text-white'
+                              : activeOutputTab === 'console'
+                                ? 'bg-white/20 text-white'
+                                : 'bg-success-soft text-success-ink',
+                          )}
+                        >
+                          {consoleEntries.length}
+                        </span>
+                      )}
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    role="tab"
+                    data-testid="output-tab-preview"
+                    aria-selected={activeOutputTab === 'preview'}
+                    onClick={() => setOutputTab('preview')}
+                    className={cn(
+                      'inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] px-3 py-1.5 text-xs font-extrabold sm:text-sm',
+                      activeOutputTab === 'preview'
+                        ? 'bg-primary text-white shadow-xs'
+                        : 'text-muted-foreground hover:bg-surface-muted hover:text-foreground',
+                    )}
+                  >
+                    <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{tOutputTabs('preview')}</span>
+                  </button>
+                </div>
+              )}
+
+              <div className={cn(showOutputTabs ? 'h-[304px]' : 'min-h-[304px] flex-1')}>
+                {/* Keep PreviewPane always mounted so sandbox iframe executes code, console logs & tests */}
+                <div className={cn('h-full', activeOutputTab !== 'preview' && 'hidden')}>
+                  <PreviewPane
+                    files={previewFiles}
+                    tests={isCodeType ? lesson.tests : undefined}
+                    testRunNonce={testRunNonce}
+                    onConsoleClear={handleConsoleClear}
+                    onConsoleEntry={handleConsoleEntry}
+                    onRuntimeError={handleRuntimeError}
+                    onTestResults={handleCodeTestResults}
+                  />
+                </div>
+
+                {showConsole && activeOutputTab === 'console' && (
+                  <ConsolePane entries={consoleEntries} visible={true} />
+                )}
+
+                {hasStepper && lesson.codeStepperData && activeOutputTab === 'stepper' && (
+                  <CodeStepperWidget key={lesson.id} data={lesson.codeStepperData} />
+                )}
+              </div>
             </section>
           </div>
         ) : lesson.widget === 'page-inspector' && lesson.widgetData ? (

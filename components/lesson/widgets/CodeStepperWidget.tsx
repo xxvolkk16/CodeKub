@@ -8,9 +8,10 @@ import { cn } from '@/lib/utils';
 
 export interface CodeStepperWidgetProps {
   data: CodeStepperWidgetData;
+  className?: string;
 }
 
-export function CodeStepperWidget({ data }: CodeStepperWidgetProps) {
+export function CodeStepperWidget({ data, className }: CodeStepperWidgetProps) {
   const t = useTranslations('lesson.codeStepper');
   const [stepIndex, setStepIndex] = useState(0);
 
@@ -23,21 +24,26 @@ export function CodeStepperWidget({ data }: CodeStepperWidgetProps) {
     <section
       data-testid="code-stepper-widget"
       aria-label={data.title}
-      className="border-primary/25 bg-surface overflow-hidden rounded-[18px] border-2 shadow-sm"
+      className={cn(
+        'border-primary/25 bg-surface flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border-2 shadow-sm',
+        className,
+      )}
     >
       {/* Header */}
-      <div className="bg-primary-soft/70 border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
-        <div className="flex items-center gap-2">
+      <div className="bg-primary-soft/70 border-border flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-3.5 py-2">
+        <div className="flex min-w-0 items-center gap-2">
           <PlayCircle className="text-primary-ink h-4 w-4 shrink-0" aria-hidden="true" />
-          <h2 className="text-primary-ink text-xs font-extrabold sm:text-sm">{data.title}</h2>
+          <h2 className="text-primary-ink truncate text-xs font-extrabold sm:text-sm">
+            {data.title}
+          </h2>
         </div>
-        <span className="bg-surface text-foreground rounded-full px-2.5 py-0.5 font-mono text-xs font-bold">
+        <span className="bg-surface text-foreground shrink-0 rounded-full px-2.5 py-0.5 font-mono text-xs font-bold">
           {t('stepProgress', { current: stepIndex + 1, total: totalSteps })}
         </span>
       </div>
 
-      {/* Body: Code lines + Variable boxes */}
-      <div className="grid gap-3 p-3.5 sm:grid-cols-12">
+      {/* Body: Code lines + Variable boxes (scrolls internally so panel stays fixed height) */}
+      <div className="grid min-h-0 flex-1 gap-2.5 overflow-y-auto p-3 sm:grid-cols-12">
         {/* Code preview with highlighted active line */}
         <div className="bg-editor-bg text-editor-fg overflow-x-auto rounded-[12px] p-3 font-mono text-xs sm:col-span-7">
           {data.codeLines.map((lineText, idx) => {
@@ -106,7 +112,7 @@ export function CodeStepperWidget({ data }: CodeStepperWidgetProps) {
       </div>
 
       {/* Step explanation + Controls */}
-      <div className="border-border bg-background/70 flex flex-wrap items-center justify-between gap-2.5 border-t px-4 py-2.5">
+      <div className="border-border bg-background/70 flex shrink-0 flex-wrap items-center justify-between gap-2 border-t px-3.5 py-2">
         <p
           data-testid="code-stepper-explanation"
           className="text-foreground flex-1 text-xs font-semibold sm:text-sm"
