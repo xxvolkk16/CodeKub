@@ -51,13 +51,15 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     await expect(page.getByTestId('topbar-coins')).toContainText('25');
     await expect(page.getByTestId('map-node-w0-l1')).toContainText('ผ่านแล้ว');
 
-    // 7. Single-select world switching: selecting World 1 shows World 1 lessons & hides World 0 lessons, then switching back to World 0 restores them
+    // 7. Single-select world switching: selecting locked World 1 shows locked notice (no skip-ahead CTA!) and hides World 0 lessons
     await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-pressed', 'true');
     await page.getByTestId('world-toggle-1').click();
     await expect(page.getByTestId('world-toggle-1')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('world-toggle-0')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.getByTestId('map-node-w0-l1')).toHaveCount(0);
     await expect(page.getByTestId('map-node-w1-l1')).toBeVisible();
+    await expect(page.getByTestId('map-continue-cta')).toHaveCount(0);
+    await expect(page.getByTestId('world-locked-banner')).toBeVisible();
     await page.getByTestId('world-toggle-0').click();
     await expect(page.getByTestId('map-node-w0-l1')).toBeVisible();
     await expect(page.getByTestId('map-node-w1-l1')).toHaveCount(0);

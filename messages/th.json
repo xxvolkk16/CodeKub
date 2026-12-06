@@ -134,12 +134,13 @@
     },
     "mission": {
       "analogyTitle": "เปรียบเทียบง่าย ๆ",
-      "taskTitle": "ภารกิจของคุณ",
+      "taskTitle": "สิ่งที่ต้องทำ",
+      "editFileBadge": "แก้ที่ไฟล์ {filename}",
       "checklistTitle": "รายการตรวจสอบ",
       "estimatedTime": "ใช้เวลาประมาณ {minutes} นาที",
       "bughuntTip": "น้องบิตสงสัยว่าบั๊กตัวน้อยซ่อนอยู่แถวบรรทัดที่ {line} ลองตรวจดูนะ",
       "reviewModeBadge": "โหมดทบทวน • รีเซ็ตให้ลองทำใหม่แล้ว",
-      "storyToggleOpen": "อ่านเรื่องราวและคำเปรียบเทียบ",
+      "storyToggleOpen": "อ่านเรื่องราวจาก {npc}",
       "storyToggleClose": "ซ่อนเรื่องราว"
     },
     "editor": {
@@ -170,7 +171,9 @@
       "dragHandle": "ลากเพื่อสลับตำแหน่งบล็อก {code}"
     },
     "fill": {
-      "instruction": "เติมข้อความในช่องว่างให้ครบเพื่อสร้างโค้ดที่สมบูรณ์",
+      "instruction": "พิมพ์คำตอบลงในช่องว่างสีม่วงด้านล่างตามคำใบ้ของแต่ละช่อง",
+      "blankGuideTitle": "คำอธิบายแต่ละช่องที่ต้องเติม",
+      "blankShortPlaceholder": "ช่องที่ {index}",
       "inputAria": "ช่องว่างที่ {index}: {placeholder}"
     },
     "predict": {
@@ -232,7 +235,9 @@
       "lineLabel": "บรรทัด {line}",
       "applySolution": "ลองนำโค้ดเฉลยไปใส่ในตัวแก้ไข",
       "freeReviewSolution": "ดูเฉลยฟรี (ผ่านด่านนี้แล้ว)",
-      "notEnoughCoins": "เหรียญยังไม่พอสำหรับตัวช่วยระดับนี้ ลองใช้คำใบ้ก่อนหน้าดูนะ"
+      "notEnoughCoins": "เหรียญยังไม่พอสำหรับตัวช่วยระดับนี้ ลองใช้คำใบ้ก่อนหน้าดูนะ",
+      "openDrawerWithLevel": "ตัวช่วยน้องบิต ({level}/3)",
+      "closeDrawerAria": "ปิดหน้าต่างตัวช่วยจากน้องบิต"
     },
     "actions": {
       "reset": "เริ่มใหม่",
@@ -291,6 +296,8 @@
       "subtitle": "เลือกด่านเพื่อช่วยซ่อมร้านค้าทีละย่าน และปราบเจ้าบั๊กมอนสเตอร์",
       "continueCta": "เล่นต่อ: ด่าน {world}.{order} {title}",
       "allDoneCta": "เยี่ยมมาก! ลองทบทวนด่านที่ผ่านมาหรือสู้ Boss อีกครั้ง",
+      "worldLockedNotice": "ผ่านด่านก่อนหน้าในโลก {world} ให้ครบก่อน เพื่อปลดล็อกโลกนี้",
+      "goBackToCurrentCta": "กลับไปลุยด่านปัจจุบัน: ด่าน {world}.{order}",
       "statusLocked": "ยังไม่ปลดล็อก",
       "statusCurrent": "ด่านปัจจุบัน",
       "statusCompleted": "ผ่านแล้ว",

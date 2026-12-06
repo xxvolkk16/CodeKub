@@ -58,10 +58,12 @@ test.describe('Lesson Engine (Phase 1)', () => {
     await expect(page.locator('code', { hasText: '<button>สั่งขนมเลย</button>' })).toBeVisible();
 
     await page.getByRole('button', { name: /คำใบ้ที่ 1/ }).click();
+    await expect(page.getByTestId('hint-modal')).toBeVisible();
     await page.getByRole('button', { name: /คำใบ้ที่ 2/ }).click();
     await page.getByRole('button', { name: /ดูคำตอบที่ถูกต้อง/ }).click();
     await expect(page.getByTestId('solution-answer')).toBeVisible();
     await expect(page.getByTestId('solution-diff')).toHaveCount(0);
+    await page.getByTestId('hint-modal-close-btn').click();
 
     await page.getByRole('radio', { name: '<button>สั่งขนมเลย</button>' }).click();
     await page.getByTestId('check-answer-btn').click();
@@ -153,10 +155,16 @@ test.describe('Lesson Engine (Phase 1)', () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
 
-    for (const lessonPath of ['/lesson/w0-l1', '/lesson/w0-l5', '/lesson/w1-l13']) {
+    for (const lessonPath of [
+      '/lesson/w0-l1',
+      '/lesson/w0-l5',
+      '/lesson/w1-l13',
+      '/lesson/w2-l2',
+      '/lesson/w3-l2',
+    ]) {
       await page.goto(lessonPath);
       const checkBtn = page.getByTestId('check-answer-btn');
-      const hintBtn = page.getByRole('button', { name: /คำใบ้ที่ 1/ });
+      const hintBtn = page.getByTestId('hint-drawer-trigger');
       await expect(checkBtn).toBeVisible();
       await expect(hintBtn).toBeVisible();
 
@@ -167,6 +175,12 @@ test.describe('Lesson Engine (Phase 1)', () => {
       expect(checkBox!.y + checkBox!.height).toBeLessThanOrEqual(720);
       expect(hintBox!.y + hintBox!.height).toBeLessThanOrEqual(720);
     }
+
+    // Verify w2-l2 fill blank guide chips & non-clipped short placeholders
+    await page.goto('/lesson/w2-l2');
+    await expect(page.getByText('คุณสมบัติเปลี่ยนสีตัวอักษร')).toBeVisible();
+    await expect(page.getByPlaceholder('ช่องที่ 1')).toBeVisible();
+    await expect(page.getByPlaceholder('ช่องที่ 2')).toBeVisible();
   });
 
   test('plays World 2 Boss (CSS), World 3 CodeStepper (FX-06) + Boss (Cash Register), and YAML Previewer (FX-35)', async ({

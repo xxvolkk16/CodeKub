@@ -1,6 +1,6 @@
 'use client';
 
-import { CheckCircle2, Coins, Lightbulb, Sparkles, Wand2 } from 'lucide-react';
+import { CheckCircle2, Coins, Lightbulb, Sparkles, Wand2, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,7 @@ export interface HintPanelProps {
   canApplySolution: boolean;
   onUnlockHint: (level: 1 | 2 | 3, cost: number) => void;
   onApplySolution?: () => void;
+  onClose?: () => void;
 }
 
 const HINT_COSTS = {
@@ -37,6 +38,7 @@ export function HintPanel({
   canApplySolution,
   onUnlockHint,
   onApplySolution,
+  onClose,
 }: HintPanelProps) {
   const t = useTranslations('lesson.hints');
   const isCodeLesson =
@@ -103,6 +105,17 @@ export function HintPanel({
             className="hidden h-5 w-5 fill-[#FDCB6E] text-[#D99100] sm:block"
             aria-hidden="true"
           />
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={t('closeDrawerAria')}
+              data-testid="hint-modal-close-btn"
+              className="text-foreground hover:bg-warning/40 inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full transition-colors"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 

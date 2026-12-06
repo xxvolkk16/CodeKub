@@ -155,15 +155,24 @@ export function WorldMap({ lessons }: WorldMapProps) {
     ? Math.round((selectedWorldCompleted / selectedWorldLessons.length) * 100)
     : 0;
 
-  // Primary CTA inside Hero Card targets the current unlocked lesson in the selected world (or first lesson for review)
+  const selectedWorldUnlocked = useMemo(
+    () =>
+      selectedWorldLessons.some((l) => {
+        const state = lessonStatuses.get(l.id)?.state;
+        return state === 'current' || state === 'completed';
+      }),
+    [lessonStatuses, selectedWorldLessons],
+  );
+
+  // Primary CTA inside Hero Card ONLY targets unlocked lessons — never allows jumping into a locked world!
   const selectedWorldPrimaryLesson = useMemo(() => {
-    if (!selectedWorldHasLessons) return null;
+    if (!selectedWorldHasLessons || !selectedWorldUnlocked) return null;
     return (
       selectedWorldLessons.find((l) => lessonStatuses.get(l.id)?.state === 'current') ??
       selectedWorldLessons[0] ??
       null
     );
-  }, [lessonStatuses, selectedWorldHasLessons, selectedWorldLessons]);
+  }, [lessonStatuses, selectedWorldHasLessons, selectedWorldUnlocked, selectedWorldLessons]);
 
   const welcomeBack = useMemo(
     () => shouldShowWelcomeBack(streak.lastActiveDate, now, timezone),
@@ -226,6 +235,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
     const isCompleted = hasLessons && completedCount === worldLessons.length;
     const isActive =
       hasLessons && worldLessons.some((l) => lessonStatuses.get(l.id)?.state === 'current');
+    const isUnlocked = isCompleted || isActive;
     const isSelected = selectedWorldNum === worldNum;
 
     return {
@@ -234,13 +244,14 @@ export function WorldMap({ lessons }: WorldMapProps) {
       completedCount,
       isCompleted,
       isActive,
+      isUnlocked,
       isSelected,
     };
   };
 
   const renderWorldNode = (worldNum: number) => {
     const meta = getWorldMeta(worldNum);
-    const { hasLessons, isCompleted, isActive, isSelected } = getWorldState(worldNum);
+    const { hasLessons, isCompleted, isActive, isUnlocked, isSelected } = getWorldState(worldNum);
     const coord = WORLD_MAP_COORDS[worldNum] ?? { x: 400, y: 155 };
 
     return (
@@ -281,7 +292,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
                 ? 'bg-[#00A884] text-white shadow-md ring-4 ring-[#00A884]/20'
                 : isActive
                   ? 'bg-primary ring-primary/25 text-white shadow-lg ring-8'
-                  : hasLessons
+                  : isUnlocked && hasLessons
                     ? 'bg-primary/80 text-white shadow-sm ring-4 ring-white'
                     : 'bg-[#6F768E] text-white shadow-sm ring-4 ring-white/80',
             isSelected && 'ring-primary ring-4 ring-offset-2',
@@ -295,7 +306,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
             <Check className="h-7 w-7 stroke-[3]" aria-hidden="true" />
           ) : isActive ? (
             <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
-          ) : hasLessons ? (
+          ) : isUnlocked && hasLessons ? (
             <span className="text-xl" aria-hidden="true">
               {meta.emoji}
             </span>
@@ -395,7 +406,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
                   {selectedWorldMeta.subtitleTh}
                 </p>
 
-                {selectedWorldPrimaryLesson && (
+                {selectedWorldPrimaryLesson ? (
                   <div className="pt-1">
                     <Link
                       href={`/lesson/${selectedWorldPrimaryLesson.id}`}
@@ -417,7 +428,33 @@ export function WorldMap({ lessons }: WorldMapProps) {
                       </span>
                     </Link>
                   </div>
-                )}
+                ) : selectedWorldHasLessons && !selectedWorldUnlocked && currentLesson ? (
+                  <div
+                    data-testid="world-locked-banner"
+                    className="flex flex-wrap items-center gap-2 pt-1"
+                  >
+                    <span className="bg-surface-muted text-muted-foreground inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold">
+                      <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{t('worldLockedNotice', { world: currentLesson.world })}</span>
+                    </span>
+                    <Link
+                      href={`/lesson/${currentLesson.id}`}
+                      data-testid="map-back-to-current-cta"
+                      className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
+                    >
+                      <Play
+                        className="text-primary-ink h-3.5 w-3.5 fill-current"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {t('goBackToCurrentCta', {
+                          world: currentLesson.world,
+                          order: currentLesson.order,
+                        })}
+                      </span>
+                    </Link>
+                  </div>
+                ) : null}
               </div>
 
               {/* Right pixel art + emerald completion pill */}

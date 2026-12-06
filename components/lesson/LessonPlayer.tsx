@@ -9,9 +9,12 @@ import {
   ChevronDown,
   Clock,
   Eye,
+  FileCode2,
+  Lightbulb,
   RotateCcw,
   Save,
   Sparkles,
+  Target,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { ConsolePane } from '@/components/editor/ConsolePane';
@@ -91,6 +94,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const tNpcs = useTranslations('lesson.npcs');
   const tTabs = useTranslations('lesson.tabs');
   const tMission = useTranslations('lesson.mission');
+  const tHints = useTranslations('lesson.hints');
   const tActions = useTranslations('lesson.actions');
 
   const hasHydrated = useGameStore((s) => s.hasHydrated);
@@ -130,6 +134,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const [mobileTab, setMobileTab] = useState<MobileTab>(isCodeType ? 'code' : 'mission');
   const [storyOpen, setStoryOpen] = useState(false);
   const [hintLevel, setHintLevel] = useState<0 | 1 | 2 | 3>(0);
+  const [hintModalOpen, setHintModalOpen] = useState<boolean>(false);
 
   const [attemptsInSession, setAttemptsInSession] = useState<number>(0);
   const consecutiveFailsRef = useRef<number>(0);
@@ -155,7 +160,6 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
 
   const hydratedRef = useRef<boolean>(false);
   const initializedLessonIdRef = useRef<string | null>(null);
-  const hintSectionRef = useRef<HTMLDivElement | null>(null);
 
   // Initialize lesson state: reset fresh when revisiting a cleared lesson for review,
   // or restore autosaved draft when continuing an in-progress lesson (FX-05, NX-08)
@@ -198,6 +202,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     }
 
     setHintLevel(0);
+    setHintModalOpen(false);
     setAttemptsInSession(0);
     consecutiveFailsRef.current = 0;
     setStruggleOpen(false);
@@ -232,6 +237,16 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
 
     return () => clearTimeout(timer);
   }, [lesson.id, files, selectedOptionId, blocksOrder, fillAnswers]);
+
+  // Close Nong Bit Hint modal on Escape key for WCAG 2.2 AA keyboard ergonomics
+  useEffect(() => {
+    if (!hintModalOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setHintModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [hintModalOpen]);
 
   // Struggle detection idle timer (FX-19): softly nudge after 90s of inactivity
   useEffect(() => {
@@ -517,6 +532,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setFiles({ ...lesson.solution });
     setTranslatedError(null);
     setFeedbackStatus('idle');
+    setHintModalOpen(false);
     setMobileTab('code');
     setLastInteractionAt(Date.now());
   };
@@ -524,11 +540,18 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
   const handleRequestHintFromPrompt = () => {
     setFeedbackStatus('idle');
     setStruggleOpen(false);
-    setMobileTab(hasPreview ? 'code' : 'mission');
     if (hintLevel === 0) {
-      setHintLevel(1);
+      handleUnlockHint(1, 0);
     }
-    hintSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setHintModalOpen(true);
+  };
+
+  const handleOpenHintFromFooter = () => {
+    setStruggleOpen(false);
+    if (hintLevel === 0) {
+      handleUnlockHint(1, 0);
+    }
+    setHintModalOpen(true);
   };
 
   const handleOpenReward = () => {
@@ -541,8 +564,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
     setHintLevel(3);
     setFeedbackStatus('idle');
     setStruggleOpen(false);
-    setMobileTab(hasPreview ? 'code' : 'mission');
-    hintSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setHintModalOpen(true);
   };
 
   const showConsole = lesson.runtime === 'js' || consoleEntries.length > 0;
@@ -698,7 +720,9 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
               >
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">
-                  {storyOpen ? tMission('storyToggleClose') : tMission('storyToggleOpen')}
+                  {storyOpen
+                    ? tMission('storyToggleClose')
+                    : tMission('storyToggleOpen', { npc: npcName })}
                 </span>
                 <ChevronDown
                   aria-hidden="true"
@@ -708,14 +732,40 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             </div>
           </div>
 
-          {/* Crisp White Body: Instruction + 2-Column Clean Checklist */}
-          <div className="px-4 py-2.5">
-            <p className="text-foreground text-sm leading-snug font-bold sm:text-base">
-              <GlossaryText text={lesson.instructions} />
-            </p>
+          {/* Crisp White Body: Always-Visible Analogy + Clear Action Task + Checklist */}
+          <div className="space-y-2 px-4 py-2.5">
+            {/* Beginner-first Analogy strip ALWAYS visible so learners grasp the concept immediately */}
+            <div className="border-primary/20 bg-primary-soft/45 flex items-start gap-2 rounded-[10px] border px-3 py-1.5 text-xs leading-snug">
+              <Sparkles
+                className="text-primary-ink mt-0.5 h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
+              <p className="text-foreground">
+                <strong className="text-primary-ink mr-1">{tMission('analogyTitle')}:</strong>
+                <GlossaryText text={lesson.analogy} />
+              </p>
+            </div>
+
+            {/* Crystal-clear Action Task + Target File pill */}
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div className="flex min-w-0 flex-1 items-start gap-1.5">
+                <Target className="text-primary-ink mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <p className="text-foreground text-sm leading-snug font-extrabold sm:text-base">
+                  <span className="text-primary-ink mr-1">{tMission('taskTitle')}:</span>
+                  <GlossaryText text={lesson.instructions} />
+                </p>
+              </div>
+
+              {isCodeType && (
+                <span className="border-border bg-background text-primary-ink inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold">
+                  <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{tMission('editFileBadge', { filename: activeFile })}</span>
+                </span>
+              )}
+            </div>
 
             {bossDialogue && (
-              <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed">
+              <p className="text-muted-foreground text-xs leading-relaxed">
                 &ldquo;{bossDialogue}&rdquo;
               </p>
             )}
@@ -723,7 +773,7 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             {lesson.tests && lesson.tests.length > 0 && (
               <ul
                 aria-label={tMission('checklistTitle')}
-                className="mt-2 grid grid-cols-1 gap-x-5 gap-y-1.5 sm:grid-cols-2"
+                className="grid grid-cols-1 gap-x-5 gap-y-1 sm:grid-cols-2"
               >
                 {lesson.tests.map((testCase, idx) => {
                   const result = testResults[idx];
@@ -752,25 +802,13 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
             )}
 
             {storyOpen && (
-              <div className="mt-2.5 grid grid-cols-1 gap-2.5 border-t border-dashed pt-2.5 sm:grid-cols-2">
-                <div className="bg-background rounded-[12px] p-3 text-xs leading-relaxed">
-                  <p className="text-primary-ink font-bold">{npcName}</p>
-                  {lesson.story.lines.map((line, idx) => (
-                    <p key={idx} className="text-foreground mt-1">
-                      {line}
-                    </p>
-                  ))}
-                </div>
-
-                <div className="border-primary/20 bg-primary-soft/40 rounded-[12px] border p-3 text-xs leading-relaxed">
-                  <p className="text-primary-ink flex items-center gap-1 font-bold">
-                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{tMission('analogyTitle')}</span>
+              <div className="bg-background border-border rounded-[12px] border border-dashed p-3 text-xs leading-relaxed">
+                <p className="text-primary-ink font-bold">{npcName}</p>
+                {lesson.story.lines.map((line, idx) => (
+                  <p key={idx} className="text-foreground mt-1">
+                    {line}
                   </p>
-                  <p className="text-foreground mt-1">
-                    <GlossaryText text={lesson.analogy} />
-                  </p>
-                </div>
+                ))}
               </div>
             )}
           </div>
@@ -849,21 +887,6 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
               {lesson.widget === 'code-stepper' && lesson.codeStepperData && (
                 <CodeStepperWidget data={lesson.codeStepperData} />
               )}
-
-              {/* Nong Bit Hint Card directly under Editor (matches D-09 mockup 02) */}
-              <div ref={hintSectionRef}>
-                <HintPanel
-                  lesson={lesson}
-                  unlockedLevel={hintLevel}
-                  coins={coins}
-                  isLessonCleared={isLessonCleared}
-                  currentLearnerCode={currentLearnerCodeForDiff}
-                  solutionCode={solutionCode}
-                  canApplySolution={isCodeType}
-                  onUnlockHint={handleUnlockHint}
-                  onApplySolution={handleApplySolution}
-                />
-              </div>
             </section>
 
             {/* Right 6 cols: Browser-Framed Preview + Progressive Disclosure Console */}
@@ -893,19 +916,6 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
           <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-12">
             <section className="flex flex-col gap-3 lg:col-span-6">
               <PageInspectorWidget data={lesson.widgetData} />
-              <div ref={hintSectionRef}>
-                <HintPanel
-                  lesson={lesson}
-                  unlockedLevel={hintLevel}
-                  coins={coins}
-                  isLessonCleared={isLessonCleared}
-                  currentLearnerCode={currentLearnerCodeForDiff}
-                  solutionCode={solutionCode}
-                  canApplySolution={isCodeType}
-                  onUnlockHint={handleUnlockHint}
-                  onApplySolution={handleApplySolution}
-                />
-              </div>
             </section>
 
             <section className="flex flex-col gap-3 lg:col-span-6">
@@ -960,30 +970,30 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
                 }}
               />
             )}
-
-            <div ref={hintSectionRef}>
-              <HintPanel
-                lesson={lesson}
-                unlockedLevel={hintLevel}
-                coins={coins}
-                isLessonCleared={isLessonCleared}
-                currentLearnerCode={currentLearnerCodeForDiff}
-                solutionCode={solutionCode}
-                canApplySolution={isCodeType}
-                onUnlockHint={handleUnlockHint}
-                onApplySolution={handleApplySolution}
-              />
-            </div>
           </div>
         )}
       </main>
 
-      {/* Always-visible Sticky Action Bar (Desktop & Mobile) so primary CTA never falls below the fold */}
+      {/* Always-visible Sticky Action Bar (Desktop & Mobile): Nong Bit Hint on left + Check CTA on right! */}
       <footer className="border-border/80 bg-background/95 fixed inset-x-0 bottom-0 z-30 border-t px-4 py-2.5 backdrop-blur sm:px-6">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleOpenHintFromFooter}
+              data-testid="hint-drawer-trigger"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[14px] border-2 border-[#FDCB6E] bg-[#FFF4D6] px-3.5 text-xs font-extrabold text-[#6E4400] shadow-xs transition-colors hover:bg-[#FFE9B3] sm:text-sm"
+            >
+              <Lightbulb className="h-4 w-4 shrink-0 text-[#B87A00]" aria-hidden="true" />
+              <span>
+                {hintLevel === 0
+                  ? tHints('level1Button')
+                  : tHints('openDrawerWithLevel', { level: hintLevel })}
+              </span>
+            </button>
+
             {savedIndicator && (
-              <span className="text-muted-foreground hidden items-center gap-1.5 text-xs font-medium sm:inline-flex">
+              <span className="text-muted-foreground hidden items-center gap-1.5 text-xs font-medium md:inline-flex">
                 <Save className="text-success-ink h-3.5 w-3.5" aria-hidden="true" />
                 <span>{tActions('saved')}</span>
               </span>
@@ -1028,6 +1038,36 @@ export function LessonPlayer({ lesson, allLessons, nextLesson }: LessonPlayerPro
           </div>
         </div>
       </footer>
+
+      {/* Zero-scroll Nong Bit Hint Modal (opens above viewport from Sticky Footer) */}
+      {hintModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={tHints('title')}
+          data-testid="hint-modal"
+          onClick={() => setHintModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[20px] shadow-2xl"
+          >
+            <HintPanel
+              lesson={lesson}
+              unlockedLevel={hintLevel}
+              coins={coins}
+              isLessonCleared={isLessonCleared}
+              currentLearnerCode={currentLearnerCodeForDiff}
+              solutionCode={solutionCode}
+              canApplySolution={isCodeType}
+              onUnlockHint={handleUnlockHint}
+              onApplySolution={handleApplySolution}
+              onClose={() => setHintModalOpen(false)}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Struggle Detection Prompt (FX-19) */}
       <StrugglePrompt
