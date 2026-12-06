@@ -93,41 +93,39 @@ export function WorldMap({ lessons }: WorldMapProps) {
   const now = useMemo(() => new Date(), []);
   const avatar = getAvatarById(avatarId);
 
-  // Determine unlocked/current/completed status sequentially across available lessons
-  const lessonStatuses = useMemo(() => {
+  // Determine unlocked/current/completed status STRICTLY sequentially across all worlds:
+  // Once we reach the first uncompleted lesson (currentLesson), EVERY later lesson & later world is strictly locked!
+  const { lessonStatuses, currentLesson, allCompleted, highestUnlockedWorld } = useMemo(() => {
     const map = new Map<
       string,
       { state: 'locked' | 'current' | 'completed'; stars: 0 | 1 | 2 | 3 }
     >();
-    let foundCurrent = false;
+    let foundCurrent: Lesson | null = null;
 
     for (const lesson of lessons) {
       const rec = lessonProgress[lesson.id];
-      if (rec?.status === 'completed') {
+      if (!foundCurrent && rec?.status === 'completed') {
         map.set(lesson.id, { state: 'completed', stars: rec.stars });
       } else if (!foundCurrent) {
         map.set(lesson.id, { state: 'current', stars: 0 });
-        foundCurrent = true;
+        foundCurrent = lesson;
       } else {
         map.set(lesson.id, { state: 'locked', stars: 0 });
       }
     }
 
-    return map;
+    const doneAll = foundCurrent === null && lessons.length > 0;
+    const activeLesson = foundCurrent ?? lessons[lessons.length - 1] ?? lessons[0];
+    const maxPlayableWorld = lessons.reduce((max, l) => Math.max(max, l.world), 0);
+    const maxUnlocked = doneAll ? maxPlayableWorld : (activeLesson?.world ?? 0);
+
+    return {
+      lessonStatuses: map,
+      currentLesson: activeLesson,
+      allCompleted: doneAll,
+      highestUnlockedWorld: maxUnlocked,
+    };
   }, [lessons, lessonProgress]);
-
-  const currentLesson = useMemo(
-    () =>
-      lessons.find((l) => lessonStatuses.get(l.id)?.state === 'current') ??
-      lessons[lessons.length - 1] ??
-      lessons[0],
-    [lessons, lessonStatuses],
-  );
-
-  const allCompleted = useMemo(
-    () => lessons.every((l) => lessonStatuses.get(l.id)?.state === 'completed'),
-    [lessons, lessonStatuses],
-  );
 
   const lessonsByWorld = useMemo(() => {
     const grouped = new Map<number, Lesson[]>();
@@ -155,14 +153,7 @@ export function WorldMap({ lessons }: WorldMapProps) {
     ? Math.round((selectedWorldCompleted / selectedWorldLessons.length) * 100)
     : 0;
 
-  const selectedWorldUnlocked = useMemo(
-    () =>
-      selectedWorldLessons.some((l) => {
-        const state = lessonStatuses.get(l.id)?.state;
-        return state === 'current' || state === 'completed';
-      }),
-    [lessonStatuses, selectedWorldLessons],
-  );
+  const selectedWorldUnlocked = selectedWorldHasLessons && selectedWorldNum <= highestUnlockedWorld;
 
   // Primary CTA inside Hero Card ONLY targets unlocked lessons — never allows jumping into a locked world!
   const selectedWorldPrimaryLesson = useMemo(() => {
@@ -229,13 +220,13 @@ export function WorldMap({ lessons }: WorldMapProps) {
   const getWorldState = (worldNum: number) => {
     const worldLessons = lessonsByWorld.get(worldNum) ?? [];
     const hasLessons = worldLessons.length > 0;
+    const isUnlocked = hasLessons && worldNum <= highestUnlockedWorld;
     const completedCount = worldLessons.filter(
       (l) => lessonStatuses.get(l.id)?.state === 'completed',
     ).length;
-    const isCompleted = hasLessons && completedCount === worldLessons.length;
+    const isCompleted = isUnlocked && completedCount === worldLessons.length;
     const isActive =
-      hasLessons && worldLessons.some((l) => lessonStatuses.get(l.id)?.state === 'current');
-    const isUnlocked = isCompleted || isActive;
+      isUnlocked && worldLessons.some((l) => lessonStatuses.get(l.id)?.state === 'current');
     const isSelected = selectedWorldNum === worldNum;
 
     return {

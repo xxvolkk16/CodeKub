@@ -9,6 +9,7 @@ import {
   GLOSSARY_ENTRIES,
   type GlossaryEntry,
 } from '@/lib/content/glossary';
+import { useGameStore } from '@/lib/store/gameStore';
 
 function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -29,6 +30,7 @@ export interface GlossaryTextProps {
  */
 export function GlossaryText({ text }: GlossaryTextProps) {
   const t = useTranslations('lesson.glossary');
+  const lessonProgress = useGameStore((s) => s.lessonProgress);
   const [selected, setSelected] = useState<GlossaryEntry | null>(null);
 
   const parts = useMemo(() => {
@@ -86,12 +88,29 @@ export function GlossaryText({ text }: GlossaryTextProps) {
 
           <span className="text-foreground mt-1.5 block leading-relaxed">{selected.meaningTh}</span>
 
-          <Link
-            href={`/lesson/${selected.taughtInLessonId}`}
-            className="text-primary-ink mt-2 inline-flex items-center gap-1 font-bold underline underline-offset-2"
-          >
-            <span>{t('goToLesson')}</span>
-          </Link>
+          {(() => {
+            const isTaughtLessonDone =
+              lessonProgress[selected.taughtInLessonId]?.status === 'completed';
+            const match = selected.taughtInLessonId.match(/^w(\d+)-l(\d+)$/);
+            if (isTaughtLessonDone) {
+              return (
+                <Link
+                  href={`/lesson/${selected.taughtInLessonId}`}
+                  className="text-primary-ink mt-2 inline-flex items-center gap-1 font-bold underline underline-offset-2"
+                >
+                  <span>{t('goToLesson')}</span>
+                </Link>
+              );
+            }
+            if (match) {
+              return (
+                <span className="text-muted-foreground mt-2 block font-semibold">
+                  {t('upcomingLesson', { world: match[1] ?? '0', order: match[2] ?? '1' })}
+                </span>
+              );
+            }
+            return null;
+          })()}
         </span>
       )}
     </span>

@@ -202,7 +202,8 @@
       "popoverAria": "คำอธิบายศัพท์ {term}",
       "closeAria": "ปิดคำอธิบายศัพท์",
       "analogyPrefix": "เปรียบเทียบง่าย ๆ",
-      "goToLesson": "ไปดูด่านที่สอนเรื่องนี้ →"
+      "goToLesson": "ไปทบทวนด่านที่สอนเรื่องนี้ →",
+      "upcomingLesson": "จะได้ฝึกเรื่องนี้เพิ่มเติมเมื่อปลดล็อกด่าน {world}.{order}"
     },
     "previewTool": {
       "title": "ห้องทดลอง YAML ด่านเรียน (Dev Preview)",

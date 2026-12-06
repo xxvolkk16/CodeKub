@@ -209,5 +209,11 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
     await expect(page.getByTestId('world-toggle-1')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.getByTestId('map-node-w0-l1')).toBeVisible();
     await expect(page.getByTestId('map-node-w1-l1')).toHaveCount(0);
+
+    // Strictly locks World 3 when World 2 is not yet completed (no skip-ahead CTA, all w3 tiles locked)
+    await page.getByTestId('world-toggle-3').click();
+    await expect(page.getByTestId('world-locked-banner')).toBeVisible();
+    await expect(page.getByTestId('map-continue-cta')).toHaveCount(0);
+    await expect(page.getByTestId('map-node-w3-l1')).toHaveAttribute('aria-disabled', 'true');
   });
 });
