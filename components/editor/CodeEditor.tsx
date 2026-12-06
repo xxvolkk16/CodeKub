@@ -11,7 +11,7 @@ const LazyCodeEditorInner = dynamic(() => import('@/components/editor/CodeEditor
   loading: () => (
     <div
       role="status"
-      className="flex min-h-[200px] items-center justify-center rounded-b-[12px] bg-[#1E1B2E] font-mono text-sm text-[#C8C2DE]"
+      className="flex h-[260px] items-center justify-center rounded-b-[12px] bg-[#1E1B2E] font-mono text-sm text-[#C8C2DE]"
     >
       ...
     </div>

@@ -88,10 +88,11 @@ function buildEditorTheme(fontSize: number) {
         color: '#FFF9F0',
         fontSize: `${fontSize}px`,
         fontFamily: 'var(--font-mono), "JetBrains Mono", ui-monospace, monospace',
-        minHeight: '200px',
-        maxHeight: '300px',
+        height: '260px',
+        maxHeight: '260px',
       },
       '.cm-scroller': {
+        height: '100%',
         overflow: 'auto',
       },
       '.cm-content': {
@@ -248,7 +249,7 @@ const CodeEditorInner = forwardRef<CodeEditorHandle, CodeEditorInnerProps>(funct
     <div
       ref={containerRef}
       data-testid="codemirror-editor"
-      className="min-h-[200px] w-full overflow-hidden rounded-b-[12px]"
+      className="h-[260px] max-h-[260px] w-full overflow-hidden rounded-b-[12px]"
     />
   );
 });

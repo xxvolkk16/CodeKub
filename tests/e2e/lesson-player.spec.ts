@@ -181,6 +181,20 @@ test.describe('Lesson Engine (Phase 1)', () => {
     await expect(page.getByText('คุณสมบัติเปลี่ยนสีตัวอักษร')).toBeVisible();
     await expect(page.getByPlaceholder('ช่องที่ 1')).toBeVisible();
     await expect(page.getByPlaceholder('ช่องที่ 2')).toBeVisible();
+
+    // Regression guard: pressing Enter repeatedly in CodeMirror must scroll internally without expanding layout
+    await page.goto('/lesson/w0-l1');
+    const cmBoxBefore = await page.getByTestId('codemirror-editor').boundingBox();
+    const cmContent = page.locator('[data-testid="codemirror-editor"] .cm-content');
+    await cmContent.click();
+    for (let i = 0; i < 25; i += 1) {
+      await page.keyboard.press('Enter');
+    }
+    const cmBoxAfter = await page.getByTestId('codemirror-editor').boundingBox();
+    expect(cmBoxBefore).not.toBeNull();
+    expect(cmBoxAfter).not.toBeNull();
+    expect(Math.round(cmBoxAfter!.height)).toBe(Math.round(cmBoxBefore!.height));
+    expect(cmBoxAfter!.height).toBeLessThanOrEqual(270);
   });
 
   test('plays World 2 Boss (CSS), World 3 CodeStepper (FX-06) + Boss (Cash Register), and YAML Previewer (FX-35)', async ({
