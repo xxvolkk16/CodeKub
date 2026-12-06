@@ -420,30 +420,11 @@ export function WorldMap({ lessons }: WorldMapProps) {
                     </Link>
                   </div>
                 ) : selectedWorldHasLessons && !selectedWorldUnlocked && currentLesson ? (
-                  <div
-                    data-testid="world-locked-banner"
-                    className="flex flex-wrap items-center gap-2 pt-1"
-                  >
+                  <div data-testid="world-locked-banner" className="pt-1">
                     <span className="bg-surface-muted text-muted-foreground inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold">
                       <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{t('worldLockedNotice', { world: currentLesson.world })}</span>
                     </span>
-                    <Link
-                      href={`/lesson/${currentLesson.id}`}
-                      data-testid="map-back-to-current-cta"
-                      className={cn(buttonVariants({ variant: 'secondary', size: 'sm' }))}
-                    >
-                      <Play
-                        className="text-primary-ink h-3.5 w-3.5 fill-current"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        {t('goBackToCurrentCta', {
-                          world: currentLesson.world,
-                          order: currentLesson.order,
-                        })}
-                      </span>
-                    </Link>
                   </div>
                 ) : null}
               </div>
