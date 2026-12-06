@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { GLOSSARY_ENTRIES } from '@/lib/content/glossary';
 import { getAllLessons, getLessonById, getNextLesson } from '@/lib/content/loader';
 import { CHALLENGE_TYPES, lessonSchema } from '@/lib/content/schema';
 
@@ -59,5 +60,17 @@ describe('Lesson content schema & loader (D-03, D-04)', () => {
       solutionExplanation: [{ text: 'Frontend คือหน้าร้านที่ลูกค้าเห็นและใช้งาน' }],
     });
     expect(withoutLine.success).toBe(true);
+  });
+
+  it('includes complete World 0 (5 lessons) with w0-l5 page-inspector and valid glossary (D-04, FX-12)', () => {
+    const w0Lessons = getAllLessons().filter((l) => l.world === 0);
+    expect(w0Lessons.map((l) => l.id)).toEqual(['w0-l1', 'w0-l2', 'w0-l3', 'w0-l4', 'w0-l5']);
+    expect(getLessonById('w0-l5')?.widget).toBe('page-inspector');
+
+    expect(GLOSSARY_ENTRIES.length).toBeGreaterThanOrEqual(15);
+    for (const entry of GLOSSARY_ENTRIES) {
+      expect(entry.analogyTh).not.toContain('ผิด');
+      expect(entry.meaningTh).not.toContain('ผิด');
+    }
   });
 });

@@ -38,6 +38,47 @@ describe('Test harness & challenge evaluators', () => {
     expect(results.every((r) => r.passed)).toBe(true);
   });
 
+  it('supports interactive DOM helpers dom.click, dom.input, dom.value, and dom.hasClass', () => {
+    document.body.innerHTML =
+      '<input id="name" /><button id="add" class="btn active">+</button><span id="out">0</span>';
+    let count = 0;
+    document.querySelector('#add')?.addEventListener('click', () => {
+      count += 1;
+      const out = document.querySelector('#out');
+      if (out) out.textContent = String(count);
+    });
+    document.querySelector('#name')?.addEventListener('input', (e) => {
+      const target = e.target as HTMLInputElement;
+      const out = document.querySelector('#out');
+      if (out) out.textContent = target.value;
+    });
+
+    const results = runTestsInDocument(
+      document,
+      window,
+      [
+        { name: 'hasClass', assert: "dom.hasClass('#add', 'active')", failMessage: 'fail' },
+        {
+          name: 'click updates dom',
+          assert: "dom.click('#add') && dom.text('#out') === '1'",
+          failMessage: 'fail',
+        },
+        {
+          name: 'input updates dom',
+          assert:
+            "dom.input('#name', 'ป้าแดง') && dom.value('#name') === 'ป้าแดง' && dom.text('#out') === 'ป้าแดง'",
+          failMessage: 'fail',
+        },
+      ],
+      {
+        logs: [],
+        source: { html: document.body.innerHTML, css: '', js: '' },
+      },
+    );
+
+    expect(results.every((r) => r.passed)).toBe(true);
+  });
+
   it('evaluates quiz, blocks, and fill challenges accurately', () => {
     const quizLesson = getLessonById('w0-l2')!;
     expect(evaluateQuizAnswer(quizLesson, 'opt-b').passed).toBe(false);

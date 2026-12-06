@@ -42,14 +42,18 @@ test.describe('Lesson Engine (Phase 1)', () => {
     expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
   });
 
-  test('plays w0-l2 (quiz + page-inspector widget) and w1-l1 (blocks via keyboard buttons)', async ({
+  test('plays w0-l5 (quiz + page-inspector widget + glossary) and w1-l1 (blocks via keyboard buttons)', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
 
-    // w0-l2: quiz + page-inspector widget + non-code Level 3 hint without diff (D-06)
-    await page.goto('/lesson/w0-l2');
+    // w0-l5: quiz + page-inspector widget (D-04) + Glossary popover (FX-12) + non-code Level 3 hint without diff (D-06)
+    await page.goto('/lesson/w0-l5');
     await expect(page.getByText('ตาวิเศษส่องโค้ดเบื้องหลัง')).toBeVisible();
+    await page.getByTestId('glossary-term-html').first().click();
+    await expect(page.getByTestId('glossary-popover')).toBeVisible();
+    await page.getByRole('button', { name: /ปิดคำอธิบายศัพท์/ }).click();
+
     await page.getByRole('button', { name: /สั่งขนมเลย/ }).click();
     await expect(page.locator('code', { hasText: '<button>สั่งขนมเลย</button>' })).toBeVisible();
 
@@ -59,7 +63,7 @@ test.describe('Lesson Engine (Phase 1)', () => {
     await expect(page.getByTestId('solution-answer')).toBeVisible();
     await expect(page.getByTestId('solution-diff')).toHaveCount(0);
 
-    await page.getByRole('radio', { name: /ป้ายชื่อร้าน เมนู และปุ่มกดที่ลูกค้ามองเห็นบนหน้าจอ/ }).click();
+    await page.getByRole('radio', { name: '<button>สั่งขนมเลย</button>' }).click();
     await page.getByTestId('check-answer-btn').click();
     await expect(page.getByTestId('feedback-sheet')).toContainText('เยี่ยมมาก');
 
@@ -149,7 +153,7 @@ test.describe('Lesson Engine (Phase 1)', () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
 
-    for (const lessonPath of ['/lesson/w0-l1', '/lesson/w0-l2', '/lesson/w1-l5']) {
+    for (const lessonPath of ['/lesson/w0-l1', '/lesson/w0-l5', '/lesson/w1-l5']) {
       await page.goto(lessonPath);
       const checkBtn = page.getByTestId('check-answer-btn');
       const hintBtn = page.getByRole('button', { name: /คำใบ้ที่ 1/ });

@@ -129,22 +129,18 @@ test.describe('Phase 2 Game Systems end-to-end flow', () => {
           state: {
             xp: 40,
             coins: 30,
-            lessonProgress: {
-              'w0-l1': {
-                status: 'completed',
-                attempts: 1,
-                hintsUsed: 0,
-                stars: 3,
-                completedAt: '2026-12-05T10:00:00.000Z',
-              },
-              'w0-l2': {
-                status: 'completed',
-                attempts: 1,
-                hintsUsed: 0,
-                stars: 3,
-                completedAt: '2026-12-05T10:05:00.000Z',
-              },
-            },
+            lessonProgress: Object.fromEntries(
+              ['w0-l1', 'w0-l2', 'w0-l3', 'w0-l4', 'w0-l5'].map((id) => [
+                id,
+                {
+                  status: 'completed',
+                  attempts: 1,
+                  hintsUsed: 0,
+                  stars: 3,
+                  completedAt: '2026-12-05T10:00:00.000Z',
+                },
+              ]),
+            ),
           },
           version: 0,
         }),

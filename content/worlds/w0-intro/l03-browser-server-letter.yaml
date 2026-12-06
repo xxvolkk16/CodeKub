@@ -1,0 +1,64 @@
+id: w0-l3
+world: 0
+order: 3
+title: ส่งจดหมายข้ามโลก (Browser ↔ Server)
+type: blocks
+runtime: html
+widget: null
+estimatedMinutes: 3
+concepts: [web.request-response]
+story:
+  npc: captain_net
+  lines:
+    - 'เวลาคุณเปิดเว็บไซต์หนึ่งหน้า เบราว์เซอร์จะส่งจดหมายคำขอข้ามอินเทอร์เน็ตไปหา Server'
+    - 'ลองเรียงลำดับขั้นตอนตั้งแต่พิมพ์ชื่อเว็บจนหน้าเว็บโผล่บนจอดูสิ'
+analogy: 'Browser เหมือนลูกค้าที่ส่งใบสั่งอาหาร (Request) ไปหาเชฟ (Server) เพื่อรับจานอาหาร (Response)'
+instructions: 'เรียงลำดับขั้นตอนการเปิดหน้าเว็บตั้งแต่เริ่มต้นจนแสดงผลบนหน้าจอ'
+solution:
+  index.html: |-
+    <p>พิมพ์ชื่อเว็บใน Browser</p>
+    <p>Browser ส่ง Request ไปหา Server</p>
+    <p>Server เตรียมข้อมูลหน้าเว็บ</p>
+    <p>Server ส่ง Response กลับมาแสดงบนจอ</p>
+solutionExplanation:
+  - line: 1
+    text: 'เริ่มจากผู้ใช้พิมพ์ชื่อเว็บหรือกดลิงก์ใน Browser'
+  - line: 2
+    text: 'Browser ส่งคำขอ (Request) ข้ามอินเทอร์เน็ตไปยังเครื่อง Server'
+  - line: 3
+    text: 'Server รับคำขอแล้วจัดเตรียมโค้ดหน้าเว็บให้พร้อม'
+  - line: 4
+    text: 'Server ส่งผลลัพธ์ (Response) กลับมาให้ Browser วาดเป็นหน้าเว็บ'
+blocks:
+  items:
+    - id: step-open
+      code: '<p>พิมพ์ชื่อเว็บใน Browser</p>'
+      label: 'เริ่มต้นจากฝั่งผู้ใช้'
+    - id: step-request
+      code: '<p>Browser ส่ง Request ไปหา Server</p>'
+      label: 'ส่งใบสั่งอาหารออกไป'
+    - id: step-prepare
+      code: '<p>Server เตรียมข้อมูลหน้าเว็บ</p>'
+      label: 'เชฟในครัวเริ่มเตรียมของ'
+    - id: step-response
+      code: '<p>Server ส่ง Response กลับมาแสดงบนจอ</p>'
+      label: 'เสิร์ฟหน้าเว็บให้ลูกค้าเห็น'
+  initialOrder:
+    - step-prepare
+    - step-open
+    - step-response
+    - step-request
+  correctOrder:
+    - step-open
+    - step-request
+    - step-prepare
+    - step-response
+  failMessage: 'เกือบแล้ว! ลองไล่จากตอนพิมพ์ชื่อเว็บ → ส่ง Request → Server เตรียมของ → ส่ง Response กลับ'
+hints:
+  - 'ขั้นตอนแรกสุดต้องเริ่มจากผู้ใช้เปิด Browser แล้วพิมพ์ชื่อเว็บก่อนเสมอ'
+  - 'ลำดับคือ พิมพ์ชื่อเว็บ → ส่ง Request → Server เตรียมข้อมูล → ส่ง Response กลับ'
+recap: 'ทุกครั้งที่เปิดเว็บ Browser จะส่ง Request ไปหา Server และรับ Response กลับมาแสดงผล'
+realWorld: 'เวลาเปิดหน้า YouTube หรือค้นหาใน Google ก็ใช้รอบ Request และ Response นี้ในเสี้ยววินาที'
+rewards:
+  xp: 10
+  coins: 5

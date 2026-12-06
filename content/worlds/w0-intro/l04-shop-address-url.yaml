@@ -1,0 +1,43 @@
+id: w0-l4
+world: 0
+order: 4
+title: ที่อยู่ของร้าน (URL และ Domain)
+type: quiz
+runtime: html
+widget: null
+estimatedMinutes: 3
+concepts: [web.url-domain]
+story:
+  npc: captain_net
+  lines:
+    - 'ทุกร้านค้าบนอินเทอร์เน็ตต้องมีบ้านเลขที่เฉพาะตัว เพื่อให้ลูกค้าเดินมาถูกหลัง'
+    - 'บ้านเลขที่นั้นเรียกว่า URL เช่น https://kanompaadang.com/menu'
+analogy: 'URL คือที่อยู่เต็มของร้าน — Domain คือชื่อร้าน ส่วน Path (/menu) คือห้องหรือมุมในร้าน'
+instructions: 'ดูที่อยู่ https://kanompaadang.com/menu แล้วเลือกว่าส่วนใดคือชื่อร้าน (Domain)'
+solution:
+  answer.txt: 'kanompaadang.com'
+solutionExplanation:
+  - text: 'https:// คือช่องทางส่งข้อมูลแบบปลอดภัย มีกุญแจล็อกป้องกัน'
+  - text: 'kanompaadang.com คือชื่อโดเมน (Domain) ที่บอกว่าเป็นร้านไหน'
+  - text: '/menu คือเส้นทาง (Path) ที่บอกว่ากำลังเปิดหน้าเมนูของร้านนั้น'
+quiz:
+  question: "จากที่อยู่เว็บ https://kanompaadang.com/menu ส่วนใดคือ 'ชื่อโดเมน (Domain)' ของร้าน?"
+  options:
+    - id: opt-https
+      label: 'https://'
+      feedback: 'https:// คือโปรโตคอลส่งข้อมูลอย่างปลอดภัย ลองมองหาส่วนที่เป็นชื่อร้านต่อจาก // นะ'
+    - id: opt-domain
+      label: 'kanompaadang.com'
+      feedback: 'เยี่ยมมาก! kanompaadang.com คือ Domain หรือชื่อบ้านเลขที่ของร้านบนอินเทอร์เน็ต'
+    - id: opt-path
+      label: '/menu'
+      feedback: '/menu คือหน้าย่อย (Path) ภายในร้าน ลองดูส่วนชื่อหลักที่อยู่ด้านหน้า /menu นะ'
+  correctOptionId: opt-domain
+hints:
+  - 'ชื่อ Domain จะอยู่ถัดจาก https:// และมักลงท้ายด้วย .com หรือ .th'
+  - 'ดูข้อความระหว่าง // กับ /menu จะเห็นชื่อร้าน kanompaadang.com ชัดเจน'
+recap: 'URL บอกที่อยู่เว็บครบชุด โดย Domain คือชื่อร้าน และ Path คือหน้าย่อยภายในร้าน'
+realWorld: 'ในเว็บ shopee.co.th/cart — shopee.co.th คือ Domain และ /cart คือหน้าตะกร้าสินค้า'
+rewards:
+  xp: 10
+  coins: 5
