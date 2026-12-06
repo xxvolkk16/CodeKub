@@ -1,0 +1,52 @@
+id: w3-l15
+world: 3
+order: 15
+title: จับป้ายหน้าร้านด้วยโค้ด (DOM & querySelector)
+type: code
+runtime: js
+widget: null
+estimatedMinutes: 4
+concepts: [js.dom, js.query-selector]
+story:
+  npc: engineer_job
+  lines:
+    - 'ถึงเวลาเชื่อม JavaScript เข้ากับหน้าร้าน HTML จริง ๆ แล้ว!'
+    - 'เราใช้ document.querySelector เพื่อหยิบแท็กบนหน้าเว็บ แล้วเปลี่ยนข้อความด้วย .textContent'
+analogy: 'DOM เหมือนแผนผังร้านค้า และ querySelector เหมือนแขนหุ่นยนต์ที่เอื้อมไปเปลี่ยนข้อความบนป้ายหน้าร้านได้สด ๆ'
+instructions: "ใช้ document.querySelector('#status') ใน script.js เพื่อเปลี่ยน textContent เป็น 'ร้านเปิดแล้ว!'"
+starterCode:
+  script.js: |-
+    // หยิบ #status แล้วเปลี่ยนข้อความเป็น 'ร้านเปิดแล้ว!'
+  index.html: |-
+    <h1>ร้านขนมป้าแดง</h1>
+    <p id="status">กำลังเตรียมร้าน...</p>
+solution:
+  script.js: |-
+    const statusEl = document.querySelector('#status');
+    statusEl.textContent = 'ร้านเปิดแล้ว!';
+  index.html: |-
+    <h1>ร้านขนมป้าแดง</h1>
+    <p id="status">กำลังเตรียมร้าน...</p>
+solutionExplanation:
+  - line: 1
+    text: 'document.querySelector(''#status'') ค้นหาแท็กที่มี id="status" บนหน้าเว็บ'
+  - line: 2
+    text: "statusEl.textContent = 'ร้านเปิดแล้ว!' เปลี่ยนข้อความที่แสดงให้ลูกค้าเห็นทันที"
+tests:
+  - name: ใช้ document.querySelector ค้นหา #status
+    assert: "source.js.includes('querySelector')"
+    failMessage: 'ลองใช้ document.querySelector(''#status'') ใน script.js เพื่อจับแท็ก <p id="status"> นะ'
+  - name: ข้อความใน #status เปลี่ยนเป็น ร้านเปิดแล้ว!
+    assert: "dom.text('#status').trim() === 'ร้านเปิดแล้ว!'"
+    failMessage: "ตั้งค่า .textContent = 'ร้านเปิดแล้ว!'; เพื่อให้ข้อความบนหน้าเว็บเปลี่ยนทันทีนะ"
+hints:
+  - 'เลือกแท็กที่มี id="status" ต้องใส่เครื่องหมาย # นำหน้าเป็น #status'
+  - "พิมพ์ const statusEl = document.querySelector('#status'); ตามด้วย statusEl.textContent = 'ร้านเปิดแล้ว!';"
+snippets:
+  - label: document.querySelector('#status')
+    code: "const statusEl = document.querySelector('#status');\nstatusEl.textContent = 'ร้านเปิดแล้ว!';"
+recap: 'document.querySelector() ใช้หยิบชิ้นส่วน HTML และ .textContent ใช้เปลี่ยนข้อความบนหน้าเว็บแบบสด ๆ'
+realWorld: 'ตัวเลขยอดรวมตะกร้าและข้อความแจ้งเตือนบนหน้าเว็บเปลี่ยนค่าได้โดยไม่ต้องรีเฟรชหน้าเพราะ DOM'
+rewards:
+  xp: 15
+  coins: 5

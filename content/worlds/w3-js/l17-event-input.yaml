@@ -1,0 +1,57 @@
+id: w3-l17
+world: 3
+order: 17
+title: ช่องพิมพ์แล้วอัปเดตทันที (input Event)
+type: code
+runtime: js
+widget: null
+estimatedMinutes: 5
+concepts: [js.events, js.input]
+story:
+  npc: engineer_job
+  lines:
+    - 'ลูกค้าพิมพ์ชื่อลงในช่องจองขนมแล้ว อยากให้หน้าเว็บทักทายชื่อลูกค้าทันทีแบบสด ๆ!'
+    - 'ใช้ input event ร่วมกับ nameInput.value เพื่ออ่านข้อความที่ลูกค้ากำลังพิมพ์ได้เลย'
+analogy: 'input event เหมือนหน้าจอป้ายไฟที่พิมพ์ตัวอักษรอะไรลงแป้นพิมพ์ ป้ายก็จะแสดงคำนั้นทันที'
+instructions: "ผูก input event ให้ #name-input เพื่ออัปเดต #greeting เป็น 'สวัสดีคุณ ' + nameInput.value"
+starterCode:
+  script.js: |-
+    const nameInput = document.querySelector('#name-input');
+    const greetingEl = document.querySelector('#greeting');
+    // ผูก addEventListener('input', ...) ตรงนี้
+  index.html: |-
+    <input id="name-input" placeholder="พิมพ์ชื่อของคุณ" />
+    <p id="greeting">สวัสดีคุณลูกค้า</p>
+solution:
+  script.js: |-
+    const nameInput = document.querySelector('#name-input');
+    const greetingEl = document.querySelector('#greeting');
+    nameInput.addEventListener('input', () => {
+      greetingEl.textContent = `สวัสดีคุณ ${nameInput.value}`;
+    });
+  index.html: |-
+    <input id="name-input" placeholder="พิมพ์ชื่อของคุณ" />
+    <p id="greeting">สวัสดีคุณลูกค้า</p>
+solutionExplanation:
+  - line: 3
+    text: "nameInput.addEventListener('input', ...) จะทำงานทุกครั้งที่ข้อความในช่องพิมพ์เปลี่ยน"
+  - line: 4
+    text: 'nameInput.value คือข้อความล่าสุดที่ผู้ใช้พิมพ์ แล้วนำไปประกอบคำทักทายใน greetingEl'
+tests:
+  - name: พิมพ์คำว่า ป้าแดง แล้วแสดง สวัสดีคุณ ป้าแดง
+    assert: "dom.input('#name-input', 'ป้าแดง') && dom.text('#greeting').includes('ป้าแดง')"
+    failMessage: 'ลองอ่านค่าจาก nameInput.value แล้วอัปเดต greetingEl.textContent เมื่อเกิด input event นะ'
+  - name: เปลี่ยนคำเป็น น้องบิต แล้วอัปเดตตามทันที
+    assert: "dom.input('#name-input', 'น้องบิต') && dom.text('#greeting').includes('น้องบิต')"
+    failMessage: 'ให้ดึงค่าจาก nameInput.value แบบสด ๆ เพื่อให้เปลี่ยนตามทุกคำที่พิมพ์นะ'
+hints:
+  - "ใช้ nameInput.addEventListener('input', () => { ... }); และอ่านข้อความด้วย nameInput.value"
+  - 'เขียน greetingEl.textContent = `สวัสดีคุณ ${nameInput.value}`; ข้างในฟังก์ชัน input'
+snippets:
+  - label: addEventListener('input')
+    code: "nameInput.addEventListener('input', () => {\n  greetingEl.textContent = `สวัสดีคุณ ${nameInput.value}`;\n});"
+recap: 'input event คู่กับ .value ใช้รับค่าที่ผู้ใช้กำลังพิมพ์เพื่ออัปเดตหน้าเว็บแบบเรียลไทม์'
+realWorld: 'ช่องค้นหาสินค้าที่โชว์คำแนะนำทันทีระหว่างพิมพ์และตัวนับความยาวข้อความใช้ input event'
+rewards:
+  xp: 15
+  coins: 5

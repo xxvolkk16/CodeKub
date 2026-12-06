@@ -1,0 +1,47 @@
+id: w3-l4
+world: 3
+order: 4
+title: เครื่องคิดเลขจิ๋ว (+, -, *, /)
+type: fill
+runtime: js
+widget: null
+estimatedMinutes: 3
+concepts: [js.operators]
+story:
+  npc: engineer_job
+  lines:
+    - 'ลูกค้าซื้อขนมชั้น 3 กล่อง กล่องละ 20 บาท แล้วได้ส่วนลด 10 บาท!'
+    - 'มาเติมเครื่องหมายคูณ (*) และลบ (-) ให้ JavaScript คำนวณยอดสุทธิให้ป้ากัน'
+analogy: 'ตัวดำเนินการคณิตศาสตร์ใน JS เหมือนปุ่มบนเครื่องคิดเลข ใช้ * แทนคูณ และ / แทนหาร'
+instructions: 'เติมเครื่องหมายคณิตศาสตร์ให้คำนวณ (20 คูณ 3) แล้วลบส่วนลด 10 ได้เท่ากับ 50'
+solution:
+  index.html: |-
+    <script>
+      const subtotal = 20 * 3;
+      const finalPrice = subtotal - 10;
+      console.log(finalPrice);
+    </script>
+solutionExplanation:
+  - line: 2
+    text: 'ใช้เครื่องหมาย * เพื่อคูณราคา 20 บาทกับจำนวน 3 กล่อง ได้ 60'
+  - line: 3
+    text: 'ใช้เครื่องหมาย - เพื่อหักส่วนลด 10 บาท เหลือ 50 บาท'
+fill:
+  template: "<script>\n  const subtotal = 20 {{mul}} 3;\n  const finalPrice = subtotal {{sub}} 10;\n  console.log(finalPrice);\n</script>"
+  blanks:
+    - id: mul
+      placeholder: 'เครื่องหมายคูณ'
+      answer: '*'
+      failMessage: 'ใน JavaScript ใช้เครื่องหมายดอกจัน * แทนการคูณนะ'
+    - id: sub
+      placeholder: 'เครื่องหมายลบ'
+      answer: '-'
+      failMessage: 'การหักส่วนลดใช้เครื่องหมายลบ - นะ'
+hints:
+  - 'เครื่องหมายคูณในภาษาคอมพิวเตอร์ไม่ใช่ตัว x แต่เป็นดอกจัน *'
+  - 'ช่องแรกใส่ * และช่องสองใส่ -'
+recap: 'JavaScript ใช้ +, -, *, / คำนวณตัวเลขเหมือนเครื่องคิดเลขอัตโนมัติ'
+realWorld: 'หน้าตะกร้าสินค้าใช้สูตร ราคา * จำนวน - ส่วนลด คำนวณยอดชำระให้ลูกค้าแบบเรียลไทม์'
+rewards:
+  xp: 10
+  coins: 5

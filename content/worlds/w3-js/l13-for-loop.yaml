@@ -1,0 +1,91 @@
+id: w3-l13
+world: 3
+order: 13
+title: สายพานในโรงงาน (for loop)
+type: code
+runtime: js
+widget: code-stepper
+codeStepperData:
+  title: ดูการทำงานทีละรอบ — สายพาน for loop
+  codeLines:
+    - 'const prices = [20, 25, 45];'
+    - 'let total = 0;'
+    - 'for (const price of prices) {'
+    - '  total = total + price;'
+    - '}'
+    - 'console.log(total);'
+  steps:
+    - line: 2
+      explanation: 'เตรียมตะกร้ายอดรวม total เริ่มต้นที่ 0'
+      variables:
+        total: '0'
+    - line: 4
+      explanation: 'รอบที่ 1: สายพานส่งราคา 20 มาบวกกับ 0 ได้ 20'
+      variables:
+        price: '20'
+        total: '20'
+    - line: 4
+      explanation: 'รอบที่ 2: สายพานส่งราคา 25 มาบวกกับ 20 ได้ 45'
+      variables:
+        price: '25'
+        total: '45'
+    - line: 4
+      explanation: 'รอบที่ 3: สายพานส่งราคา 45 มาบวกกับ 45 ได้ 90'
+      variables:
+        price: '45'
+        total: '90'
+    - line: 6
+      explanation: 'ครบลูปแล้ว! แสดงยอดรวมทั้งหมด 90 ออกทาง Console'
+      variables:
+        total: '90'
+      output: '90'
+estimatedMinutes: 5
+concepts: [js.loops]
+story:
+  npc: engineer_job
+  lines:
+    - 'ในตะกร้ามีราคาขนมหลายชิ้น [20, 25, 45] ถ้ามี 50 ชิ้นคงบวกด้วยมือไม่ไหว!'
+    - 'มาเดินสายพาน for (const price of prices) เพื่อบวกราคาทุกชิ้นอัตโนมัติกันเถอะ'
+analogy: 'Loop เหมือนสายพานในโรงงานที่หยิบสินค้าทีละชิ้นมาผ่านเครื่องคิดเงินจนครบทุกชิ้น'
+instructions: 'เขียนลูป for (const price of prices) ใน script.js เพื่อบวกทุกค่ารวมใน total แล้ว console.log(total)'
+starterCode:
+  script.js: |-
+    const prices = [20, 25, 45];
+    let total = 0;
+    // เขียน for loop บวกราคาทุกชิ้นลง total ตรงนี้
+    console.log(total);
+  index.html: |-
+    <h2>สายพานคิดเงินอัตโนมัติ 🔄</h2>
+solution:
+  script.js: |-
+    const prices = [20, 25, 45];
+    let total = 0;
+    for (const price of prices) {
+      total = total + price;
+    }
+    console.log(total);
+  index.html: |-
+    <h2>สายพานคิดเงินอัตโนมัติ 🔄</h2>
+solutionExplanation:
+  - line: 3
+    text: 'for (const price of prices) วนหยิบตัวเลขทีละตัวจาก Array prices ตั้งแต่ต้นจนจบ'
+  - line: 4
+    text: 'total = total + price; สะสมยอดบวกทีละรอบจนครบ 20 + 25 + 45 = 90'
+tests:
+  - name: ใช้ลูป for ในการวนรวมราคา
+    assert: "/for\\s*\\(/.test(source.js)"
+    failMessage: 'ลองใช้คำสั่งลูป for (const price of prices) { ... } เพื่อบวกราคาทีละชิ้นนะ'
+  - name: แสดงผลรวม 90 ใน Console
+    assert: "console.logs().includes('90')"
+    failMessage: 'ยอดรวมของ [20, 25, 45] ควรเท่ากับ 90 ลองเช็กบรรทัด total = total + price; นะ'
+hints:
+  - 'กดดู Step-by-step ด้านล่างเพื่อเห็นการทำงานของลูปทีละรอบได้เลย'
+  - 'เขียน for (const price of prices) { total = total + price; } ก่อนบรรทัด console.log(total);'
+snippets:
+  - label: for...of loop
+    code: "for (const price of prices) {\n  total = total + price;\n}"
+recap: 'for...of loop ช่วยวนจัดการข้อมูลทุกชิ้นใน Array ทีละตัวโดยไม่ต้องเขียนโค้ดซ้ำ'
+realWorld: 'การคำนวณราคารวมในตะกร้าและแสดงการ์ดสินค้าทุกชิ้นบนหน้าเว็บใช้ Loop ทั้งหมด'
+rewards:
+  xp: 15
+  coins: 5

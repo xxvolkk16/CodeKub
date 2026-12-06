@@ -1,0 +1,79 @@
+id: w3-l6
+world: 3
+order: 6
+title: ทางแยกตัดสินใจ (if / else)
+type: code
+runtime: js
+widget: code-stepper
+codeStepperData:
+  title: ดูการทำงานทีละบรรทัด — ทางแยก if / else
+  codeLines:
+    - 'const total = 120;'
+    - 'if (total >= 100) {'
+    - "  console.log('ส่งฟรี!');"
+    - '} else {'
+    - "  console.log('ค่าส่ง 20 บาท');"
+    - '}'
+  steps:
+    - line: 1
+      explanation: 'เก็บยอดซื้อ 120 บาทลงกล่อง total'
+      variables:
+        total: '120'
+    - line: 2
+      explanation: 'ตรวจเงื่อนไข 120 >= 100 ว่าเป็นจริงหรือไม่ — เป็นจริง (true)!'
+      variables:
+        total: '120'
+        'total >= 100': 'true'
+    - line: 3
+      explanation: 'เลือกเดินเข้าทาง if แล้วแสดงข้อความ ส่งฟรี! ออกทาง Console'
+      variables:
+        total: '120'
+      output: 'ส่งฟรี!'
+estimatedMinutes: 5
+concepts: [js.conditionals]
+story:
+  npc: engineer_job
+  lines:
+    - 'ป้าแดงจัดโปรใหม่: ซื้อครบ 100 บาทขึ้นไปส่งฟรี! ถ้าน้อยกว่านั้นคิดค่าส่ง 20 บาท'
+    - 'มาใช้ทางแยก if / else ให้โปรแกรมตัดสินใจให้ลูกค้าอัตโนมัติกันเถอะ'
+analogy: 'if / else เหมือนทางแยกถนน — ถ้าเงื่อนไขเป็นจริงไปทางซ้าย (if) ถ้าไม่ใช่ไปทางขวา (else)'
+instructions: "เขียน if / else ตรวจว่า total >= 100 ให้ console.log('ส่งฟรี!') มิฉะนั้น console.log('ค่าส่ง 20 บาท')"
+starterCode:
+  script.js: |-
+    const total = 120;
+    // เขียน if / else ด้านล่างนี้
+  index.html: |-
+    <h2>โปรส่งฟรีเมื่อซื้อครบ 100 บาท 🚚</h2>
+solution:
+  script.js: |-
+    const total = 120;
+    if (total >= 100) {
+      console.log('ส่งฟรี!');
+    } else {
+      console.log('ค่าส่ง 20 บาท');
+    }
+  index.html: |-
+    <h2>โปรส่งฟรีเมื่อซื้อครบ 100 บาท 🚚</h2>
+solutionExplanation:
+  - line: 2
+    text: 'if (total >= 100) ตรวจว่ายอดซื้อตั้งแต่ 100 บาทขึ้นไปหรือไม่'
+  - line: 3
+    text: 'เมื่อเงื่อนไขเป็นจริงจะทำงานในปีกกาแรกและข้ามบล็อก else ไปเลย'
+tests:
+  - name: มีโครงสร้าง if และ else
+    assert: "source.js.includes('if') && source.js.includes('else')"
+    failMessage: 'ลองเขียนให้ครบทั้งบล็อก if (...) { ... } และ else { ... } นะ'
+  - name: แสดงข้อความ ส่งฟรี! เมื่อ total = 120
+    assert: "console.logs().includes('ส่งฟรี!')"
+    failMessage: "เมื่อ total เป็น 120 ควรแสดงคำว่า 'ส่งฟรี!' ใน Console นะ"
+hints:
+  - 'โครงสร้างคือ if (เงื่อนไข) { ... } else { ... }'
+  - "เขียน if (total >= 100) { console.log('ส่งฟรี!'); } else { console.log('ค่าส่ง 20 บาท'); }"
+snippets:
+  - label: if / else
+    code: "if (total >= 100) {\n  console.log('ส่งฟรี!');\n} else {\n  console.log('ค่าส่ง 20 บาท');\n}"
+recap: 'if / else ช่วยให้โปรแกรมเลือกทำงานตามเงื่อนไขที่กำหนดได้เหมือนทางแยกอัตโนมัติ'
+realWorld: 'ระบบเช็กคูปองส่งฟรี เช็กรหัสผ่าน และเช็กสินค้าหมดสต็อกทั้งหมดใช้ if / else'
+rewards:
+  xp: 15
+  coins: 5

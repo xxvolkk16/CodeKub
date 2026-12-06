@@ -1,0 +1,55 @@
+id: w3-l10
+world: 3
+order: 10
+title: สูตรรับวัตถุดิบแล้วส่งผลกลับ (return)
+type: code
+runtime: js
+widget: null
+estimatedMinutes: 5
+concepts: [js.functions, js.return]
+story:
+  npc: engineer_job
+  lines:
+    - 'ฟังก์ชันจะเก่งขึ้นอีกเยอะเมื่อรับวัตถุดิบ (Parameter) เข้ามาคำนวณแล้วส่งผลลัพธ์กลับด้วย return!'
+    - 'ช่วยเขียนฟังก์ชัน calcPrice(price, qty) ที่คืนค่า price * qty ให้ป้าแดงทีนะ'
+analogy: 'Parameter คือวัตถุดิบที่ใส่เข้าหม้อ ส่วน return คือจานอาหารที่เชฟส่งออกมาให้ใช้งานต่อ'
+instructions: 'เขียนฟังก์ชัน calcPrice(price, qty) ใน script.js ให้ return price * qty'
+starterCode:
+  script.js: |-
+    function calcPrice(price, qty) {
+      // คืนค่า price คูณ qty ตรงนี้
+    }
+    console.log(calcPrice(20, 3));
+  index.html: |-
+    <h2>สูตรคำนวณราคาสินค้า 🧮</h2>
+solution:
+  script.js: |-
+    function calcPrice(price, qty) {
+      return price * qty;
+    }
+    console.log(calcPrice(20, 3));
+  index.html: |-
+    <h2>สูตรคำนวณราคาสินค้า 🧮</h2>
+solutionExplanation:
+  - line: 2
+    text: 'return price * qty; ส่งผลคูณกลับไปยังจุดที่เรียกฟังก์ชันทันที'
+  - line: 4
+    text: 'calcPrice(20, 3) จึงได้ผลลัพธ์เป็น 60 และนำไปแสดงผลต่อได้'
+tests:
+  - name: calcPrice(20, 3) คืนค่า 60
+    assert: "run('calcPrice', 20, 3) === 60"
+    failMessage: 'ลองเขียน return price * qty; ข้างในฟังก์ชัน calcPrice นะ'
+  - name: calcPrice(45, 2) คืนค่า 90
+    assert: "run('calcPrice', 45, 2) === 90"
+    failMessage: 'อย่าใส่เลข 60 ตายตัวนะ ให้ใช้ตัวแปร price * qty เพื่อคำนวณได้ทุกออเดอร์'
+hints:
+  - 'คำสั่งส่งผลลัพธ์กลับจากฟังก์ชันคือ return ตามด้วยสูตรคำนวณ'
+  - 'พิมพ์ return price * qty; ข้างในวงเล็บปีกกาของ function calcPrice'
+snippets:
+  - label: return price * qty;
+    code: 'return price * qty;'
+recap: 'ฟังก์ชันที่รับ Parameter และใช้ return สามารถนำไปคำนวณกับข้อมูลใหม่ ๆ ได้ไม่จำกัด'
+realWorld: 'ฟังก์ชันคำนวณ VAT ค่าส่ง และส่วนลดในระบบร้านค้าออนไลน์ล้วนรับค่าแล้ว return ยอดสุทธิ'
+rewards:
+  xp: 15
+  coins: 5

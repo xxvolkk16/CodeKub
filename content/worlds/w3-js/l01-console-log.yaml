@@ -1,0 +1,46 @@
+id: w3-l1
+world: 3
+order: 1
+title: ไฟฟ้าที่ทำให้ร้านขยับได้ (console.log)
+type: code
+runtime: js
+widget: null
+estimatedMinutes: 3
+concepts: [js.console]
+story:
+  npc: engineer_job
+  lines:
+    - 'ยินดีต้อนรับสู่โรงงานกลไก! ร้านป้าแดงสวยแล้ว แต่ยังกดคิดเงินไม่ได้เพราะยังไม่มีไฟฟ้า'
+    - 'มาเปิดสวิตช์ JavaScript บรรทัดแรกด้วยคำสั่ง console.log เพื่อส่งข้อความทักทายกันเถอะ!'
+analogy: 'JavaScript คือไฟฟ้าและกลไกในร้าน ส่วน console.log เหมือนวิทยุสื่อสารไว้เช็กข้อความจากระบบ'
+instructions: "ใช้คำสั่ง console.log('สวัสดีร้านขนมป้าแดง') ในไฟล์ script.js เพื่อแสดงข้อความใน Console"
+starterCode:
+  script.js: |-
+    // พิมพ์คำสั่ง console.log ด้านล่างนี้
+  index.html: |-
+    <h2>โรงงานกลไก JavaScript ⚡</h2>
+    <p>ดูข้อความที่ส่งออกมาได้ในแถบ Console ด้านล่าง</p>
+solution:
+  script.js: |-
+    console.log('สวัสดีร้านขนมป้าแดง');
+  index.html: |-
+    <h2>โรงงานกลไก JavaScript ⚡</h2>
+    <p>ดูข้อความที่ส่งออกมาได้ในแถบ Console ด้านล่าง</p>
+solutionExplanation:
+  - line: 1
+    text: "console.log('...') ใช้พิมพ์ข้อความหรือค่าตัวแปรออกมาดูในหน้าต่าง Console"
+tests:
+  - name: แสดงข้อความ สวัสดีร้านขนมป้าแดง ใน Console
+    assert: "console.logs().some(msg => msg.includes('สวัสดีร้านขนมป้าแดง'))"
+    failMessage: "ลองเขียน console.log('สวัสดีร้านขนมป้าแดง'); ในไฟล์ script.js นะ"
+hints:
+  - 'คำสั่งแสดงข้อความใน Console คือ console.log(...) โดยใส่เครื่องหมายคำพูดครอบข้อความ'
+  - "พิมพ์ console.log('สวัสดีร้านขนมป้าแดง'); แล้วกดปุ่มตรวจคำตอบ"
+snippets:
+  - label: console.log('')
+    code: "console.log('สวัสดีร้านขนมป้าแดง');"
+recap: 'console.log(...) เป็นเครื่องมือคู่ใจของโปรแกรมเมอร์สำหรับดูผลลัพธ์และตรวจสอบการทำงานของโค้ด'
+realWorld: 'นักพัฒนา JavaScript ใช้ console.log เช็กค่าข้อมูลทุกวันตอนสร้างฟีเจอร์หรือไล่หาบั๊ก'
+rewards:
+  xp: 10
+  coins: 5

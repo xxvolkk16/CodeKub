@@ -1,0 +1,64 @@
+id: w3-l9
+world: 3
+order: 9
+title: สูตรอาหารสำเร็จรูป (Function)
+type: blocks
+runtime: js
+widget: null
+estimatedMinutes: 3
+concepts: [js.functions]
+story:
+  npc: engineer_job
+  lines:
+    - 'ถ้าต้องเขียนโค้ดทักทายลูกค้าซ้ำ ๆ หลายจุด คงเมื่อยมือแย่เลย!'
+    - 'มารวมชุดคำสั่งไว้ในสูตรอาหารที่ชื่อ Function แล้วเรียกใช้งานได้ทุกเมื่อกัน'
+analogy: 'Function เหมือนสูตรอาหาร เขียนขั้นตอนเก็บไว้ครั้งเดียว อยากกินเมื่อไหร่ก็แค่เรียกชื่อสูตร'
+instructions: 'เรียงบล็อกเพื่อสร้างฟังก์ชัน greet() และเรียกใช้งาน greet() ให้ครบขั้นตอน'
+solution:
+  index.html: |-
+    <script>
+    function greet() {
+      console.log('ยินดีต้อนรับสู่ร้านขนมป้าแดง!');
+    }
+    greet();
+    </script>
+solutionExplanation:
+  - line: 2
+    text: 'เริ่มประกาศสูตรอาหารด้วย function greet() {'
+  - line: 3
+    text: 'วางคำสั่งที่ต้องการให้ทำซ้ำไว้ข้างในวงเล็บปีกกา'
+  - line: 5
+    text: 'เรียกใช้งานสูตรด้วย greet(); เพื่อให้คำสั่งข้างในเริ่มทำงานจริง'
+blocks:
+  items:
+    - id: open-fn
+      code: '<script>function greet() {'
+      label: 'ประกาศชื่อสูตรฟังก์ชัน greet'
+    - id: body-fn
+      code: "  console.log('ยินดีต้อนรับสู่ร้านขนมป้าแดง!');"
+      label: 'คำสั่งภายในสูตร'
+    - id: close-fn
+      code: '}'
+      label: 'ปิดกรอบสูตรฟังก์ชัน'
+    - id: call-fn
+      code: 'greet();</script>'
+      label: 'กดเรียกใช้งานสูตร'
+  initialOrder:
+    - call-fn
+    - open-fn
+    - close-fn
+    - body-fn
+  correctOrder:
+    - open-fn
+    - body-fn
+    - close-fn
+    - call-fn
+  failMessage: 'ลองเรียงจาก ประกาศฟังก์ชัน → คำสั่งด้านใน → ปิดปีกกา } → เรียกใช้งาน greet(); นะ'
+hints:
+  - 'ต้องสร้างสูตร function greet() { ... } ให้เสร็จก่อน แล้วค่อยเรียกใช้ greet(); เป็นขั้นตอนสุดท้าย'
+  - 'ลำดับคือ <script>function greet() { → console.log(...) → } → greet();</script>'
+recap: 'Function คือการห่อชุดคำสั่งไว้ในชื่อเดียว เพื่อเรียกใช้ซ้ำได้อย่างเป็นระเบียบ'
+realWorld: 'ปุ่มกดทุกปุ่มในเว็บแอปจะผูกกับ Function เช่น handleAddToCart() หรือ handleCheckout()'
+rewards:
+  xp: 10
+  coins: 5

@@ -1,0 +1,42 @@
+id: w3-l3
+world: 3
+order: 3
+title: ของในกล่องมีกี่ชนิด (String, Number, Boolean)
+type: quiz
+runtime: js
+widget: null
+estimatedMinutes: 3
+concepts: [js.types]
+story:
+  npc: engineer_job
+  lines:
+    - 'ของที่ใส่ลงกล่องตัวแปรมี 3 ชนิดหลัก ๆ คือ ข้อความ (String), ตัวเลข (Number) และ จริง/เท็จ (Boolean)'
+    - 'แยกชนิดข้อมูลให้ออกก่อน จะได้ไม่เผลอเอาข้อความมาบวกเลขจนงงนะ!'
+analogy: 'String เหมือนป้ายข้อความ Number เหมือนเหรียญตัวเลขไว้บวกลบ และ Boolean เหมือนสวิตช์เปิด-ปิด (true/false)'
+instructions: 'เลือกข้อที่จับคู่ชนิดข้อมูล JavaScript ได้ถูกต้องทั้ง 3 ชนิด'
+solution:
+  answer.txt: "'ขนมชั้น' (String), 20 (Number), true (Boolean)"
+solutionExplanation:
+  - text: "String ต้องอยู่ในเครื่องหมายคำพูด เช่น 'ขนมชั้น'"
+  - text: 'Number เป็นตัวเลขล้วนไม่มีเครื่องหมายคำพูด เช่น 20 และ Boolean มีแค่ true หรือ false'
+quiz:
+  question: 'ข้อใดเรียงชนิดข้อมูล String, Number และ Boolean ได้ถูกต้อง?'
+  options:
+    - id: opt-correct
+      label: "'ขนมชั้น' (String), 20 (Number), true (Boolean)"
+      feedback: 'เป๊ะมาก! ข้อความมีคำพูด ตัวเลขไม่มีคำพูด และสวิตช์จริง/เท็จคือ true/false'
+    - id: opt-quoted-num
+      label: "20 (String), 'ขนมชั้น' (Number), 'true' (Boolean)"
+      feedback: 'สลับกันอยู่นะ! ตัวเลข 20 ไม่มีเครื่องหมายคำพูดคือ Number ส่วนข้อความในคำพูดคือ String'
+    - id: opt-all-string
+      label: "'ขนมชั้น' (String), '20' (Number), 'yes' (Boolean)"
+      feedback: "เกือบแล้ว! '20' ที่มีเครื่องหมายคำพูดเป็น String และ Boolean ใช้ true หรือ false เท่านั้น"
+  correctOptionId: opt-correct
+hints:
+  - 'String จะมีเครื่องหมายคำพูดครอบ ส่วน Number เป็นตัวเลขล้วน และ Boolean คือ true หรือ false'
+  - "มองหาตัวเลือกที่มี 'ขนมชั้น', 20 และ true"
+recap: 'ชนิดข้อมูลพื้นฐาน 3 แบบใน JavaScript คือ String (ข้อความ), Number (ตัวเลข) และ Boolean (true/false)'
+realWorld: 'ข้อมูลสินค้า 1 ชิ้นใช้ครบทั้ง 3 ชนิด: ชื่อสินค้า (String), ราคา (Number), พร้อมขายไหม (Boolean)'
+rewards:
+  xp: 10
+  coins: 5

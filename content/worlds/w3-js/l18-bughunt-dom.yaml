@@ -1,0 +1,62 @@
+id: w3-l18
+world: 3
+order: 18
+title: ซ่อมปุ่มคิดเงินที่กดแล้วไม่ขยับ (Bug Hunt)
+type: bughunt
+runtime: js
+widget: null
+estimatedMinutes: 4
+concepts: [js.dom, js.debugging]
+bugLine: 2
+story:
+  npc: engineer_job
+  lines:
+    - 'ก่อนสู้ Boss โลก 3 มาช่วยซ่อมเครื่องคิดเงินทดลองก่อน! กดปุ่มเพิ่ม 20 บาทแล้วเลขไม่ยอมขยับเลย'
+    - 'บั๊กแอบเปลี่ยนชื่อ id ใน querySelector ให้ไม่ตรงกับ HTML ช่วยหาและแก้ให้ตรงกันทีนะ'
+analogy: 'ถ้าชื่อ #id ใน querySelector ไม่ตรงกับป้ายใน HTML แขนหุ่นยนต์จะคว้าอากาศและทำงานไม่ได้'
+instructions: 'แก้ชื่อ id ในบรรทัดที่ 2 ของ script.js จาก #pay-button เป็น #pay-btn ให้ตรงกับ index.html'
+starterCode:
+  script.js: |-
+    let total = 0;
+    const payBtn = document.querySelector('#pay-button');
+    const totalEl = document.querySelector('#total');
+    payBtn.addEventListener('click', () => {
+      total = total + 20;
+      totalEl.textContent = String(total);
+    });
+  index.html: |-
+    <p>ยอดรวม: <span id="total">0</span> บาท</p>
+    <button id="pay-btn">เพิ่มขนมชั้น (+20 บาท)</button>
+solution:
+  script.js: |-
+    let total = 0;
+    const payBtn = document.querySelector('#pay-btn');
+    const totalEl = document.querySelector('#total');
+    payBtn.addEventListener('click', () => {
+      total = total + 20;
+      totalEl.textContent = String(total);
+    });
+  index.html: |-
+    <p>ยอดรวม: <span id="total">0</span> บาท</p>
+    <button id="pay-btn">เพิ่มขนมชั้น (+20 บาท)</button>
+solutionExplanation:
+  - line: 2
+    text: 'เปลี่ยน #pay-button เป็น #pay-btn ให้ตรงกับ <button id="pay-btn"> ใน index.html'
+tests:
+  - name: เลือกปุ่ม #pay-btn ถูกต้อง
+    assert: "source.js.includes('#pay-btn')"
+    failMessage: 'ดูชื่อ id ของปุ่มใน index.html จะเห็นว่าเป็น id="pay-btn" นะ'
+  - name: กดปุ่มแล้วเพิ่มยอดเป็น 20 และ 40 บาท
+    assert: "dom.click('#pay-btn') && dom.text('#total').trim() === '20' && dom.click('#pay-btn') && dom.text('#total').trim() === '40'"
+    failMessage: 'เมื่อแก้เป็น #pay-btn แล้ว กดปุ่ม 2 ครั้งยอดรวมจะเพิ่มเป็น 20 และ 40 บาททันที'
+hints:
+  - 'เทียบชื่อ id ในไฟล์ index.html กับบรรทัดที่ 2 ของ script.js'
+  - 'แก้ #pay-button ในบรรทัดที่ 2 เป็น #pay-btn'
+snippets:
+  - label: '#pay-btn'
+    code: "'#pay-btn'"
+recap: 'เวลา DOM error แจ้งว่าหาชิ้นส่วนไม่เจอ (null) ให้เช็กชื่อ #id หรือ .class ระหว่าง HTML กับ JS ให้ตรงกันทุกตัวอักษร'
+realWorld: 'บั๊กชื่อ id ไม่ตรงกันเป็นหนึ่งในบั๊กที่พบบ่อยที่สุดของนักพัฒนา JavaScript มือใหม่และมืออาชีพ'
+rewards:
+  xp: 15
+  coins: 5

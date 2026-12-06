@@ -1,0 +1,47 @@
+id: w3-l12
+world: 3
+order: 12
+title: เพิ่มขนมเข้าตะกร้า (.push & .length)
+type: fill
+runtime: js
+widget: null
+estimatedMinutes: 3
+concepts: [js.arrays, js.array-methods]
+story:
+  npc: engineer_job
+  lines:
+    - 'เวลาลูกค้ากดหยิบขนมเพิ่มลงตะกร้า เราใช้คำสั่ง .push() วางของต่อท้ายชั้นวางได้เลย!'
+    - 'แล้วเช็กจำนวนของทั้งหมดในตะกร้าได้ทันทีด้วย .length'
+analogy: '.push() เหมือนหย่อนขนมชิ้นใหม่ลงท้ายตะกร้า ส่วน .length คือนับว่าตอนนี้ในตะกร้ามีกี่ชิ้น'
+instructions: 'เติมคำสั่ง push และ length เพื่อเพิ่ม ข้าวเหนียวมะม่วง ลงใน cart แล้วนับจำนวนสินค้าทั้งหมด'
+solution:
+  index.html: |-
+    <script>
+      const cart = ['ขนมชั้น'];
+      cart.push('ข้าวเหนียวมะม่วง');
+      console.log(cart.length);
+    </script>
+solutionExplanation:
+  - line: 3
+    text: "cart.push('ข้าวเหนียวมะม่วง') เพิ่มสินค้าใหม่ต่อท้าย Array ทำให้มี 2 ชิ้น"
+  - line: 4
+    text: 'cart.length อ่านจำนวนสมาชิกทั้งหมดใน Array ได้เลข 2'
+fill:
+  template: "<script>\n  const cart = ['ขนมชั้น'];\n  cart.{{addMethod}}('ข้าวเหนียวมะม่วง');\n  console.log(cart.{{countProp}});\n</script>"
+  blanks:
+    - id: addMethod
+      placeholder: 'คำสั่งเพิ่มของท้าย Array'
+      answer: 'push'
+      failMessage: 'การเพิ่มสมาชิกต่อท้าย Array ใช้คำสั่ง push นะ'
+    - id: countProp
+      placeholder: 'คุณสมบัตินับจำนวนใน Array'
+      answer: 'length'
+      failMessage: 'การนับจำนวนสมาชิกทั้งหมดใน Array ใช้คำว่า length นะ'
+hints:
+  - 'คำสั่งดันของใหม่เข้าท้ายแถวคือ push และคำสั่งนับความยาวคือ length'
+  - 'ช่องแรกใส่ push และช่องสองใส่ length'
+recap: 'ใช้ .push() เพื่อเพิ่มข้อมูลใหม่ต่อท้าย Array และใช้ .length เพื่อดูจำนวนรายการทั้งหมด'
+realWorld: 'ตัวเลขสีแดงบนไอคอนตะกร้าสินค้าใช้ cart.length แสดงจำนวนสินค้าที่ลูกค้าเลือกไว้'
+rewards:
+  xp: 10
+  coins: 5

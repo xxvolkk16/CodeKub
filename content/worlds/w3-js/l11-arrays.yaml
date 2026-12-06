@@ -1,0 +1,52 @@
+id: w3-l11
+world: 3
+order: 11
+title: ชั้นวางขนมเรียงช่อง (Array)
+type: code
+runtime: js
+widget: null
+estimatedMinutes: 4
+concepts: [js.arrays]
+story:
+  npc: engineer_job
+  lines:
+    - 'ถ้ามีเมนูขนม 10 อย่าง เราคงไม่สร้างตัวแปรแยก 10 กล่องให้วุ่นวาย!'
+    - 'เราใช้ Array [...] เหมือนชั้นวางของเรียงช่อง โดยช่องแรกสุดในโลกโค้ดเริ่มนับที่เลข 0'
+analogy: 'Array เหมือนชั้นวางของมีหมายเลขช่อง [0], [1], [2] เก็บรายการหลายชิ้นไว้ในชื่อเดียว'
+instructions: "สร้าง Array ชื่อ menu เก็บ ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง'] แล้ว console.log(menu[0])"
+starterCode:
+  script.js: |-
+    // สร้าง Array menu และแสดงช่องแรกสุด menu[0]
+  index.html: |-
+    <h2>ชั้นวางขนม Array 📚</h2>
+solution:
+  script.js: |-
+    const menu = ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง'];
+    console.log(menu[0]);
+  index.html: |-
+    <h2>ชั้นวางขนม Array 📚</h2>
+solutionExplanation:
+  - line: 1
+    text: "const menu = ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง']; สร้างรายการเมนู 3 ช่อง"
+  - line: 2
+    text: 'menu[0] หยิบของในช่องแรกสุด (เลข index เริ่มจาก 0) ซึ่งก็คือ ขนมชั้น'
+tests:
+  - name: สร้าง Array menu ที่มี 3 เมนู
+    assert: "source.js.includes('[') && source.js.includes('ขนมชั้น') && source.js.includes('ทองหยอด') && source.js.includes('ฝอยทอง')"
+    failMessage: "ลองสร้าง const menu = ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง']; ใน script.js นะ"
+  - name: แสดงค่าช่องแรกสุด menu[0] ใน Console
+    assert: "source.js.includes('menu[0]') && console.logs().includes('ขนมชั้น')"
+    failMessage: 'ลองใช้ console.log(menu[0]); เพื่อหยิบเมนูแรกสุดออกมาแสดงนะ'
+hints:
+  - 'Array ใช้เครื่องหมายก้ามปู [ ... ] และคั่นแต่ละชิ้นด้วยลูกน้ำ ,'
+  - "พิมพ์ const menu = ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง']; ตามด้วย console.log(menu[0]);"
+snippets:
+  - label: const menu = [...]
+    code: "const menu = ['ขนมชั้น', 'ทองหยอด', 'ฝอยทอง'];"
+  - label: console.log(menu[0]);
+    code: 'console.log(menu[0]);'
+recap: 'Array เก็บข้อมูลหลายชิ้นเรียงเป็นลำดับใน [ ] และหยิบใช้งานผ่านเลข index ที่เริ่มจาก 0'
+realWorld: 'รายการสินค้าในหน้าเว็บ รายชื่อเพื่อนในแชท และเพลย์ลิสต์เพลงทั้งหมดเก็บเป็น Array'
+rewards:
+  xp: 10
+  coins: 5

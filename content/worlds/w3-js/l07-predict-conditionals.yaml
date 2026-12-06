@@ -1,0 +1,50 @@
+id: w3-l7
+world: 3
+order: 7
+title: ทายเส้นทางของหุ่นยนต์ (Predict if/else)
+type: predict
+runtime: js
+widget: null
+estimatedMinutes: 3
+concepts: [js.conditionals, js.comparison]
+story:
+  npc: engineer_job
+  lines:
+    - 'ก่อนปล่อยหุ่นยนต์แคชเชียร์ออกไปทำงาน มาลองอ่านโค้ดแล้วทายดูว่ามันจะพิมพ์คำว่าอะไร'
+    - 'สังเกตเครื่องหมาย === (เท่ากันเป๊ะ) และเงื่อนไขให้ดีนะ!'
+analogy: 'เครื่องหมาย === เหมือนแว่นขยายที่ตรวจว่าค่าสองฝั่งเหมือนกันเป๊ะทั้งตัวเลขและชนิดข้อมูล'
+instructions: 'อ่านโค้ด JavaScript ด้านล่างแล้วทายผลลัพธ์ที่จะแสดงใน Console'
+solution:
+  answer.txt: 'ยังเปิดรับออเดอร์'
+solutionExplanation:
+  - text: 'stock มีค่าเป็น 5 ดังนั้น stock === 0 เป็นเท็จ (false)'
+  - text: 'โปรแกรมจึงข้าม if ไปทำงานในบล็อก else แสดงข้อความ ยังเปิดรับออเดอร์'
+predict:
+  codeSnippet: |-
+    const stock = 5;
+    if (stock === 0) {
+      console.log('ขนมหมดแล้ว');
+    } else {
+      console.log('ยังเปิดรับออเดอร์');
+    }
+  language: js
+  question: 'เมื่อรันโค้ดด้านบน Console จะแสดงข้อความใด?'
+  options:
+    - id: opt-soldout
+      label: 'ขนมหมดแล้ว'
+      feedback: 'ลองดูค่า stock = 5 อีกทีนะ 5 เท่ากับ 0 หรือเปล่า?'
+    - id: opt-open
+      label: 'ยังเปิดรับออเดอร์'
+      feedback: 'เยี่ยมมาก! เพราะ stock เป็น 5 ไม่เท่ากับ 0 โปรแกรมจึงเดินเข้าทาง else'
+    - id: opt-both
+      label: 'แสดงทั้งสองข้อความพร้อมกัน'
+      feedback: 'if / else จะเลือกเดินเพียงทางเดียวเท่านั้น ลองเช็กว่า 5 === 0 จริงหรือเท็จนะ'
+  correctOptionId: opt-open
+hints:
+  - 'ดูบรรทัดแรกก่อนว่ากล่อง stock เก็บเลขอะไรไว้'
+  - '5 === 0 เป็นเท็จ ดังนั้นโค้ดจะข้าม if ไปทำคำสั่งใน else'
+recap: 'ใช้ === เพื่อเปรียบเทียบความเท่ากันอย่างแม่นยำ และ if / else จะเลือกทำงานเพียงทางเดียวเสมอ'
+realWorld: 'ปุ่ม "สินค้าหมด" บนเว็บขายของเช็กเงื่อนไข if (stock === 0) แบบนี้เลย'
+rewards:
+  xp: 10
+  coins: 5

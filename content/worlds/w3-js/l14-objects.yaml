@@ -1,0 +1,53 @@
+id: w3-l14
+world: 3
+order: 14
+title: บัตรประจำตัวขนม (Object)
+type: code
+runtime: js
+widget: null
+estimatedMinutes: 4
+concepts: [js.objects]
+story:
+  npc: engineer_job
+  lines:
+    - 'ขนม 1 ชิ้นมีทั้งชื่อ ราคา และจำนวนคงเหลือ ถ้าเก็บแยกหลายตัวแปรจะจับคู่ยากมาก'
+    - 'เราใช้ Object { ... } เหมือนบัตรประจำตัวที่รวมข้อมูลหลายช่องของสินค้าชิ้นเดียวไว้ด้วยกัน!'
+analogy: 'Object เหมือนบัตรประจำตัวสินค้า 1 ใบ มีช่อง name (ชื่อ) และช่อง price (ราคา) อยู่ในใบเดียวกัน'
+instructions: "สร้าง Object ชื่อ product ที่มี name: 'ขนมชั้น' และ price: 20 แล้ว console.log(product.name)"
+starterCode:
+  script.js: |-
+    // สร้าง Object product แล้วแสดง product.name ใน Console
+  index.html: |-
+    <h2>บัตรประจำตัวสินค้า (Object) 🪪</h2>
+solution:
+  script.js: |-
+    const product = {
+      name: 'ขนมชั้น',
+      price: 20,
+    };
+    console.log(product.name);
+  index.html: |-
+    <h2>บัตรประจำตัวสินค้า (Object) 🪪</h2>
+solutionExplanation:
+  - line: 1
+    text: 'สร้าง Object ด้วยวงเล็บปีกกา { ... } แล้วใส่คู่ key: value เช่น name และ price'
+  - line: 5
+    text: 'ใช้จุด product.name เพื่อเปิดอ่านข้อมูลในช่อง name ของบัตร'
+tests:
+  - name: สร้าง Object product ที่มี name และ price
+    assert: "source.js.includes('{') && source.js.includes('name') && source.js.includes('price')"
+    failMessage: "ลองสร้าง const product = { name: 'ขนมชั้น', price: 20 }; ใน script.js นะ"
+  - name: อ่านค่า product.name แสดง ขนมชั้น ใน Console
+    assert: "source.js.includes('product.name') && console.logs().includes('ขนมชั้น')"
+    failMessage: 'ลองใช้ console.log(product.name); เพื่อดึงชื่อขนมจาก Object ออกมาแสดงนะ'
+hints:
+  - 'Object ใช้ปีกกา { key: value } และดึงค่าออกมาด้วยเครื่องหมายจุด เช่น product.name'
+  - "พิมพ์ const product = { name: 'ขนมชั้น', price: 20 }; ตามด้วย console.log(product.name);"
+snippets:
+  - label: const product = { ... }
+    code: "const product = {\n  name: 'ขนมชั้น',\n  price: 20,\n};"
+recap: 'Object ({ key: value }) รวมคุณสมบัติหลายอย่างของสิ่งเดียวกันไว้ในก้อนเดียวและอ่านค่าด้วยจุด (.)'
+realWorld: 'ข้อมูลสินค้า โปรไฟล์ผู้ใช้ และคำสั่งซื้อที่ส่งผ่าน API ล้วนอยู่ในรูปแบบ Object (JSON)'
+rewards:
+  xp: 10
+  coins: 5

@@ -1,0 +1,83 @@
+id: w3-l2
+world: 3
+order: 2
+title: กล่องติดป้ายชื่อ (let และ const)
+type: code
+runtime: js
+widget: code-stepper
+codeStepperData:
+  title: ดูการทำงานทีละบรรทัด — กล่องติดป้ายชื่อ
+  codeLines:
+    - "const shopName = 'ร้านขนมป้าแดง';"
+    - 'let total = 20;'
+    - 'total = total + 25;'
+    - 'console.log(total);'
+  steps:
+    - line: 1
+      explanation: 'สร้างกล่องล็อก const ชื่อ shopName เก็บชื่อร้านไว้'
+      variables:
+        shopName: "'ร้านขนมป้าแดง'"
+    - line: 2
+      explanation: 'สร้างกล่อง let ชื่อ total เริ่มต้นเก็บเลข 20'
+      variables:
+        shopName: "'ร้านขนมป้าแดง'"
+        total: '20'
+    - line: 3
+      explanation: 'หยิบค่าเดิม 20 มาบวก 25 แล้วเก็บค่าใหม่ 45 ลงกล่อง total'
+      variables:
+        shopName: "'ร้านขนมป้าแดง'"
+        total: '45'
+    - line: 4
+      explanation: 'แสดงค่าในกล่อง total ออกทาง Console ได้เลข 45'
+      variables:
+        shopName: "'ร้านขนมป้าแดง'"
+        total: '45'
+      output: '45'
+estimatedMinutes: 4
+concepts: [js.variables]
+story:
+  npc: engineer_job
+  lines:
+    - 'ถ้าอยากจำชื่อร้านกับราคาขนมไว้คำนวณ เราต้องเก็บลงในกล่องติดป้ายชื่อที่เรียกว่า Variable'
+    - 'ลองกดดู Step-by-step ด้านล่าง แล้วสร้างตัวแปร shopName และ price ใน script.js กัน!'
+analogy: 'Variable เหมือนกล่องติดป้ายชื่อ — const คือกล่องล็อกห้ามเปลี่ยนค่า ส่วน let คือกล่องที่เปลี่ยนค่าทีหลังได้'
+instructions: "สร้าง const shopName = 'ร้านขนมป้าแดง' และ let price = 25 แล้ว console.log(price)"
+starterCode:
+  script.js: |-
+    // สร้างตัวแปร shopName และ price แล้วแสดง price ใน Console
+  index.html: |-
+    <h2>กล่องเก็บข้อมูล (Variables) 📦</h2>
+solution:
+  script.js: |-
+    const shopName = 'ร้านขนมป้าแดง';
+    let price = 25;
+    console.log(price);
+  index.html: |-
+    <h2>กล่องเก็บข้อมูล (Variables) 📦</h2>
+solutionExplanation:
+  - line: 1
+    text: "const shopName = 'ร้านขนมป้าแดง'; ใช้เก็บค่าคงที่ที่ไม่เปลี่ยนบ่อย"
+  - line: 2
+    text: 'let price = 25; ใช้เก็บตัวเลขราคาที่อาจปรับเปลี่ยนได้ในอนาคต'
+  - line: 3
+    text: 'console.log(price); แสดงค่า 25 จากกล่อง price ออกมาดู'
+tests:
+  - name: ประกาศ const shopName เป็น ร้านขนมป้าแดง
+    assert: "/const\\s+shopName\\s*=\\s*['\"]ร้านขนมป้าแดง['\"]/.test(source.js)"
+    failMessage: "ลองประกาศ const shopName = 'ร้านขนมป้าแดง'; ในไฟล์ script.js นะ"
+  - name: ประกาศ let price เป็น 25 และแสดงออก Console
+    assert: "/let\\s+price\\s*=\\s*25/.test(source.js) && console.logs().includes('25')"
+    failMessage: 'ลองประกาศ let price = 25; แล้วตามด้วย console.log(price); นะ'
+hints:
+  - 'ใช้ const สำหรับชื่อร้าน (ข้อความในเครื่องหมายคำพูด) และ let สำหรับตัวเลข 25'
+  - "พิมพ์ const shopName = 'ร้านขนมป้าแดง'; ต่อด้วย let price = 25; และ console.log(price);"
+snippets:
+  - label: const shopName
+    code: "const shopName = 'ร้านขนมป้าแดง';"
+  - label: let price = 25;
+    code: 'let price = 25;'
+recap: 'ใช้ const เมื่อค่าไม่เปลี่ยน และใช้ let เมื่อค่าต้องเปลี่ยนได้ เช่น ยอดรวมในตะกร้า'
+realWorld: 'แอปขายของเก็บชื่อร้านด้วย const และเก็บจำนวนสินค้าในตะกร้าด้วย let เพื่อให้เพิ่มลดได้'
+rewards:
+  xp: 15
+  coins: 5

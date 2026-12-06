@@ -1,0 +1,60 @@
+id: w3-l16
+world: 3
+order: 16
+title: ปุ่มกดแล้วเกิดเรื่อง (click Event)
+type: code
+runtime: js
+widget: null
+estimatedMinutes: 5
+concepts: [js.events, js.click]
+story:
+  npc: engineer_job
+  lines:
+    - 'มาติดสวิตช์ให้ปุ่มกดจริง ๆ กัน! เมื่อลูกค้ากดปุ่ม +1 ตัวนับจำนวนขนมจะต้องเพิ่มขึ้นทีละ 1'
+    - 'เราใช้ addEventListener("click", ...) เพื่อให้ปุ่มคอยฟังเสียงคลิกจากลูกค้า'
+analogy: 'Event Listener เหมือนกระดิ่งหน้าร้าน พอลูกค้ากดปุ่ม (click) ปุ๊บ กลไกที่เราผูกไว้ก็จะทำงานทันที'
+instructions: 'ผูก click event ให้ #add-btn เพื่อเพิ่มค่า count ทีละ 1 แล้วอัปเดตข้อความใน #count'
+starterCode:
+  script.js: |-
+    let count = 0;
+    const addBtn = document.querySelector('#add-btn');
+    const countEl = document.querySelector('#count');
+    // ผูก addEventListener('click', ...) ตรงนี้
+  index.html: |-
+    <p>จำนวนในตะกร้า: <span id="count">0</span> ชิ้น</p>
+    <button id="add-btn">หยิบขนม +1</button>
+solution:
+  script.js: |-
+    let count = 0;
+    const addBtn = document.querySelector('#add-btn');
+    const countEl = document.querySelector('#count');
+    addBtn.addEventListener('click', () => {
+      count = count + 1;
+      countEl.textContent = String(count);
+    });
+  index.html: |-
+    <p>จำนวนในตะกร้า: <span id="count">0</span> ชิ้น</p>
+    <button id="add-btn">หยิบขนม +1</button>
+solutionExplanation:
+  - line: 4
+    text: "addBtn.addEventListener('click', () => { ... }) สั่งให้รอฟังเมื่อผู้ใช้กดปุ่ม"
+  - line: 5
+    text: 'ทุกครั้งที่กดจะบวก count เพิ่ม 1 แล้วอัปเดตตัวเลขลงใน countEl.textContent'
+tests:
+  - name: กดปุ่มครั้งแรกแล้วตัวเลขเปลี่ยนเป็น 1
+    assert: "dom.click('#add-btn') && dom.text('#count').trim() === '1'"
+    failMessage: 'ลองผูก addEventListener("click") ให้เพิ่ม count และอัปเดต countEl.textContent นะ'
+  - name: กดปุ่มอีกครั้งแล้วตัวเลขเพิ่มเป็น 2
+    assert: "dom.click('#add-btn') && dom.text('#count').trim() === '2'"
+    failMessage: 'ลองใช้ count = count + 1; เพื่อให้กดซ้ำแล้วนับต่อเป็น 2, 3, 4 ได้นะ'
+hints:
+  - "ใช้ addBtn.addEventListener('click', () => { ... }); ในไฟล์ script.js"
+  - 'ข้างในฟังก์ชันคลิกให้เขียน count = count + 1; แล้วตั้งค่า countEl.textContent = count;'
+snippets:
+  - label: addEventListener('click')
+    code: "addBtn.addEventListener('click', () => {\n  count = count + 1;\n  countEl.textContent = count;\n});"
+recap: "addEventListener('click', ...) คือหัวใจของการทำให้ปุ่มกดบนหน้าเว็บโต้ตอบกับผู้ใช้ได้จริง"
+realWorld: 'ปุ่มกดถูกใจ ปุ่มเพิ่มสินค้าลงตะกร้า และปุ่มส่งฟอร์มทุกปุ่มทำงานด้วย click event'
+rewards:
+  xp: 15
+  coins: 5

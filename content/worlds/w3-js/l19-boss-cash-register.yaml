@@ -1,0 +1,105 @@
+id: w3-l19
+world: 3
+order: 19
+title: 'Boss: เครื่องคิดเงินร้านขนมป้าแดง'
+type: boss
+runtime: js
+widget: null
+estimatedMinutes: 8
+concepts: [js.variables, js.functions, js.dom, js.events]
+boss:
+  name: เจ้าบั๊กคิดเงินรวน
+  taunt: 'ฮ่า ๆ เครื่องคิดเงินร้านป้าแดงพังหมดแล้ว กดเพิ่มขนมก็ไม่บวก กดล้างตะกร้าก็ไม่เป็นศูนย์!'
+  hitLine: 'อ๊าก! ปุ่มคิดเงินเริ่มทำงานแล้ว ระบบป่วนของข้ากำลังพัง!'
+  defeatLine: 'ไม่นะ! เครื่องคิดเงินร้านป้าแดงแม่นเป๊ะทุกบาท ข้ายอมแพ้!'
+story:
+  npc: engineer_job
+  lines:
+    - 'ภารกิจใหญ่ท้ายโลก 3! ช่วยประกอบกลไกเครื่องคิดเงินร้านขนมป้าแดงให้ใช้งานได้จริง'
+    - 'กดเพิ่มขนมชั้น (+20), ข้าวเหนียวมะม่วง (+45), แสดงยอดรวม และกดล้างตะกร้ากลับเป็น 0 บาท!'
+analogy: 'เครื่องคิดเงินรวมทุกอย่างของ JS: ตัวแปรเก็บยอด ฟังก์ชันอัปเดตหน้าจอ และปุ่ม Event รับคำสั่งลูกค้า'
+instructions: 'เขียน script.js ให้กด #add-layer (+20), กด #add-mango (+45) แสดงยอดรวมใน #total และกด #clear-btn ล้างเป็น 0'
+starterCode:
+  script.js: |-
+    let total = 0;
+    const totalEl = document.querySelector('#total');
+    const layerBtn = document.querySelector('#add-layer');
+    const mangoBtn = document.querySelector('#add-mango');
+    const clearBtn = document.querySelector('#clear-btn');
+
+    // เขียนฟังก์ชันอัปเดตยอดและผูก click event ให้ครบทั้ง 3 ปุ่มตรงนี้
+  index.html: |-
+    <h1>เครื่องคิดเงินร้านขนมป้าแดง 🧾</h1>
+    <p>ยอดรวมในตะกร้า: <strong id="total">0</strong> บาท</p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+      <button id="add-layer">ขนมชั้น (+20 บาท)</button>
+      <button id="add-mango">ข้าวเหนียวมะม่วง (+45 บาท)</button>
+      <button id="clear-btn">ล้างตะกร้า</button>
+    </div>
+solution:
+  script.js: |-
+    let total = 0;
+    const totalEl = document.querySelector('#total');
+    const layerBtn = document.querySelector('#add-layer');
+    const mangoBtn = document.querySelector('#add-mango');
+    const clearBtn = document.querySelector('#clear-btn');
+
+    function renderTotal() {
+      totalEl.textContent = String(total);
+    }
+
+    layerBtn.addEventListener('click', () => {
+      total = total + 20;
+      renderTotal();
+    });
+
+    mangoBtn.addEventListener('click', () => {
+      total = total + 45;
+      renderTotal();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      total = 0;
+      renderTotal();
+    });
+  index.html: |-
+    <h1>เครื่องคิดเงินร้านขนมป้าแดง 🧾</h1>
+    <p>ยอดรวมในตะกร้า: <strong id="total">0</strong> บาท</p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+      <button id="add-layer">ขนมชั้น (+20 บาท)</button>
+      <button id="add-mango">ข้าวเหนียวมะม่วง (+45 บาท)</button>
+      <button id="clear-btn">ล้างตะกร้า</button>
+    </div>
+solutionExplanation:
+  - line: 7
+    text: 'สร้างฟังก์ชัน renderTotal() ช่วยอัปเดตตัวเลขยอดรวมลง #total จากจุดเดียว'
+  - line: 11
+    text: 'ผูกปุ่ม #add-layer ให้บวก 20 บาท และปุ่ม #add-mango ให้บวก 45 บาท'
+  - line: 21
+    text: 'ผูกปุ่ม #clear-btn ให้รีเซ็ต total กลับเป็น 0 แล้วเรียก renderTotal()'
+tests:
+  - name: กดเพิ่มขนมชั้น (+20) แล้วยอดรวมเป็น 20
+    assert: "dom.click('#add-layer') && dom.text('#total').trim() === '20'"
+    failMessage: 'ลองผูก click event ให้ #add-layer เพื่อบวก total เพิ่ม 20 และอัปเดต #total นะ'
+  - name: กดเพิ่มข้าวเหนียวมะม่วง (+45) แล้วยอดรวมเป็น 65
+    assert: "dom.click('#add-mango') && dom.text('#total').trim() === '65'"
+    failMessage: 'ลองผูก click event ให้ #add-mango เพื่อบวก total เพิ่ม 45 (20 + 45 = 65) นะ'
+  - name: กดเพิ่มขนมชั้นอีกรอบแล้วยอดรวมเป็น 85
+    assert: "dom.click('#add-layer') && dom.text('#total').trim() === '85'"
+    failMessage: 'ตรวจสอบว่าใช้ total = total + 20 เพื่อสะสมยอดต่อจากยอดเดิมได้นะ'
+  - name: กดล้างตะกร้า (#clear-btn) แล้วยอดรวมกลับเป็น 0
+    assert: "dom.click('#clear-btn') && dom.text('#total').trim() === '0'"
+    failMessage: 'ลองผูก click event ให้ #clear-btn เพื่อตั้งค่า total = 0 และอัปเดต #total นะ'
+hints:
+  - 'ผูก addEventListener("click", ...) ให้ครบทั้ง 3 ปุ่ม: layerBtn, mangoBtn และ clearBtn'
+  - 'layerBtn บวก 20, mangoBtn บวก 45, clearBtn ตั้งเป็น 0 แล้วอัปเดต totalEl.textContent = total ทุกครั้ง'
+snippets:
+  - label: ปุ่มบวกยอด
+    code: "layerBtn.addEventListener('click', () => {\n  total = total + 20;\n  totalEl.textContent = String(total);\n});"
+  - label: ปุ่มล้างตะกร้า
+    code: "clearBtn.addEventListener('click', () => {\n  total = 0;\n  totalEl.textContent = String(total);\n});"
+recap: 'ยินดีด้วย! คุณจบหลักสูตร Frontend ครบโลก 0–3 และสร้างเครื่องคิดเงินร้านขนมป้าแดงที่ใช้งานได้จริงแล้ว!'
+realWorld: 'ระบบตะกร้าสินค้า POS ของร้านคาเฟ่และเว็บอีคอมเมิร์ซทำงานด้วยหลักการจัดการ state และ event แบบนี้เลย'
+rewards:
+  xp: 50
+  coins: 20

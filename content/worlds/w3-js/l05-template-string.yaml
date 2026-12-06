@@ -1,0 +1,53 @@
+id: w3-l5
+world: 3
+order: 5
+title: ข้อความผสมตัวแปร (Template String)
+type: code
+runtime: js
+widget: null
+estimatedMinutes: 4
+concepts: [js.template-string]
+story:
+  npc: engineer_job
+  lines:
+    - 'เวลาออกใบเสร็จ เราอยากใส่ชื่อเมนูและราคาแทรกลงไปในประโยคสวย ๆ'
+    - 'ใช้เครื่องหมาย Backtick (` `) คู่กับ ${ตัวแปร} เพื่อเสียบค่าตัวแปรลงในข้อความได้ง่ายมาก!'
+analogy: 'Template String เหมือนแบบฟอร์มใบเสร็จที่มีช่องว่าง ${...} ให้เสียบชื่อและราคาลงไปอัตโนมัติ'
+instructions: 'สร้างตัวแปร summary ด้วย Template String ให้แสดงข้อความ "เมนู: ขนมชั้น ราคา 20 บาท" ใน Console'
+starterCode:
+  script.js: |-
+    const item = 'ขนมชั้น';
+    const price = 20;
+    const summary = '';
+    console.log(summary);
+  index.html: |-
+    <h2>ออกใบเสร็จอัตโนมัติ 🧾</h2>
+solution:
+  script.js: |-
+    const item = 'ขนมชั้น';
+    const price = 20;
+    const summary = `เมนู: ${item} ราคา ${price} บาท`;
+    console.log(summary);
+  index.html: |-
+    <h2>ออกใบเสร็จอัตโนมัติ 🧾</h2>
+solutionExplanation:
+  - line: 3
+    text: 'ครอบข้อความด้วย Backtick ` ` แล้วเสียบตัวแปรด้วย ${item} และ ${price}'
+tests:
+  - name: ใช้ Template String (`...${...}`)
+    assert: "source.js.includes('`') && source.js.includes('${')"
+    failMessage: 'ลองเปลี่ยนเครื่องหมายคำพูดเป็น Backtick (` `) แล้วแทรกตัวแปรด้วย ${item} และ ${price} นะ'
+  - name: 'แสดงข้อความ "เมนู: ขนมชั้น ราคา 20 บาท" ใน Console'
+    assert: "console.logs().includes('เมนู: ขนมชั้น ราคา 20 บาท')"
+    failMessage: 'เช็กข้อความใน Console ให้ตรงกับ "เมนู: ขนมชั้น ราคา 20 บาท" เป๊ะ ๆ นะ'
+hints:
+  - 'Backtick (`) อยู่ปุ่มซ้ายบนของคีย์บอร์ด (ปุ่มเดียวกับตัว _ หรือ ~)'
+  - 'แก้บรรทัด summary เป็น const summary = `เมนู: ${item} ราคา ${price} บาท`;'
+snippets:
+  - label: '`เมนู: ${item} ราคา ${price} บาท`'
+    code: '`เมนู: ${item} ราคา ${price} บาท`'
+recap: 'Template String (`...${var}...`) ทำให้ประกอบข้อความผสมตัวแปรอ่านง่ายกว่าการบวกสตริง'
+realWorld: 'ข้อความทักทายเช่น "สวัสดีคุณสมชาย ยอดรวม 120 บาท" ในแอปธนาคารและร้านค้าใช้ Template String'
+rewards:
+  xp: 10
+  coins: 5

@@ -1,0 +1,52 @@
+id: w3-l8
+world: 3
+order: 8
+title: ซ่อมกล่อง const ที่ดื้อไม่ยอมเปลี่ยนค่า
+type: bughunt
+runtime: js
+widget: null
+estimatedMinutes: 4
+concepts: [js.variables, js.debugging]
+bugLine: 1
+story:
+  npc: engineer_job
+  lines:
+    - 'เครื่องคิดเงินสะดุด! มีคนเผลอใช้ const เก็บยอดรวม cartTotal แล้วพยายามบวกราคาเพิ่มทีหลัง'
+    - 'กล่อง const ล็อกค่าไว้เปลี่ยนไม่ได้ ช่วยเปลี่ยนเป็น let ให้ยอดรวมอัปเดตเป็น 65 บาททีนะ'
+analogy: 'const เหมือนกล่องติดแม่กุญแจ ถ้าอยากเพิ่มเงินในกระปุกทีหลังต้องใช้กล่องแบบ let'
+instructions: 'แก้คำสั่งประกาศตัวแปรบรรทัดที่ 1 จาก const เป็น let เพื่อให้บวกเพิ่มเป็น 65 ได้สำเร็จ'
+starterCode:
+  script.js: |-
+    const cartTotal = 20;
+    cartTotal = cartTotal + 45;
+    console.log(cartTotal);
+  index.html: |-
+    <h2>ซ่อมกล่องยอดรวมในตะกร้า 🔧</h2>
+solution:
+  script.js: |-
+    let cartTotal = 20;
+    cartTotal = cartTotal + 45;
+    console.log(cartTotal);
+  index.html: |-
+    <h2>ซ่อมกล่องยอดรวมในตะกร้า 🔧</h2>
+solutionExplanation:
+  - line: 1
+    text: 'เปลี่ยน const เป็น let เพื่อให้ตัวแปร cartTotal สามารถรับค่าใหม่ในบรรทัดที่ 2 ได้'
+tests:
+  - name: ใช้ let ประกาศ cartTotal
+    assert: "/let\\s+cartTotal/.test(source.js)"
+    failMessage: 'ลองเปลี่ยนบรรทัดที่ 1 จาก const cartTotal เป็น let cartTotal นะ'
+  - name: แสดงยอดรวม 65 ใน Console
+    assert: "console.logs().includes('65')"
+    failMessage: 'เมื่อเปลี่ยนเป็น let แล้ว บรรทัดที่ 2 จะบวก 20 + 45 ได้ 65 ใน Console'
+hints:
+  - 'ดูที่บรรทัดที่ 1 ตัวแปรที่ต้องเปลี่ยนค่าทีหลังควรประกาศด้วย let แทน const'
+  - 'แก้บรรทัดที่ 1 เป็น let cartTotal = 20;'
+snippets:
+  - label: let cartTotal = 20;
+    code: 'let cartTotal = 20;'
+recap: 'เมื่อเจอ error เกี่ยวกับ constant variable แปลว่าเราพยายามเปลี่ยนค่ากล่อง const ให้สลับไปใช้ let'
+realWorld: 'ตัวนับคะแนน ยอดรวมตะกร้า และสถานะโหลดข้อมูลต้องประกาศด้วย let เพราะค่าจะเปลี่ยนตลอดเวลา'
+rewards:
+  xp: 10
+  coins: 5
